@@ -4,7 +4,7 @@
 
 Priyamdalwadi · 21 December 2026 · Research draft for public review
 
-Prepared with the help of ChatGPT. Priyamdalwadi selected the problem and directed the project. OpenAI Codex developed the proposed arguments, searched the literature, drafted the paper and performed the internal checks.
+**Research assistance from OpenAI Codex.** Priyamdalwadi selected the problem and directed the project. Codex searched the literature, developed the proposed arguments, drafted the manuscript and ran the internal checks.
 
 [Read the paper (PDF)](main.pdf) · [Download the pdfLaTeX source](main.tex) · [Report an issue](https://github.com/priyamdalwadi/erdos-657-triangle-shapes/issues)
 
