@@ -12,6 +12,8 @@ This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If
 
 **Earlier submission.** [ThVerg’s Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/330503) for the full planar statement predates the completion of this draft. Its [automated compilation and axiom audit](https://github.com/lefttosolve2/open-math-agents/actions/runs/50729607789/job/156540215996) passed. This project makes no claim of first priority. That automated check concerns the earlier submission alone.
 
+**Separate local verification of ThVerg’s proof.** We [reproduced the proof](prior-check/README.md) using its mathematical body with an explicit statement in place of the challenge import. Lean checked the exact limit $D(n)/n\to+\infty$ and replayed the proof in the kernel. The [final theorem and axiom report](prior-check/result.txt) have no extra mathematical assumptions. This result comes from ThVerg’s argument. The triangle-shape draft below still needs review.
+
 ## What to check
 
 The main argument occupies pp. 3–8. The guide on pp. 9–13 maps the dependencies of the 38 supporting chapters. Under a hypothetical linear distance bound, the proof compares an upper count of $O(n^{8/3})$ oriented triangle shapes with a proposed lower count of $n^{11/4-o(1)}$. Shapes here record the three ordered side lengths and an orientation sign, with one sign for a collinear triple.

@@ -1,0 +1,15 @@
+'check_planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.D_scalene' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.D_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.erdos_davies_657' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Minimum657.erdos_davies_657 : Filter.Tendsto (fun n => ↑(D n) / ↑n) Filter.atTop Filter.atTop :=
+minimum_limit check_planar
+def Minimum657.D : ℕ → ℕ :=
+fun n => sInf (counts n)
+def Minimum657.counts : ℕ → Set ℕ :=
+fun n => {m | ∃ P, P.card = n ∧ Erdos657.Euclidean.Proper P ∧ (Erdos657.Euclidean.distances P).card = m}
+def Erdos657.Euclidean.Proper : Finset Erdos657.Euclidean.Plane → Prop :=
+fun P => ∀ x ∈ P, Set.InjOn (dist x) ↑P
+def Erdos657.Euclidean.distances : Finset Erdos657.Euclidean.Plane → Finset ℝ :=
+fun P => Finset.image (fun e => dist e.1 e.2) P.offDiag
