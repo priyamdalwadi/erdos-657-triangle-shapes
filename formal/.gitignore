@@ -1,0 +1,6 @@
+/.lake/
+/*.log
+/.cache/
+/scratch/
+/*.olean*
+/*.ilean

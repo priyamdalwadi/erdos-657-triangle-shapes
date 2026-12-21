@@ -57,7 +57,7 @@ Let \(D(n)\) be the minimum number of positive distances determined by \(n\) poi
 \href{\firstpr}{ThVerg submitted a Lean proof of the full planar statement} on 21 December 2026 before this draft was completed. The \href{\prjob}{repository's automated compilation and axiom check} passed. The submission was still open when checked. It uses bounds for subsets on lines and circles and a finite-scale contradiction. We learned of it after developing the argument here and claim no priority for the result. Its checks do not validate this manuscript.
 \par\vspace{6pt}
 \smalllabel{Review status}\par
-\contributor's review is pending. The paper has not undergone independent peer review or formal verification. The passage from arbitrary real coordinates to a uniform field degree merits particular scrutiny. The \href{https://github.com/priyamdalwadi/erdos-657-triangle-shapes\#readme}{project record} lists research contributions and questions for reviewers.
+\contributor's review is pending. \href{https://github.com/priyamdalwadi/erdos-657-triangle-shapes/tree/main/formal}{Lean checks} cover selected lemmas and a conditional deduction. The full argument awaits verification and independent peer review. The reduction to bounded field degree merits particular scrutiny. The \href{https://github.com/priyamdalwadi/erdos-657-triangle-shapes\#readme}{project record} lists contributions and questions for reviewers.
 \par\vspace{5pt}
 \smalllabel{Reading the argument}\par
 Start with the \hyperlink{c0}{main argument} and the \hyperlink{c35}{proof guide}. The supporting chapters give the details and identify the methods adapted from Yifei Wang's work on crescent configurations. Section and equation labels are local to each chapter. Green text links to supporting passages and primary sources.
@@ -440,7 +440,7 @@ The statement is only for the Euclidean plane, including collinear triples in th
 
 \href{https://www.renyi.hu/~p_erdos/1979-17.pdf\#page=6}{Erdős's question} and \href{https://arxiv.org/pdf/2611.40303\#page=3}{Pham and Shen's fixed-factor estimate} set the context. The hierarchy, field normalization and parts of the residue argument adapt techniques from \href{https://hexagonmath.org/pdf/2612.02041v1}{Yifei Wang's manuscript on crescent configurations}. That manuscript studies a different hypothesis on multiplicities and general position. Its main theorem is not used here. The linked chapters identify additional sources at the individual steps.
 
-This is a proposed proof. Internal checks included changes of scale and population in the dimension argument, the distinction between separate and simultaneous resampling, the order of the cutoffs in the incidence estimates, the propagation to a whole framed core, and the per-pin failure bound. No specific gap remains identified on this route. These checks leave room for errors, particularly in the passage from the limiting distributions back to a uniform bound on the number of embeddings. The planar proof has no formal verification or outside peer review.
+This is a proposed proof. Internal checks included changes of scale and population in the dimension argument, the distinction between separate and simultaneous resampling, the order of the cutoffs in the incidence estimates, the propagation to a whole framed core, and the per-pin failure bound. These checks leave room for errors, particularly in the passage from the limiting distributions back to a uniform bound on the number of embeddings. Selected lemmas and a conditional deduction have been checked in Lean. The full proof awaits verification and outside peer review.
 \bookmark[dest=c1,level=0]{I  Counting triangles}
 \chapterhead{c1}{01}{Genus-two curves}{I  Counting triangles}
 Let $K\subset\mathbb R$ be a number field of degree at most $b$. The only input from Diophantine geometry needed in this note is the following statement.
@@ -1611,21 +1611,21 @@ where $r$ counts ordered representations and $E_+(A)=\sum_d r_{A-A}(d)^2$. Since
 
 The \hyperlink{c13-from-the-energy-to-area}{energy-to-area argument} now applies to these cells of $\mu$ itself. It uses that each cell of $A$ has mass comparable to $1/N$, that $N\to\infty$ as $u\downarrow0$, and that $\mu$ gives zero mass to every line. It follows that $\mu$ has a nonzero planar absolutely continuous component.
 \chapterhead{c15}{14}{A complex circle exclusion}{III  Atoms and packing}
-Write $U$ for the auxiliary position and $q(v)=v_1v_2$. Use the comparison law of the physical normalization chapter and its bounded-count estimate, here called (2). The assertion we need is that a complex circle $q(U-b)=c$ with $c\ne0$ cannot carry a positive \textbf{diffuse} part of the image. Otherwise restrict to that part and write $U-b=(t,c/t)$ with $t$ diffuse and nonzero. On comparisons,
+Write $U$ for the auxiliary position and $q(v)=v_1v_2$. Use the comparison law and the direct \hyperlink{c4-1-incidences-and-pair-marginals}{bounded-count estimate} of Chapter 8, (3). The assertion we need is that a complex circle $q(U-b)=c$ with $c\ne0$ cannot carry a positive \textbf{diffuse} part of the image. Otherwise restrict to that part and write $U-b=(t,c/t)$ with $t$ diffuse and nonzero. On comparisons,
 
 \[
 \fitmath{t_X/t_Y+t_Y/t_X=t_Z/t_W+t_W/t_Z .}
 \]
 
-This means either $t_X/t_Z=t_Y/t_W$ or $t_Xt_Z=t_Yt_W$. Under the independent match law both candidate marks are diffuse. In (2) partition each mark into cells of mass at most $\epsilon$ and sum, obtaining $O_K(\sqrt\epsilon)$ mass for these equalities. Thus the direct count diverges in the sense that $Q=Q_\infty$. The same is true after swapping the target order.
+This means either $t_X/t_Z=t_Y/t_W$ or $t_Xt_Z=t_Yt_W$. Under the independent match law both candidate marks are diffuse. For the bounded-count estimate partition each mark into cells of mass at most $\epsilon$ and sum, obtaining $O_K(\sqrt\epsilon)$ mass for these equalities. Thus the direct count diverges in the sense that $Q=Q_\infty$. The same is true after swapping the target order.
 
 For the direct orientation, almost every component of the independent resampling has, on its matches, a common affine map in the split coordinates with linear part $\operatorname{diag}(\lambda,\lambda^{-1})$ for some $\lambda\ne0$. Here is one way to verify the limiting assertion. Record the multiplier of each finite motion and its two translations as in \hyperlink{c18-2-data-for-a-motion-with-many-matches}{the compact parametrization}. The motion formulas hold on each independent match after passing to the limit. The normalized coefficients of (1) in that reference cannot degenerate, since a zero or infinite limiting multiplier would force one of the input or output coordinates constant on the component, whereas its marginals are absolutely continuous on the diffuse circle. Equivalently, any two typical independent matches have distinct first coordinates at both ends and determine a finite nonzero multiplier.
 
 In the translated coordinates on this circle the formulas become $t'= \lambda t+v$, $c/t'=\lambda^{-1}c/t+w$. Their product is $c$ for diffuse $t$, giving a polynomial identity after multiplication by $t$. Consequently $v=w=0$. For almost every comparison the direct motion thus gives $t_Z/t_X=t_W/t_Y$. The swapped order gives $t_W/t_X=t_Z/t_Y$ on the same comparisons. Hence $t_X^2=t_Y^2$ almost surely, impossible by the source-edge domination and diffuseness. This proves the circle exclusion.
 \chapterhead{c16}{15}{Diffuse coordinate marginals}{III  Atoms and packing}
-Use the field images and joint site limits of \hyperlink{c15}{the radial atom argument}. Write the split coordinates as $(A_X,B_X)$, their quadratic form as $q(A,B)=AB$, and assume that both limiting coordinate laws are nonconstant.
+Use the field images and joint site limits of \hyperlink{c15}{the circle exclusion}. Write the split coordinates as $(A_X,B_X)$, their quadratic form as $q(A,B)=AB$, and assume that both limiting coordinate laws are nonconstant.
 
-\textbf{Claim.} Neither coordinate has any atoms. Consequently the joint image gives zero mass to \textbf{every} complex affine line, including the two isotropic directions, and $q(U_X-U_Y)\ne0$ almost surely on independent pairs. The alternative to a global similarity in \hyperlink{c15}{the radial atom theorem} is now a completely nonatomic conditional law of the auxiliary product given the physical distance.
+\textbf{Claim.} Neither coordinate has any atoms. Consequently the joint image gives zero mass to \textbf{every} complex affine line, including the two isotropic directions, and $q(U_X-U_Y)\ne0$ almost surely on independent pairs.
 
 The issue is a positive population on one isotropic line on which the other coordinate is diffuse. Comparing its incident edges with another population gives incidences between points and complex affine lines. Here the incidence estimate for bounded match counts in the original plane is too strong for such an incidence law. At positive local dimensions we use two different resolutions in the slope and intercept. To deal with lower dimension zero we use local similarities and additive energy.
 
@@ -1788,7 +1788,7 @@ of Hausdorff dimension zero by Section 2. Restrict the multiplicative triple to 
 
 \topic{c16-6-removing-joint-atoms}{6. Removing joint atoms}
 
-Suppose $U$ has a point atom $b$. If there is positive mass with $q(U-b)\ne0$, use cross comparisons from the atom to this population. The two target endpoints must have equal $q(U-b)$ on a set of positive independent pair measure by two-site domination. Hence there is a nonzero atom of that product. This contradicts \hyperlink{c15}{the circle and two-atom exclusions}. Otherwise the sites are supported on the vertical and horizontal lines through $b$. By the diffuse isotropic-line exclusion they are then countably supported. Two atoms must differ in both coordinates if both marginals are nonconstant, again impossible. Thus there are no joint atoms.
+Suppose $U$ has a point atom $b$. If there is positive mass with $q(U-b)\ne0$, use cross comparisons from the atom to this population. The two target endpoints must have equal $q(U-b)$ on a set of positive independent pair measure by two-site domination. Hence there is a nonzero atom of that product. This contradicts \hyperlink{c15}{the circle exclusion} or, for a point atom on that circle, \hyperlink{c11-3-two-atoms-with-a-nonisotropic-difference}{the two-atom exclusion}. Otherwise the sites are supported on the vertical and horizontal lines through $b$. By the diffuse isotropic-line exclusion they are then countably supported. Two atoms must differ in both coordinates if both marginals are nonconstant, again impossible. Thus there are no joint atoms.
 
 Finally any coordinate atom would give either a joint atom or a positive diffuse population on its isotropic line. Both alternatives have been excluded. This proves the claim.
 \chapterhead{c17}{16}{Gaussian tests}{III  Atoms and packing}
@@ -1930,7 +1930,7 @@ Indeed before averaging, the respective bounded summands converge weakly to the 
 
 As $M\to\infty$ the first limits tend in $L^1$ to $A(x)A(z)$ and $B(y)B(w)$. The second limit tends in $L^1(Q)$ to $H(x,y)$ because $R^M\to R$ in $L^2(\widehat\mu^2)$, both edge marginals of $\widehat Q$ are dominated by $\widehat\mu^2$, and $R$ has equal values on the two edges. This uses Cauchy--Schwarz for the difference of the mixed products. Take a diagonal sequence of such lists with $M\to\infty$, giving all the assertions in probability. Norm estimates on the pair spaces also hold on $Q_K$ by domination.
 
-Choose $\rho'$ strictly between $1/3$ and $\rho$. Restrict $E\times E$ to a set of positive $Q_K$-mass where both limiting squared norms exceed some fixed $\tau>0$. Use the normalized vector directions only at pairs where the corresponding squared norm is at least $\tau/2$, declaring all other pairs inactive. By (6), on a set of $Q_K$-mass bounded below independently of the list, both vectors are active and their normalized scalar product exceeds $\rho'$ for every sufficiently late list. On two independent pairs the scalar product of normalized directions tends to zero in probability on the event of simultaneous activity, in the sense that the probability of activity and an absolute scalar product above any fixed tolerance tends to zero.
+Choose $\rho'$ strictly between $1/3$ and $\rho$. Restrict $E\times E$ to a set of positive $Q_K$-mass where both limiting squared norms exceed some fixed $\tau>0$. Use the normalized vector directions only at pairs where the corresponding squared norm is at least $\tau/2$, declaring all other pairs inactive. By (6), for each sufficiently late list both vectors are active and their normalized scalar product exceeds $\rho'$ on a set of $Q_K$-mass bounded uniformly below. The set may depend on the list. On two independent pairs the scalar product of normalized directions tends to zero in probability on the event of simultaneous activity, in the sense that the probability of activity and an absolute scalar product above any fixed tolerance tends to zero.
 
 \topic{c17-5-gaussian-thresholds}{5. Gaussian thresholds}
 
@@ -2103,15 +2103,15 @@ Let $\mathcal V$ consist of complex matrices with zero diagonal constant on each
 
 \topic{c19-2-a-derivative-estimate-in-maximum-norm}{2. A derivative estimate in maximum norm}
 
-Define $\Phi(X)$ by taking all differences $q(X_i-X_j)-q(X_l-X_p)$ between ordered edges of the same class. Let $A_X$ be its derivative, so $A_X V$ consists of all corresponding differences of $L_{\Delta X}(\Delta V)$. We prove there are at most $M$ scalar entries, extracted by $P_X$, such that
+Define $\Phi(X)$ by taking all differences $q(X_i-X_j)-q(X_l-X_p)$ between ordered edges of the same class. Let $A_X$ be its derivative, so $A_X V$ consists of all corresponding differences of $L_{\Delta X}(\Delta V)$.
+
+Write $D_X(V)_{ij}=L_{\Delta X}(\Delta V)$. Copy one representative value to every entry of its class and set the diagonal to zero. The resulting $F\in\mathcal V$ satisfies
 
 \[
-\fitmath{\|V\|_\infty\le B\max(\|A_XV\|_\infty,\|P_X V\|_\infty)}\tag{4}
+\fitmath{\|D_X(V)-F\|_\infty\le \|A_XV\|_\infty.}\tag{4}
 \]
 
-with $M,B$ bounded only in terms of $C',k_0,k_1,\kappa$.
-
-Write $D_X(V)_{ij}=L_{\Delta X}(\Delta V)$. It differs from some $F\in\mathcal V$ by at most $\|A_XV\|_\infty$ entrywise, by taking one representative per class. Since $\|D_X(V)\|_2\ll\|V\|_2$, (3) and the triangle inequality give
+Since $\|D_X(V)\|_2\ll\|V\|_2$, (3) and the triangle inequality give
 
 \[
 \fitmath{\|V\|_\infty\ll\|V\|_2+\|A_XV\|_\infty.}\tag{5}
@@ -2120,7 +2120,7 @@ Write $D_X(V)_{ij}=L_{\Delta X}(\Delta V)$. It differs from some $F\in\mathcal V
 Indeed on row $i$ the root mean square of $L_{\Delta X}(V_i)$ over $J_i$ is at least $\sqrt\kappa |V_i|$ by (2), while that of $L_{\Delta X}(V_j)$ is $O(\|V\|_2)$. Here and below the implicit constants may use the fixed parameters.
 \bookmark[dest=c40,level=0]{IV  Dimension}
 \chapterhead{c40}{19}{One-scale information bounds}{IV  Dimension}
-\contextnote{This is the real model calculation for the next two chapters. Here $\mu$ is a bounded diffuse planar probability giving zero mass to lines, $\lambda$ dominates the pinned distance laws, and Q is the limiting comparison measure. Use the reversing match lists with the incidence and comparison bounds of Part II. The complex proof counts directly on the finite sets at each fixed scale.}
+\contextnote{Use bounded real configurations as in Chapter 11. The point limit $\mu$ is diffuse and line-null. Along the same subsequence take the comparison limit Q and the weak limit $\lambda$ of the measures placing mass 1/n at each distinct positive distance. Thus $\lambda$ dominates the pinned laws. Grid boundaries are $\mu$-null. The complex argument in the next chapters also counts at fixed scale before taking limits.}
 
 \topic{c40-1-statement}{1. Statement}
 
@@ -2190,14 +2190,14 @@ Consider a reversing list realizing a comparison in this sum. Its axis is within
 
 possible cells on the two sides by the lower mass bounds and (2).
 
-Write $a,b$ for the counts in the list of matches within single cells of $U_j,V_l$, respectively. In the following integrals use the sum of reversing list measures from the resampling setup, restricted to lists realizing at least one kept comparison. When $a\ge 2N_U$ at least $a^2/(2N_U)$ ordered pairs of distinct matches in the list lie in the same $U_j$ cell. The three-slot marginal bound gives
+Write $a,b$ for the counts in the list of matches within single cells of $U_j,V_l$, respectively. Fix $r$ and the kept cell pairs. Integrals below denote upper limits of finite sums with weight $n^{-3}$ over reversing motions realizing at least one kept comparison. Apply the estimates before taking limits. The cell probabilities and comparison masses converge by marginal domination. When $a\ge 2N_U$ at least $a^2/(2N_U)$ ordered pairs of distinct matches in the list lie in the same $U_j$ cell. The three-slot marginal bound gives
 
 \[
 \fitmath{\int_{\{a\ge2N_U\}} a^2\ \le
 2N_U\sum_{A\subset U_j}\mu(A)^3\ \lesssim_L\ p^{3/2}}
 \]
 
-where the sum is over the $r$-cells. For $2\le a<2N_U$ sum dyadic bands using \hyperlink{c4-1-incidences-and-pair-marginals}{the incidence estimate} on the set of matched pairs in a common $U_j$ cell. This set has product mass at most $p$. Consequently
+where the sum is over the $r$-cells. For $2\le a<2N_U$ sum dyadic bands using \hyperlink{c4-1-incidences-and-pair-marginals}{the incidence estimate} with reflected targets on the set of matched pairs in a common $U_j$ cell. This set has product mass at most $p$. Consequently
 
 \[
 \fitmath{\int_{\{a\ge2\}} a^2\lesssim_L (1+j)p^{3/2},\qquad
@@ -2206,7 +2206,7 @@ where the sum is over the $r$-cells. For $2\le a<2N_U$ sum dyadic bands using \h
 
 On lists with $a,b\ge2$, Cauchy--Schwarz bounds the integral of $ab$ by $O_L((1+j)p^{3/4}q^{3/4})$, sufficient since $p\le q$.
 
-For the cases with one count equal to one, if the other exceeds $K=\lceil p^{-2}\rceil+1$, the integral of $ab$ is $O(1/K)$ by the total second factorial moment bound from the comparison mass. Otherwise partition the matched-pair set for $V_l$ into at most $1+q/p$ Borel subsets of product mass at most $p$, possible by diffuseness. For each part combine it with the matched-pair set for $U_j$. The combined count on the lists under consideration is at most $2K$. Its second factorial moment there is $O(p^{3/2}\log(2K))$ by the same dyadic estimate. This bounds all cross pairs involving that part. Summation gives $O((1+j)\sqrt p\,q)$, proving (3). When $p>q$ interchange the two populations.
+For the cases with one count equal to one, if the other exceeds $K=\lceil p^{-2}\rceil+1$, the integral of $ab$ is $O(1/K)$ by the total second factorial moment bound from the comparison mass. Otherwise split the finite matched-pair family for $V_l$ into $\lceil q/p\rceil$ nearly equal parts, each of size at most $(p+o(1))n^2$ since the total is at most $(q+o(1))n^2$. For each part combine it with the matched-pair set for $U_j$. The combined count on the lists under consideration is at most $2K$. Its second factorial moment there is $O(p^{3/2}\log(2K))$ by the same dyadic estimate. This bounds all cross pairs involving that part. Summation gives $O((1+j)\sqrt p\,q)$, proving (3). When $p>q$ interchange the two populations.
 
 \topic{c40-5-passing-to-length-probabilities}{5. Passing to length probabilities}
 
@@ -2216,7 +2216,15 @@ Assume $j\ge l$, and consider kept cells with a witness also satisfying
 \fitmath{\lambda([D-10r,D+10r])<\eta\,\sqrt p/(1+j)^4 .}
 \]
 
-This interval contains every length between the cells. By \hyperlink{c6-1-the-space-of-functions-determined-by-length}{the comparison lower bound} by Cauchy--Schwarz, each such cell pair contributes at least
+For $E=A\times B$ this closed interval $I$ contains every length between the cells. At fixed $r$ let $e_d$ count finite ordered edges in $E$ of length $d$. Cauchy--Schwarz over the labels in $I$ gives
+
+\[
+\fitmath{\left(n^{-2}\sum_d e_d\right)^2\le
+ \lambda_n(I)\,n^{-3}\sum_d e_d^2,\qquad
+ \lambda_n=n^{-1}\sum_{d\ \mathrm{distinct}}\delta_d .}
+\]
+
+The edge and comparison masses converge by the null boundaries. Since $\limsup_n\lambda_n(I)\le\lambda(I)$, we get $(\mu(A)\mu(B))^2\le\lambda(I)Q(E\times E)$. Using $\mu(A)>p/e$ and $\mu(B)>q/e$, each such cell pair contributes at least
 
 \[
 \fitmath{\mu(A)\mu(B)\cdot e^{-2} \sqrt p\,q(1+j)^4/\eta}
