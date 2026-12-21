@@ -8,7 +8,7 @@
 \definecolor{sea}{HTML}{006459}
 \usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Counting triangle shapes in isosceles-free planar sets},pdfauthor={Priyamdalwadi},pdfsubject={A proposed alternative proof of the planar Erdos--Davies conjecture. AI-generated research draft.},pdfkeywords={Erdos problem 657, distinct distances, entropy, number fields}}
+\hypersetup{pdftitle={Counting triangle shapes in isosceles-free planar sets},pdfauthor={Priyamdalwadi},pdfsubject={A proposed alternative proof of the planar Erdos--Davies conjecture. Research draft prepared with the help of ChatGPT.},pdfkeywords={Erdos problem 657, distinct distances, entropy, number fields}}
 \newcommand{\contributor}{Priyamdalwadi}
 \newcommand{\firstpr}{https://github.com/lefttosolve2/open-math-agents/pull/330503}
 \newcommand{\prjob}{https://github.com/lefttosolve2/open-math-agents/actions/runs/50729607789/job/156540215996}
@@ -56,8 +56,10 @@ Let \(D(n)\) be the minimum number of positive distances determined by \(n\) poi
 \smalllabel{Earlier public submission}\par
 \href{\firstpr}{ThVerg submitted a Lean proof of the full planar statement} on 21 December 2026 before this draft was completed. The \href{\prjob}{repository's automated compilation and axiom check} passed. The submission was still open when checked. It uses bounds for subsets on lines and circles and a finite-scale contradiction. We learned of it after developing the argument here and claim no priority for the result. Its checks do not validate this manuscript.
 \par\vspace{6pt}
-\smalllabel{Research process and review status}\par
-\contributor{} selected the problem and directed the project. OpenAI Codex and its AI agents developed the mathematical arguments, wrote the manuscript, searched the literature and performed the internal checks. This work has no independent human peer review or formal verification. The passage from arbitrary real coordinates to a uniform field degree merits particular scrutiny. We identify the methods adapted from Yifei Wang's work on crescent configurations in the text.
+\smalllabel{Acknowledgment and review status}\par
+Prepared with the help of ChatGPT. \contributor{} selected the problem and directed the project. OpenAI Codex developed the proposed arguments, searched the literature, drafted the paper and performed the internal checks. We identify the methods adapted from Yifei Wang's work on crescent configurations in the text.
+
+\contributor's review is pending. The paper has not undergone independent peer review or formal verification. The passage from arbitrary real coordinates to a uniform field degree merits particular scrutiny.
 \par\vspace{5pt}
 \smalllabel{Reading the argument}\par
 Start with the \hyperlink{c0}{main argument} and the \hyperlink{c35}{proof guide}. The supporting chapters give the details. Section and equation labels are local to each chapter. Green text links to supporting passages and primary sources.
@@ -348,9 +350,9 @@ already contradicts the inequality. No simultaneous diagonal limit over
 all positive tolerances is necessary for the contradiction.
 
 \textbf{Scope of the checks.}
-The three internal AI readings covered the comparisons and packing,
+The three internal checks covered the comparisons and packing,
 the dimension and degree arguments, and the final arithmetic and entropy
-estimates, respectively. The later readings relied on the earlier inputs.
+estimates, respectively. The later checks relied on the earlier inputs.
 In particular, a problem in the dimension argument would affect the
 application to arbitrary real configurations even if the two counts and
 the recovery estimate stand for configurations in bounded-degree fields.

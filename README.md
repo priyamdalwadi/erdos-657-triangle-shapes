@@ -2,7 +2,9 @@
 
 **A proposed alternative proof of the planar Erdős–Davies conjecture**
 
-Priyamdalwadi · 21 December 2026 · AI-generated research draft for public review
+Priyamdalwadi · 21 December 2026 · Research draft for public review
+
+Prepared with the help of ChatGPT. Priyamdalwadi selected the problem and directed the project. OpenAI Codex developed the proposed arguments, searched the literature, drafted the paper and performed the internal checks.
 
 [Read the paper (PDF)](main.pdf) · [Download the pdfLaTeX source](main.tex) · [Report an issue](https://github.com/priyamdalwadi/erdos-657-triangle-shapes/issues)
 
@@ -24,9 +26,9 @@ The main argument occupies pp. 3–8. The guide on pp. 9–13 maps the dependenc
 
 Please identify the chapter, section, and disputed inference in any report. An example that breaks a lemma, a missing hypothesis or a correction is especially useful.
 
-## Provenance and limits
+## Review status
 
-Priyamdalwadi selected the problem and directed the project. OpenAI Codex and its AI agents developed the mathematics, researched prior work, wrote the text and conducted the internal reviews. These reviews found no outstanding gap in their assigned arguments. **The manuscript has no independent human peer review or formal verification.** Errors may remain.
+**Priyamdalwadi’s review is pending.** The internal checks found no outstanding gap in the arguments examined. The paper has not undergone independent peer review or formal verification. Errors may remain.
 
 The paper identifies ideas adapted from [Yifei Wang’s manuscript](https://hexagonmath.org/2612.02041v1) and uses a [uniform result on rational points](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/). That external verification covers the arithmetic input. All mathematical references and the earlier proof record are linked in the PDF.
 
