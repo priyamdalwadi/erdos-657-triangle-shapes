@@ -2,6 +2,8 @@
 
 **The triangle-shape argument has two remaining geometric inputs.** Of the three statements in [Reduction.lean](../formal/Erdos657/Reduction.lean), square uniformity and the lower bound on shapes are now proved without the earlier planar conclusion. The bounded-degree reduction remains open on this route. A separate check proves all three statements by using the earlier planar theorem.
 
+**Persistent cancellation.** [LayoutGraph](../priority/LayoutGraph.lean) proves graph exclusion under a uniform lower bound on the sum projection. [LayoutPressure](../priority/LayoutPressure.lean) forces near cancellation on every large subset of some positive fraction under the graph assumptions. The remaining theorem [VisibilityJoined](../priority/VisibilityJoined.lean) takes `TangentGap` alongside `ProjectionRich` or `PredictablePair`. These inputs are open. See the [details and quantifiers](refined-estimates.md#graph-exclusion-under-a-projection-bound).
+
 **Nested partitions.** [HierarchyJoined](../priority/HierarchyJoined.lean) gives two conditional implications. Each needs the [nested two-disk exclusion](../priority/ShellNested.lean). The second input can be [ProjectionRich](../priority/VFlowExactShadow.lean) or [PredictablePair](../priority/VFlowExactCriterion.lean). All three conditions remain open. The [proof map](refined-estimates.md#nested-partitions-and-projection-tests) describes the new partition and counting estimates.
 
 **One-pivot reduction.** [PartitionJoined](../priority/PartitionJoined.lean) gives two further sufficient conditions alongside `IslandGap`. [DenseDegree](../priority/VFlowDense.lean) asks for bounded individual degrees on many scaled squared distances. [PivotBound](../priority/VFlowPivot.lean) tests frequently repeated distances from one point. The [separated partition](../priority/ShellPartition.lean) controls the number, populations and losses of small disks. The [proof map](refined-estimates.md#partitions-and-individual-degrees) explains why these estimates still leave both inputs open.
@@ -94,7 +96,7 @@ The [arithmetic transcript](../arithmetic/result.txt) records the declaration co
 After the prerequisites above, run this once from the workspace root.
 
 ```sh
-python erdos657/priority/verify_joined.py hierarchy
+python erdos657/priority/verify_joined.py visibility
 ```
 
 This runs the entire chain through `GeometryAudit`, including the special cases and the conditional limits. Earlier stopping points are optional. Each row includes the previous rows.
@@ -118,8 +120,13 @@ This runs the entire chain through `GeometryAudit`, including the special cases 
 | `refinement` | Joint concentration, matching bounds, length generation and the conditional two-pin theorem |
 | `partition` | Separated disks, direct matching ranks, projections and conditional individual degree bounds |
 | `hierarchy` | Adaptive resolutions, nested partitions, weighted tests and conditional projection bounds |
+| `visibility` | Visible projections, persistent tangency and the combined four-stage replay |
 
 ### Checking the geometric extension
+
+[VisibilityAudit.lean](../priority/VisibilityAudit.lean) prints the three open conditions, nine theorem types and 76 axiom reports. [VisibilityReplay.lean](../priority/VisibilityReplay.lean) checks 186 declarations in 28 modules over the hierarchy stage.
+
+[MilestonesReplay.lean](../priority/MilestonesReplay.lean) starts again at the earlier geometric baseline with the required affine velocity and mathlib imports. It replays the 174 modules from the four latest stages together, for a total of 1,423 declarations. It checks for 50 selected theorem names afterward. [The transcript](../priority/visibility-result.txt) records both replays. This was a kernel replay over the existing compiled baseline. The reproduction command builds each stage before running its replay.
 
 [HierarchyAudit.lean](../priority/HierarchyAudit.lean) prints three conditions, 17 theorem types and 200 axiom reports. [HierarchyReplay.lean](../priority/HierarchyReplay.lean) replays 575 declarations in 65 modules, starting from the partition stage with the project's affine velocity module and the mathlib logarithm import. The [transcript](../priority/hierarchy-result.txt) records the checks.
 

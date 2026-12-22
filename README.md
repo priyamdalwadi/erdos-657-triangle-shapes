@@ -18,24 +18,16 @@ This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If
 
 The [single-point result](priority/AffinePin.lean) requires just one point with at least $n/A$ such neighbors, provided each of their distances occurs on at least $n/B$ ordered pairs for fixed $A,B>0$. Whether such a point must exist in a hypothetical counterexample is open. [The Lean audit](priority/affine-result.txt) shows the three special cases and the conditional implications for the unrestricted limit.
 
-**Two inputs are still missing for arbitrary real coordinates.** The [nested partition theorem](priority/HierarchyJoined.lean) needs a contradiction for two separated clusters and an arithmetic condition on projections. It also gives a version using exact affine predictions between embeddings. The [proof map](review/refined-estimates.md#nested-partitions-and-projection-tests) and [65-module audit](priority/hierarchy-result.txt) give the hypotheses and the checks.
+**The unrestricted alternative proof still has two gaps.** The [latest theorem](priority/VisibilityJoined.lean) states exactly what it assumes. The [proof map](review/refined-estimates.md#graph-exclusion-under-a-projection-bound) explains the quantifiers. Earlier stages give other sufficient conditions, including the [velocity estimate](priority/GeometryJoined.lean) and [a test from one point](priority/PartitionJoined.lean).
 
-The earlier [geometric route](priority/GeometryJoined.lean) takes `IslandGap` and `SampledDecay`. Its [transcript](priority/geometry-result.txt) prints both hypotheses, the resulting conditional theorem and 237 axiom reports.
+| Step | What Lean proves | What remains |
+| --- | --- | --- |
+| Uniform packing | [Packing theorem](priority/TurnFinish.lean) | Complete |
+| Local arithmetic and triangle counting | [Lower bound on triangle shapes](priority/TwoJoined.lean) | Complete |
+| Graph exclusion | [Diffuse samples](priority/BandDiffuse.lean) and [samples with a uniform lower bound on the sum projection](priority/LayoutGraph.lean) | Exclude [persistent near cancellation](priority/LayoutRemaining.lean) in a nested two-disk configuration. |
+| Field degree | [Recovery from exact predictions](priority/VFlowExactRecover.lean) and [a projection criterion](priority/VFlowExactShadow.lean) | Prove enough exact predictions between embeddings or enough projections of bounded algebraic degree. |
 
-| Step | Status and proof |
-| --- | --- |
-| Uniform packing | [Proved](priority/TurnFinish.lean) |
-| Local arithmetic construction | [Proved, including the lower bound on triangle shapes](priority/TwoJoined.lean) |
-| Graph exclusion | [Proved for diffuse horizontal samples](priority/BandDiffuse.lean). [Two separated concentrations](priority/BandIslands.lean) remain to be excluded. [Nested partitions](priority/ShellNested.lean) on both sides are proved. |
-| Velocity rigidity | [Small distance classes](priority/DriveSparse.lean) are handled. The [uniform estimate for larger classes](priority/DriveSampled.lean) remains open. |
-
-**Other sufficient conditions.** The [one-pivot theorem](priority/PartitionJoined.lean) asks for a point with many frequently repeated distances whose squares have individually bounded algebraic degrees after one common scaling. The distances may belong to different number fields. This condition is open.
-
-[Separated partitions](priority/ShellPartition.lean) now control the size of each cell and the number of points lost between cells. [Direct distance matchings](priority/IslandForceRankLength.lean) give a [depth bound](priority/GeoTreeDisplay.lean) under additional visibility assumptions. See the [proof map](review/refined-estimates.md#partitions-and-individual-degrees) and the [43-module audit](priority/partition-result.txt).
-
-**An alternative to velocity rigidity.** The [two-pin theorem](priority/RefinementJoined.lean) reduces the limit to `IslandGap` and `PinBound`. We would need two points whose squared distances to the selected core, normalized by the squared distance between them, have uniformly bounded algebraic degree over the rationals. This remains open.
-
-[Joint concentration](priority/ShellJoint.lean) gives a small disk in both embedded coordinates. Under regularity, [length generation](priority/VFlowFinish.lean) bounds the degree of the split field over a bounded sample of squared distances by two. The degree of the sample field over the rationals remains uncontrolled. See the [proof map](review/refined-estimates.md#separated-disks-and-two-pins) and [Lean audit](priority/refinement-result.txt) for the 38-module extension.
+The [latest transcript](priority/visibility-result.txt) includes a combined kernel replay of 174 modules covering 1,423 declarations. The replay checks the arguments of the conditional theorems. Their remaining hypotheses are printed separately.
 
 The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). These results exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
 

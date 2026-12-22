@@ -1,0 +1,435 @@
+leanprover/lean4:v4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+VisibilityAudit.lean
+The earlier planar result and its two derived implications are absent.
+def Erdos657.Geometry.Shells.TangentGap : Prop :=
+∀ (C I : ℕ) (L d : ℝ),
+  0 < L →
+    0 < d →
+      ∃ k W,
+        ∀ (N : ℕ),
+          ∃ B n η m J F,
+            3 ≤ B ∧
+              0 < η ∧
+                0 < m ∧
+                  1 ≤ F ∧
+                    ∀ {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)}
+                      {σ : ↥(Erdos657.Lower.complexField K) →+* ℂ} {s t : Erdos657.Derivative.Vec}
+                      {o e : Erdos657.Lower.Plane K} {r : ℝ},
+                      Erdos657.Geometry.Shells.Window C I n η P U V σ s t o e (12 * r) (12 * r) (d / 2) →
+                        have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                        have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                        o ∈ P →
+                          e ∈ P →
+                            (∀ x ∈ P, ‖X x‖ ≤ L) →
+                              Erdos657.Geometry.Tube.Tube P X Y 1 0 r →
+                                Erdos657.Geometry.Shells.Persistent X Y U F m J →
+                                  ∀ (q : ℕ → ℕ),
+                                    Erdos657.Geometry.Shells.room q W = N →
+                                      Erdos657.Geometry.Shells.CanSplit X Y P U B W k q →
+                                        Erdos657.Geometry.Shells.CanSplit X Y P V B W k q → False
+def Erdos657.Velocity.Flux.ProjectionRich : Prop :=
+∀ (C : ℕ),
+  ∃ k m n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∃ a s b, (∀ (y : ↥P), s y ≠ 0) ∧ P.card ^ 2 ≤ k * Erdos657.Velocity.Flux.readings P a s b m
+def Erdos657.Velocity.Flux.PredictablePair : Prop :=
+∀ (C : ℕ),
+  ∃ k t n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∃ G ⊆ P,
+              ∃ o e,
+                e ≠ o ∧
+                  ∀ (w : Fin t → Erdos657.Core.Image (Erdos657.Core.array o e)),
+                    ∃ i j,
+                      i ≠ j ∧
+                        ∃ A B D U,
+                          P.card ^ 2 ≤
+                            k *
+                              Erdos657.Velocity.Flux.PinTest.count G.attach G.attach
+                                (Erdos657.Velocity.Flux.Predict (Erdos657.Velocity.Flux.frameImage o e (w i))
+                                  (Erdos657.Velocity.Flux.frameImage o e (w j)) A B D U)
+Erdos657.Geometry.Shells.round_layout {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)}
+  {X Y : Erdos657.Lower.Plane K → ℂ} {J D : ℕ} {B η ε : ℝ} {U' V' : Finset (Erdos657.Lower.Plane K)} {u v : ℂ} {L k : ℕ}
+  {Q A₀ G : ℝ} {l : ℕ → Erdos657.Lower.Plane K → Erdos657.Lower.Plane K × ℝ} {h q : ℕ → ℕ}
+  {c : Erdos657.Lower.Plane K → Erdos657.Lower.Plane K} {Z : Erdos657.Lower.Plane K → ℂ}
+  {l' : ℕ → Erdos657.Lower.Plane K → Erdos657.Lower.Plane K × ℝ}
+  (cu : Erdos657.Geometry.Shells.NestedCuts X Y P U U' (fun x => B) h q (L + 2) D k l)
+  (cv : Erdos657.Geometry.Shells.NestedCuts X Y P V V' (fun x => B) h q (L + 2) D k l') (dis : Disjoint U V)
+  (hk : 2 ≤ k) (hb : 3 ≤ B) (cnt : 2 * q (L + 1) ≤ J) (sm : 2 ≤ ε * ↑k) (pos : 0 < h (L + 1))
+  (cap : 6 * ↑(q L) ≤ η * ↑(h (L + 1)))
+  (w :
+    Erdos657.Geometry.Shells.Rounding X Y (U' ∪ V') L B Q A₀ G (Erdos657.Geometry.Shells.joinedRadius U' l l')
+      (Erdos657.Geometry.Shells.diskTag U' l l') c Z)
+  (ha : 64 * (1 + ‖u‖ + ‖v‖) ≤ A₀) (hg : Erdos657.Geometry.Tree.distortion J ≤ G)
+  (hh : Erdos657.Geometry.Tree.layoutGap J ≤ G) :
+  ∃ r, Erdos657.Geometry.Tree.Layout (U' ∪ V') V' Z (Erdos657.Geometry.Tree.envelope X Y (X ∘ c) (Y ∘ c) u v) r L J ε η
+Erdos657.Geometry.Shells.visible_disks {d A₀ F : ℝ} (C I : ℕ) (hf : 2 ≤ F) (hd : 0 < d) (ha : 0 < A₀) :
+  ∃ n η,
+    0 < η ∧
+      ∀ {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)} {σ : ↥(Erdos657.Lower.complexField K) →+* ℂ}
+        {s t : Erdos657.Derivative.Vec} {o e : Erdos657.Lower.Plane K} {r : ℝ},
+        Erdos657.Geometry.Shells.Window C I n η P U V σ s t o e (12 * r) (12 * r) d →
+          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+          o ∈ P →
+            e ∈ P →
+              (∀ x ∈ P, ‖X x‖ ≤ A₀) →
+                Erdos657.Geometry.Tube.Tube P X Y 1 0 r →
+                  Erdos657.Geometry.Shells.ClearView X Y U F → Erdos657.Geometry.Shells.ClearView X Y V F → False
+Erdos657.Geometry.Shells.forced_tangent {d A₀ F : ℝ} {m : ℕ} (C I J : ℕ) (hm : 0 < m) (hf : 1 ≤ F) (hd : 0 < d)
+  (ha : 0 < A₀) :
+  ∃ n η,
+    0 < η ∧
+      ∀ {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)} {σ : ↥(Erdos657.Lower.complexField K) →+* ℂ}
+        {s t : Erdos657.Derivative.Vec} {o e : Erdos657.Lower.Plane K} {r : ℝ},
+        Erdos657.Geometry.Shells.Window C I n η P U V σ s t o e (12 * r) (12 * r) d →
+          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+          o ∈ P →
+            e ∈ P →
+              (∀ x ∈ P, ‖X x‖ ≤ A₀) →
+                Erdos657.Geometry.Tube.Tube P X Y 1 0 r →
+                  Erdos657.Geometry.Shells.Persistent X Y U F m J ∨ Erdos657.Geometry.Shells.Persistent X Y V F m J
+Erdos657.Geometry.Shells.tangent_pressure {F : ℝ} {m : ℕ} (C M D : ℕ) (hm : 0 < m) (hf : 1 ≤ F) (B e : ℝ) (hb : 0 < B)
+  (he : 0 < e) :
+  ∃ N n τ,
+    0 < τ ∧
+      ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+        n ≤ P.card →
+          Erdos657.Reduction.Proper P →
+            (Erdos657.Shapes.distances P).card ≤ C * P.card →
+              ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                s.1 * s.2 ≠ 0 →
+                  have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                  have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                  (∀ x ∈ P, ‖X x‖ ≤ B) →
+                    Erdos657.Geometry.Tube.Apart P X e M →
+                      Erdos657.Geometry.Tube.Tube P X Y 1 0 τ → Erdos657.Geometry.Shells.Concentrated X Y P F m N D
+Erdos657.Geometry.Shells.no_graph_without_tangent {m : ℕ} {F : ℝ} (C M : ℕ) (hm : 0 < m) (hf : 1 ≤ F) (B e : ℝ)
+  (hb : 0 < B) (he : 0 < e) :
+  ∃ n τ,
+    0 < τ ∧
+      ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+        n ≤ P.card →
+          Erdos657.Reduction.Proper P →
+            (Erdos657.Shapes.distances P).card ≤ C * P.card →
+              ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                s.1 * s.2 ≠ 0 →
+                  have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                  have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                  (∀ x ∈ P, ‖X x‖ ≤ B) →
+                    Erdos657.Geometry.Tube.Apart P X e M →
+                      ¬Erdos657.Geometry.Shells.Tangent X Y P F m → ¬Erdos657.Geometry.Tube.Tube P X Y 1 0 τ
+Erdos657.Geometry.Shells.no_graph_clear {F : ℝ} (C M : ℕ) (hf : 1 ≤ F) (B e : ℝ) (hb : 0 < B) (he : 0 < e) :
+  ∃ n τ,
+    0 < τ ∧
+      ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+        n ≤ P.card →
+          Erdos657.Reduction.Proper P →
+            (Erdos657.Shapes.distances P).card ≤ C * P.card →
+              ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                s.1 * s.2 ≠ 0 →
+                  have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                  have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                  (∀ x ∈ P, ‖X x‖ ≤ B) →
+                    Erdos657.Geometry.Tube.Apart P X e M →
+                      Erdos657.Geometry.Shells.ClearView X Y P F → ¬Erdos657.Geometry.Tube.Tube P X Y 1 0 τ
+Erdos657.Geometry.Shells.islands_of_tangent (h : Erdos657.Geometry.Shells.TangentGap) :
+  Erdos657.Geometry.Bands.IslandGap
+Erdos657.Finite.minimum_from_tangent_projections (islands : Erdos657.Geometry.Shells.TangentGap)
+  (readings : Erdos657.Velocity.Flux.ProjectionRich) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+Erdos657.Finite.minimum_from_tangent_predictions (islands : Erdos657.Geometry.Shells.TangentGap)
+  (agree : Erdos657.Velocity.Flux.PredictablePair) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Geometry.Shells.NestedCuts.sibling_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.disk_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.common_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.radius_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.disk_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.path_iff_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.path_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.sideDisk_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.sideDisk_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.diskTag_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.diskTag_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.diskTag_cell_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.diskTag_cell_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.diskTag_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.label_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.cross_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.small_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.combine_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.tag_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Visibility.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.iff_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Rounding.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.layoutGap_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.layoutGap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.clearRadius_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.expanded_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.expanded_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.expanded_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.expanded_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.expanded_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.layout_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.layout_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.disk_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.NestedCuts.disk_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.tagged_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.layout_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.layout_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.level_fits_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.layout_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.round_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.choose_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.paired_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.visible_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.parallel_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.chord_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.span_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.projection_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.span_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Window.visible_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.view_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.view_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.visible_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.visible_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.tangent_or_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Window.restrict_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.forced_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Concentrated.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.island_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.sparse_or_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.tangent_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.nested_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.islands_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.no_graph_without_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.no_graph_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.span_vs_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.visible_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_tangent_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_tangent_predictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+VisibilityReplay.lean
+replayed NestedCutsDecay (8 declarations)
+replayed LayoutRounding (30 declarations)
+replayed LayoutCountTag (12 declarations)
+replayed LayoutCombine (8 declarations)
+replayed LayoutAnchors (7 declarations)
+replayed LayoutCells (11 declarations)
+replayed LayoutChooseRadius (11 declarations)
+replayed LayoutChoose (6 declarations)
+replayed LayoutCountMass (4 declarations)
+replayed LayoutCount (7 declarations)
+replayed LayoutCountRoom (3 declarations)
+replayed LayoutFromCuts (6 declarations)
+replayed LayoutLimits (17 declarations)
+replayed LayoutObstruction (2 declarations)
+replayed LayoutVisibleCore (5 declarations)
+replayed LayoutVisible (2 declarations)
+replayed LayoutView (8 declarations)
+replayed LayoutCutoff (1 declarations)
+replayed LayoutExclusion (3 declarations)
+replayed LayoutTangent (3 declarations)
+replayed LayoutPersistent (2 declarations)
+replayed LayoutSparse (6 declarations)
+replayed LayoutPressure (8 declarations)
+replayed LayoutRemaining (9 declarations)
+replayed LayoutGraph (2 declarations)
+replayed LayoutVisibleSplit (3 declarations)
+replayed VisibilityJoined (2 declarations)
+replayed VisibilityAudit (0 declarations)
+Kernel replay complete for 28 modules.
+
+MilestonesReplay.lean
+replayed GeoTreeCuts (42 declarations)
+replayed GeoTreeWindow (15 declarations)
+replayed GeoTreeEstimate (1 declarations)
+replayed GeoTreeJoined (19 declarations)
+replayed GeoTreeLag (6 declarations)
+replayed GeoTreeShadow (19 declarations)
+replayed GeoTreeTail (2 declarations)
+replayed GeoTreeComplex (23 declarations)
+replayed GeoTreeDirections (16 declarations)
+replayed GeoTreeMotion (3 declarations)
+replayed IslandForceCore (24 declarations)
+replayed IslandForceAsym (11 declarations)
+replayed IslandForceCode (9 declarations)
+replayed IslandForceFamily (9 declarations)
+replayed IslandForceProjection (9 declarations)
+replayed IslandForceTurn (4 declarations)
+replayed ShellWindow (29 declarations)
+replayed ShellChunk (7 declarations)
+replayed ShellJoint (6 declarations)
+replayed ShellLabels (13 declarations)
+replayed ShellPins (7 declarations)
+replayed ShellSlice (5 declarations)
+replayed ShellPair (6 declarations)
+replayed VFlowError (6 declarations)
+replayed VFlowProbe (7 declarations)
+replayed VFlowSecant (8 declarations)
+replayed VFlowCell (8 declarations)
+replayed VFlowCode (6 declarations)
+replayed VFlowDegree (2 declarations)
+replayed VFlowRefine (3 declarations)
+replayed VFlowFrame (5 declarations)
+replayed VFlowFixed (2 declarations)
+replayed VFlowFinish (6 declarations)
+replayed VFlowScalar (8 declarations)
+replayed VFlowRatio (6 declarations)
+replayed VFlowPins (8 declarations)
+replayed RefinementJoined (2 declarations)
+replayed RefinementAudit (0 declarations)
+replayed GeoTreeAngles (22 declarations)
+replayed GeoTreeChain (4 declarations)
+replayed GeoTreeAlternative (3 declarations)
+replayed GeoTreeDetect (1 declarations)
+replayed GeoTreeChoice (1 declarations)
+replayed GeoTreeVisible (8 declarations)
+replayed IslandForceRankFamily (15 declarations)
+replayed GeoTreePrune (4 declarations)
+replayed GeoTreeData (18 declarations)
+replayed IslandForceRankInterval (5 declarations)
+replayed IslandForceRankScore (5 declarations)
+replayed IslandForceRankCharge (3 declarations)
+replayed IslandForceRank (1 declarations)
+replayed GeoTreeRank (1 declarations)
+replayed IslandForceRankLength (1 declarations)
+replayed GeoTreeDisplay (2 declarations)
+replayed ShellCenter (7 declarations)
+replayed ShellHeavy (10 declarations)
+replayed ShellSatellite (10 declarations)
+replayed ShellRing (17 declarations)
+replayed ShellIsolate (1 declarations)
+replayed ShellGuard (7 declarations)
+replayed ShellMany (12 declarations)
+replayed ShellThin (8 declarations)
+replayed ShellBudget (6 declarations)
+replayed ShellCover (13 declarations)
+replayed ShellDisjoint (4 declarations)
+replayed ShellPartition (20 declarations)
+replayed VFlowElim (13 declarations)
+replayed VFlowGeom (13 declarations)
+replayed VFlowQuartic (7 declarations)
+replayed VFlowRepeat (4 declarations)
+replayed VFlowFields (14 declarations)
+replayed VFlowSolve (6 declarations)
+replayed VFlowBridge (3 declarations)
+replayed VFlowCommon (1 declarations)
+replayed VFlowLimit (7 declarations)
+replayed VFlowDense (12 declarations)
+replayed VFlowPivot (6 declarations)
+replayed VFlowExtend (1 declarations)
+replayed VFlowOrbit (2 declarations)
+replayed PartitionJoined (2 declarations)
+replayed PartitionAudit (0 declarations)
+replayed GeoTreeWeights (15 declarations)
+replayed IslandForceBinPath (23 declarations)
+replayed IslandForceBinOrder (9 declarations)
+replayed IslandForceBinPredict (8 declarations)
+replayed IslandForceBinRound (5 declarations)
+replayed IslandForceBinKeep (6 declarations)
+replayed IslandForceBinMeasure (2 declarations)
+replayed IslandForceBinTarget (14 declarations)
+replayed IslandForceBinPin (10 declarations)
+replayed GeoTreePin (1 declarations)
+replayed GuardMergeScale (8 declarations)
+replayed ShellBoth (5 declarations)
+replayed ShellLocal (13 declarations)
+replayed GuardMergeNet (3 declarations)
+replayed GuardMerge (3 declarations)
+replayed IslandForceBinCredit (10 declarations)
+replayed IslandForceBinBill (5 declarations)
+replayed IslandForceBinSplit (21 declarations)
+replayed IslandForceBinNode (6 declarations)
+replayed IslandForceBinRun (24 declarations)
+replayed IslandForceBinLayer (6 declarations)
+replayed IslandForceBinQuant (10 declarations)
+replayed IslandForceBinEnds (2 declarations)
+replayed IslandForceBinProfit (7 declarations)
+replayed IslandForceBinAccount (8 declarations)
+replayed IslandForceBinEntropy (4 declarations)
+replayed IslandForceBinMask (4 declarations)
+replayed IslandForceBinSave (6 declarations)
+replayed IslandForceBinWeighted (2 declarations)
+replayed IslandForceBinLoss (14 declarations)
+replayed IslandForceBinDetect (1 declarations)
+replayed NestedCutsAddress (20 declarations)
+replayed NestedCutsPrune (7 declarations)
+replayed NestedCutsMass (5 declarations)
+replayed NestedCuts (21 declarations)
+replayed NestedCutsPlan (10 declarations)
+replayed ShellDiagonal (2 declarations)
+replayed ShellEnergy (6 declarations)
+replayed ShellDrop (7 declarations)
+replayed ShellTypical (35 declarations)
+replayed ShellAdaptive (7 declarations)
+replayed ShellConsequence (8 declarations)
+replayed ShellCoupled (5 declarations)
+replayed ShellLayers (17 declarations)
+replayed ShellLayerGap (7 declarations)
+replayed ShellNested (11 declarations)
+replayed ShellReduction (7 declarations)
+replayed VFlowMix (30 declarations)
+replayed VFlowFlat (8 declarations)
+replayed VFlowList (9 declarations)
+replayed VFlowRelative (17 declarations)
+replayed VFlowDispersed (7 declarations)
+replayed VFlowProportion (8 declarations)
+replayed VFlowExactSkew (10 declarations)
+replayed VFlowExactPlane (3 declarations)
+replayed VFlowExactPins (11 declarations)
+replayed VFlowExactPredict (3 declarations)
+replayed VFlowExactRecover (6 declarations)
+replayed VFlowExactCriterion (8 declarations)
+replayed VFlowExactProject (6 declarations)
+replayed VFlowExactCollide (3 declarations)
+replayed VFlowExactShadow (7 declarations)
+replayed VFlowExactOffset (7 declarations)
+replayed HierarchyJoined (2 declarations)
+replayed HierarchyAudit (0 declarations)
+replayed NestedCutsDecay (8 declarations)
+replayed LayoutRounding (30 declarations)
+replayed LayoutCountTag (12 declarations)
+replayed LayoutCombine (8 declarations)
+replayed LayoutAnchors (7 declarations)
+replayed LayoutCells (11 declarations)
+replayed LayoutChooseRadius (11 declarations)
+replayed LayoutChoose (6 declarations)
+replayed LayoutCountMass (4 declarations)
+replayed LayoutCount (7 declarations)
+replayed LayoutCountRoom (3 declarations)
+replayed LayoutFromCuts (6 declarations)
+replayed LayoutLimits (17 declarations)
+replayed LayoutObstruction (2 declarations)
+replayed LayoutVisibleCore (5 declarations)
+replayed LayoutVisible (2 declarations)
+replayed LayoutView (8 declarations)
+replayed LayoutCutoff (1 declarations)
+replayed LayoutExclusion (3 declarations)
+replayed LayoutTangent (3 declarations)
+replayed LayoutPersistent (2 declarations)
+replayed LayoutSparse (6 declarations)
+replayed LayoutPressure (8 declarations)
+replayed LayoutRemaining (9 declarations)
+replayed LayoutGraph (2 declarations)
+replayed LayoutVisibleSplit (3 declarations)
+replayed VisibilityJoined (2 declarations)
+replayed VisibilityAudit (0 declarations)
+Kernel replay complete for 174 modules.

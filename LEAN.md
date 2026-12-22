@@ -4,10 +4,12 @@ Priyamdalwadi · Counting triangle shapes in isosceles-free planar sets
 
 [Start with the proof status and reproduction guide](review/lean-status.md).
 
-This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. The diffuse case of graph exclusion is proved. One route to the unrestricted limit needs a two-disk exclusion and a uniform estimate for large distance classes. A second route combines the two-disk exclusion with a bound on the algebraic degrees of normalized squared distances to two points. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
+This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. Graph exclusion is proved for the diffuse case and under a uniform lower bound on the sum projection. Persistent cancellation remains open. One route to the unrestricted limit needs a two-disk exclusion and a uniform estimate for large distance classes. A second route combines the two-disk exclusion with a bound on the algebraic degrees of normalized squared distances to two points. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
 
 | Read | Purpose |
 | --- | --- |
+| [Projection and tangency](priority/VisibilityJoined.lean) and [audit](priority/visibility-result.txt) | Inspect the graph result, the persistent cancellation condition and the replay of 28 modules. |
+| [Combined kernel replay](priority/MilestonesReplay.lean) | Replay all 174 modules from the refinement through the visibility stage over the earlier geometric baseline. |
 | [Nested partitions and projections](priority/HierarchyJoined.lean) and [audit](priority/hierarchy-result.txt) | Check the explicit remaining conditions and the 65-module replay. |
 | [Adaptive disk counts](priority/ShellCoupled.lean) and [nested cuts](priority/ShellNested.lean) | Trace the construction of the two hierarchies. |
 | [Partition and degree estimates](priority/PartitionJoined.lean) and [audit](priority/partition-result.txt) | Check the one-pivot and positive density conditions and replay 43 modules. |
@@ -40,7 +42,7 @@ This index distinguishes the original triangle-shape argument from a statement c
 
 ## Rebuild from the archive or a clone
 
-[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `c4f4ba10fa3725a0124bee43d7dc183ffd87ce2ee9338acd26fc309ee84dbf75`.
+[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `a902efeaffab86b9323012b04cbd36ff34a51e7603379f6d881585fa5945c933`.
 
 Alternatively, run the following command from an empty workspace.
 

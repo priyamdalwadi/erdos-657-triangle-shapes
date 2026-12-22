@@ -378,3 +378,36 @@ One possible sufficient input concerns real projections. For a pivot $a$ and a s
 Another input concerns exact agreement between two field embeddings. [VFlowExactRecover](../priority/VFlowExactRecover.lean) recovers proportional squared distances from an exact affine prediction on enough pairs, allowing an additional correction depending on the other endpoint. [VFlowExactCriterion](../priority/VFlowExactCriterion.lean) gives the conditional theorem. Control of approximate agreement alone does not establish the needed identities.
 
 The [audit and replay](../priority/hierarchy-result.txt) record the hypotheses separately from Lean's axiom reports.
+
+## Graph exclusion under a projection bound
+
+The new finite theorem [no_graph_clear](../priority/LayoutGraph.lean) proves a case of graph exclusion without a new geometric hypothesis about partitions. For fixed parameters, assume a large proper sample of $n$ points with at most $Cn$ distinct squared distances. Write $X,Y$ for its two independently scaled and translated complex coordinates in a common embedding. Suppose $|X|\le B$ and each point sees at least $n/M$ points at horizontal distance at least $e>0$.
+
+If for some fixed $F\ge 1$ all pairs satisfy
+
+$$
+|X(y)-X(x)|+|Y(y)-Y(x)| \le F |(X+Y)(y)-(X+Y)(x)|,
+$$
+
+then at least one point has $|Y-X|>\tau$ for a uniform $\tau>0$. The constants can depend on $C,M,e,B,F$. The positive lower bound applies for all sufficiently large samples.
+
+### Why projection suffices in this case
+
+* [LayoutVisible](../priority/LayoutVisible.lean) converts the sum bound on two separated disks into a bound for the linear functional determined by their chord. It only needs the sum bound within each disk.
+* [LayoutCombine](../priority/LayoutCombine.lean) tags the two trees separately. [LayoutRounding](../priority/LayoutRounding.lean) proves that rounding to the last centers preserves the separation needed at every earlier cut.
+* [LayoutChoose](../priority/LayoutChoose.lean) selects cut radii away from every pairwise distance among the finitely many projected representatives. [LayoutCount](../priority/LayoutCount.lean) controls the sizes of terminal cells.
+* [LayoutObstruction](../priority/LayoutObstruction.lean) applies the direct matching depth bound. [LayoutExclusion](../priority/LayoutExclusion.lean) chooses all the constants before the sample. This works because the required separation may depend on the output count in [ShellLayers](../priority/ShellLayers.lean).
+
+### A necessary pattern of cancellation
+
+The [stronger conclusion](../priority/LayoutPressure.lean) specifies what a counterexample would have to contain. Fix a positive integer $m$, a real $F\ge 1$ and a positive integer $D$. For sufficiently large samples satisfying the horizontal spread and size bounds above, if $|Y-X|\le\tau$ everywhere for a sufficiently small uniform $\tau$, there is a set $U$ of at least $n/N$ points for a fixed $N$. Every subset $S$ of $U$ with at least $|U|/D$ points contains $m$ points such that every distinct pair among them satisfies
+
+$$
+F |(X+Y)(y)-(X+Y)(x)| < |X(y)-X(x)|.
+$$
+
+[LayoutTangent](../priority/LayoutTangent.lean) proves the underlying finite choice by coloring according to the lengths of ordered chains. [LayoutPersistent](../priority/LayoutPersistent.lean) applies the visible case to subsets of the two disks. [LayoutSparse](../priority/LayoutSparse.lean) and the diffuse exclusion handle samples for which no two disks were specified in advance.
+
+### Remaining scope
+
+[LayoutRemaining](../priority/LayoutRemaining.lean) reduces the two-disk question to a nested configuration with this persistent cancellation on one side. It permits choosing $m,D,F$ after the bound on the number of cells. We still have to rule out that case. The [combined result](../priority/VisibilityJoined.lean) also needs a field input, either the real projection condition or the exact prediction condition discussed above. The [audit and replay](../priority/visibility-result.txt) print these conditions and the resulting implications.

@@ -151,7 +151,7 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    if label in {"affine", "geometry", "refinement", "partition", "hierarchy"}:
+    if label in {"affine", "geometry", "refinement", "partition", "hierarchy", "visibility"}:
         replay_extension(label, names)
     else:
         replay(label, names)
@@ -296,6 +296,15 @@ EXTENSIONS = {
         "VFlowExactCollide", "VFlowExactShadow", "VFlowExactOffset", "HierarchyJoined",
         "HierarchyAudit",
     ],
+    "visibility": [
+        "NestedCutsDecay", "LayoutRounding", "LayoutCountTag", "LayoutCombine",
+        "LayoutAnchors", "LayoutCells", "LayoutChooseRadius", "LayoutChoose",
+        "LayoutCountMass", "LayoutCount", "LayoutCountRoom", "LayoutFromCuts",
+        "LayoutLimits", "LayoutObstruction", "LayoutVisibleCore", "LayoutVisible",
+        "LayoutView", "LayoutCutoff", "LayoutExclusion", "LayoutTangent",
+        "LayoutPersistent", "LayoutSparse", "LayoutPressure", "LayoutRemaining",
+        "LayoutGraph", "LayoutVisibleSplit", "VisibilityJoined", "VisibilityAudit",
+    ],
 }
 
 
@@ -315,3 +324,6 @@ if __name__ == "__main__":
                 extension(name, modules)
                 if name == args.mode:
                     break
+        if args.mode == "visibility":
+            stages = ("refinement", "partition", "hierarchy", "visibility")
+            replay_extension("milestones", [m for k in stages for m in EXTENSIONS[k]])
