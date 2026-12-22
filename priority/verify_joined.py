@@ -131,12 +131,13 @@ def rich():
     replay("rich", ["RichTools", *names])
 
 
-def replay_affine(names):
+def replay_extension(label, names):
     """Replay saved declarations in order, sharing the checked baseline."""
-    script = "AffineReplay.lean"
+    script = label.capitalize() + "Replay.lean"
+    log = label + "-checker.log"
     write(script, (SRC / script).read_text(encoding="utf-8"))
-    run("affine-checker.log", ["lean", "-j2", "-s65536", script])
-    lines = (TARGET / "affine-checker.log").read_text(encoding="utf-8").splitlines()
+    run(log, ["lean", "-j2", "-s65536", script])
+    lines = (TARGET / log).read_text(encoding="utf-8").splitlines()
     seen = [line.split()[1] for line in lines if line.startswith("replayed ")]
     if seen != names or f"Kernel replay complete for {len(names)} modules." not in lines:
         raise ValueError("Incomplete or out-of-order kernel replay")
@@ -150,8 +151,8 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    if label == "affine":
-        replay_affine(names)
+    if label in {"affine", "geometry"}:
+        replay_extension(label, names)
     else:
         replay(label, names)
 
@@ -224,6 +225,32 @@ EXTENSIONS = {
         "AffineTriple", "AffineQuadratic", "AffineMetric", "AffineBound", "AffineChart",
         "AffinePopular", "AffineAvoid", "AffineDense", "AffinePin", "AffineJoined", "AffineAudit",
         "GridSeparated",
+    ],
+    "geometry": [
+        "AdaptiveCosts", "AdaptiveRadius", "AdaptiveNet", "AdaptiveLabels",
+        "AdaptivePartition", "AdaptiveRepresentative", "AdaptiveOptions", "AdaptiveLine",
+        "AdaptivePatch", "AdaptiveOverlap", "AdaptiveBucketing", "AdaptiveData",
+        "GridJoinedEligible", "AdaptiveLaw", "AdaptiveSigns", "AdaptiveShifts",
+        "AdaptiveSelect", "AdaptiveRestrict", "GridJoinedAnchor", "GridJoinedMiss",
+        "GridJoinedCost", "GridJoinedBands", "GridJoinedNet", "GridJoinedCapture",
+        "GridJoinedWidth", "AdaptiveGain", "AdaptiveMinimal", "AdaptiveNormalize",
+        "AdaptiveTube", "TubeExact", "AdaptiveMajority", "GridJoinedFamily",
+        "GridJoinedDisk", "GridJoinedSelect", "GridJoinedUniform", "BandHeight",
+        "BandMark", "BandMotion", "BandCharge", "BandStrip",
+        "BandPoint", "BandUniform", "BandReturn", "BandSeparate",
+        "BandIncompatible", "ZoomRanks", "ZoomCover", "ZoomStar",
+        "ZoomForce", "ZoomNet", "BandSide", "BandExtract",
+        "BandOrient", "BandExpand", "TubeRecenter", "BandDiffuse",
+        "ZoomDiffuse", "ZoomTransfer", "ZoomIslands", "ZoomPiece",
+        "BandConcentration", "BandIslands", "BandGraph", "DriveSupport",
+        "DriveStep", "DriveBlocks", "DriveSparse", "DriveRows",
+        "DriveBridge", "DriveFinish", "DriveSample", "DriveUniform",
+        "DriveMatrix", "DriveProbe", "DriveSignal", "DriveChart",
+        "DriveAvoid", "DriveStable", "DriveNextField", "DriveNextProbe",
+        "DriveNextAction", "DriveNextFinite", "DriveNextRecover", "DriveNextFrame",
+        "DriveNextChart", "DriveNextRank", "DriveNextCore", "DriveNextVelocity",
+        "DriveSampled", "ZoomTreeRank", "ZoomTreeOrder", "ZoomTreeSpread",
+        "ZoomTreeTail", "GeometryJoined", "GeometryAudit",
     ],
 }
 

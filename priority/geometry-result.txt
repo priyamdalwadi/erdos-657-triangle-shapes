@@ -1,0 +1,529 @@
+leanprover/lean4:v4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+GeometryAudit.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.Bands.diffuse_exclusion (C : ℕ) :
+  ∃ I,
+    ∀ (B d : ℝ),
+      0 < B →
+        0 < d →
+          ∃ L,
+            ∀ (h : ℝ),
+              0 < h →
+                4 * h ≤ d →
+                  ∃ J n,
+                    ∀ (r : ℝ),
+                      0 < r →
+                        4 * r ≤ d →
+                          ∃ δ,
+                            0 < δ ∧
+                              ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+                                n ≤ P.card →
+                                  Erdos657.Reduction.Proper P →
+                                    (Erdos657.Shapes.distances P).card ≤ C * P.card →
+                                      ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                                        s.1 * s.2 ≠ 0 →
+                                          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                                          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                                          (∀ x ∈ P, ‖X x‖ ≤ B) →
+                                            Erdos657.Geometry.Tube.Sparse P X d I →
+                                              Erdos657.Geometry.Tube.Sparse P X h L →
+                                                Erdos657.Geometry.Tube.Sparse P X r J →
+                                                  ¬Erdos657.Geometry.Tube.Tube P X Y 1 0 δ
+Erdos657.Geometry.Bands.island_concentration (C I : ℕ) :
+  ∃ F,
+    ∀ (ρ : ℝ),
+      0 < ρ →
+        ∃ L,
+          ∀ (h : ℝ),
+            0 < h →
+              4 * h ≤ ρ →
+                ∃ J,
+                  ∀ (r : ℝ),
+                    0 < r →
+                      4 * r ≤ ρ →
+                        ∃ A n η,
+                          0 < η ∧
+                            ∀ (K : Subfield ℝ) (P U V : Finset (Erdos657.Lower.Plane K)),
+                              n ≤ P.card →
+                                Erdos657.Reduction.Proper P →
+                                  (Erdos657.Shapes.distances P).card ≤ C * P.card →
+                                    U ⊆ P →
+                                      V ⊆ P →
+                                        Disjoint U V →
+                                          P.card ≤ I * U.card →
+                                            P.card ≤ I * V.card →
+                                              ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ)
+                                                (s t : Erdos657.Derivative.Vec),
+                                                s.1 ≠ 0 →
+                                                  s.2 ≠ 0 →
+                                                    have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                                                    have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                                                    ∀ (o e : Erdos657.Lower.Plane K) (a b d τ : ℝ),
+                                                      0 < a →
+                                                        0 < b →
+                                                          0 < d →
+                                                            0 < τ →
+                                                              τ ≤ η →
+                                                                8 * (a + b) ≤ d * τ →
+                                                                  Erdos657.Geometry.Tube.Disk X Y U o a →
+                                                                    Erdos657.Geometry.Tube.Disk X Y V e b →
+                                                                      d + a + b ≤ ‖X e - X o‖ →
+                                                                        d + a + b ≤ ‖Y e - Y o‖ →
+                                                                          Erdos657.Geometry.Tube.Sparse U X (ρ * a) F →
+                                                                            Erdos657.Geometry.Tube.Sparse U X (h * a)
+                                                                                L →
+                                                                              Erdos657.Geometry.Tube.Sparse U X (r * a)
+                                                                                  J →
+                                                                                ¬Erdos657.Geometry.Tube.Sparse U X
+                                                                                    (τ * a) A
+Erdos657.Geometry.Bands.graph_of_islands (gap : Erdos657.Geometry.Bands.IslandGap) : Erdos657.Charts.GraphExclusion
+Erdos657.Velocity.Flux.velocity_fields (C : ℕ) (R α κ : ℝ) (hk : 0 < κ) :
+  ∃ k n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∀ G ⊆ P,
+              7 * P.card ≤ 8 * G.card →
+                Erdos657.Selection.RichRows Erdos657.Core.d (Erdos657.Selection.cutoff C P.card) G →
+                  ∀ (o e : ↥G),
+                    e ≠ o →
+                      ∀ (U : Finset ↥G),
+                        8 * Uᶜ.card < G.card →
+                          2 * Uᶜ.card < Erdos657.Selection.cutoff C P.card →
+                            have Q := Erdos657.Core.array o e;
+                            ∀ (f : Erdos657.Core.Image Q) (s t : Erdos657.Derivative.Vec),
+                              have X := Erdos657.Core.row Q f s t;
+                              Erdos657.Core.Normalized U R X →
+                                Erdos657.Derivative.Regular U Q X α κ →
+                                  Algebra.trdeg ℚ ↥(Erdos657.Core.SplitField Q) ≤ ↑k ∧
+                                    Algebra.trdeg ℚ ↥(Erdos657.Core.realField Q) ≤ ↑k ∧
+                                      ∃ B,
+                                        B.card ≤ k ∧
+                                          (∀ z ∈ B,
+                                              ∃ i ∈ U,
+                                                ∃ j ∈ U,
+                                                  f
+                                                      (Erdos657.Rigidity.distSq (Erdos657.Core.split Q i)
+                                                        (Erdos657.Core.split Q j)) =
+                                                    z) ∧
+                                            ∀ (K : Subfield ℂ),
+                                              (∀ z ∈ B, z ∈ K) →
+                                                ∃ F,
+                                                  FiniteDimensional ↥K ↥F ∧
+                                                    ∀ (z : ↥(Erdos657.Core.SplitField Q)), f z ∈ F
+Erdos657.Velocity.Flux.velocity_of_sampled (test : Erdos657.Velocity.Flux.SampledDecay) :
+  Erdos657.Perturb.VelocityRigidity
+Erdos657.Finite.trdeg_from_islands (islands : Erdos657.Geometry.Bands.IslandGap) (C : ℕ) :
+  ∃ k n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∃ K,
+              Algebra.trdeg ℚ ↥K ≤ ↑k ∧
+                ∃ S,
+                  Erdos657.Reduction.Proper S ∧
+                    7 * P.card ≤ 8 * S.card ∧ (Erdos657.Shapes.distances S).card ≤ (Erdos657.Shapes.distances P).card
+Erdos657.Finite.minimum_from_geometry (islands : Erdos657.Geometry.Bands.IslandGap)
+  (velocity : Erdos657.Velocity.Flux.SampledDecay) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+def Erdos657.Geometry.Bands.IslandGap : Prop :=
+∀ (C I : ℕ) (B e : ℝ),
+  0 < B →
+    0 < e →
+      ∃ r τ,
+        0 < r ∧
+          0 < τ ∧
+            ∃ n,
+              ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+                n ≤ P.card →
+                  Erdos657.Reduction.Proper P →
+                    (Erdos657.Shapes.distances P).card ≤ C * P.card →
+                      ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                        s.1 * s.2 ≠ 0 →
+                          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                          (∀ x ∈ P, ‖X x‖ ≤ B) →
+                            Erdos657.Geometry.Tube.Tube P X Y 1 0 τ → ¬Erdos657.Geometry.Tube.Islands P X e r I
+def Erdos657.Velocity.Flux.SampledDecay : Prop :=
+∀ (C k : ℕ) (R α κ : ℝ),
+  0 < α →
+    0 < κ →
+      ∀ (θ : ℝ),
+        0 < θ →
+          ∃ n₀ K,
+            ∀ (P : Finset Erdos657.Core.Point),
+              n₀ ≤ P.card →
+                Erdos657.Reduction.Proper P →
+                  (Erdos657.Shapes.distances P).card ≤ C * P.card →
+                    ∀ G ⊆ P,
+                      7 * P.card ≤ 8 * G.card →
+                        Erdos657.Selection.RichRows Erdos657.Core.d (Erdos657.Selection.cutoff C P.card) G →
+                          ∀ (o e : ↥G),
+                            e ≠ o →
+                              ∀ (U : Finset ↥G),
+                                8 * Uᶜ.card < G.card →
+                                  2 * Uᶜ.card < Erdos657.Selection.cutoff C P.card →
+                                    let Q := Erdos657.Core.array o e;
+                                    ∀ (f : Erdos657.Core.Image Q) (s t : Erdos657.Derivative.Vec),
+                                      have X := Erdos657.Core.row Q f s t;
+                                      Erdos657.Core.Normalized U R X →
+                                        Erdos657.Derivative.Regular U Q X α κ →
+                                          Algebra.trdeg ℚ ↥(Erdos657.Core.SplitField Q) ≤ ↑k →
+                                            Algebra.trdeg ℚ ↥(Erdos657.Core.realField Q) ≤ ↑k →
+                                              ∀ (B : Finset ℂ),
+                                                B.card ≤ k →
+                                                  (∀ z ∈ B,
+                                                      ∃ i ∈ U,
+                                                        ∃ j ∈ U,
+                                                          f
+                                                              (Erdos657.Rigidity.distSq (Erdos657.Core.split Q i)
+                                                                (Erdos657.Core.split Q j)) =
+                                                            z) →
+                                                    (∀ (K : Subfield ℂ),
+                                                        (∀ z ∈ B, z ∈ K) →
+                                                          ∃ F,
+                                                            FiniteDimensional ↥K ↥F ∧
+                                                              ∀ (z : ↥(Erdos657.Core.SplitField Q)), f z ∈ F) →
+                                                      have d := fun x y => Erdos657.Core.d ↑x ↑y;
+                                                      Erdos657.Velocity.Flux.Decay U
+                                                        (Erdos657.Velocity.Flux.largeLabels U
+                                                          (insert 0 (Erdos657.Shapes.distances P)) d θ)
+                                                        d X (κ / 2) K
+'Erdos657.Geometry.Grid.aligned_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.first_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.greedy_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.radii_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Radii.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Radii.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.packing_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.relative_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Net.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Net.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.assigned_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.net_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.adaptive_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.adaptive_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.select_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.representatives_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Net.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.Net.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.candidates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.shifted_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.domain_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.HeightLaw.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.HeightLaw.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.subtract_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.cell_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.shared_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.overlap_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.common_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.bucket_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.divisor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.many_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.adaptive_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.oriented_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.directed_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.directed_regular_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.eligible_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.direct_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reverse_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.height_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reverse_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reverse_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tight_of_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tight_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tight_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.choose_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.line_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.sparse_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.sparse_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.restrict_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.width_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.missed_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.flips_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.flips_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.missed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.missed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.rare_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.anchor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.cost_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.steps_mono' depends on axioms: [propext, Quot.sound]
+'Erdos657.Geometry.Grid.steps_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.steps_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.steps_scale' depends on axioms: [propext]
+'Erdos657.Geometry.Grid.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.net_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.net_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.choose_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.line_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.chord_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.minimal_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.minimal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.normed_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tube_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.return_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.thinner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.diffuse_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.horizontal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.vertical_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.no_exact_tube_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.no_exact_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.small_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.majority_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.majority_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.minimal_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.stable_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.triple_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.choose_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.graph_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.patch_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.uniform_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.affine_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.affine_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.same_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.largest_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.charged_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.one_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.inverse_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.residual_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.charge_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.change_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.strip_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.find_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.sparse_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.sparse_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.height_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.rev_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.rev_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.rev_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.separated_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.two_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.strip_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.step_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.overflow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.scalar_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.scalar_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.code_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.star_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.reverse_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.fiber_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.heavy_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.disk_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.slide_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.slow_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.largest_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.side_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.aligned_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.near_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.diffuse_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.diffuse_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.rescale_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.projection_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.island_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.apart_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Zoom.island_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.island_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.shrink_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.apart_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.normalize_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Bands.graph_of_islands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.load_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.row_localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Localized.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Localized.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.comparisons_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.improve_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.best_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.sparse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Steps.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Steps.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.RowControl.rare_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.rare_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.rowCap_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.chart_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.assemble_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.uniform_of_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_of_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.dot_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.choose_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.sample_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.flat_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.flat_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.outer_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.outer_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.matrix_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.matrix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.probe_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.probe_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.signal_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.signal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.rich_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.chart_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.fiber_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.chart_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.stable_chart_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.finite_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.finite_of_generator_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.exact_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.coordinates_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.finite_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.anchored_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.split_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.normalize_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.finite_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.sampled_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.generated_trdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.trdeg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.chart_trdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.real_trdeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.bounded_trdeg_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.rich_of_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_of_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.row_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.initial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.local_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.shift_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Sync.same_frac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.drift_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.injects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.reverse_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.sum_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.thin_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.interval_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Thin.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.low_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.low_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.low_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.drift_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.adaptive_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.tree_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.trdeg_from_islands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeometryReplay.lean
+replayed AdaptiveCosts (2 declarations)
+replayed AdaptiveRadius (14 declarations)
+replayed AdaptiveNet (17 declarations)
+replayed AdaptiveLabels (6 declarations)
+replayed AdaptivePartition (10 declarations)
+replayed AdaptiveRepresentative (6 declarations)
+replayed AdaptiveOptions (7 declarations)
+replayed AdaptiveLine (6 declarations)
+replayed AdaptivePatch (4 declarations)
+replayed AdaptiveOverlap (3 declarations)
+replayed AdaptiveBucketing (7 declarations)
+replayed AdaptiveData (6 declarations)
+replayed GridJoinedEligible (11 declarations)
+replayed AdaptiveLaw (7 declarations)
+replayed AdaptiveSigns (4 declarations)
+replayed AdaptiveShifts (7 declarations)
+replayed AdaptiveSelect (2 declarations)
+replayed AdaptiveRestrict (11 declarations)
+replayed GridJoinedAnchor (5 declarations)
+replayed GridJoinedMiss (12 declarations)
+replayed GridJoinedCost (5 declarations)
+replayed GridJoinedBands (17 declarations)
+replayed GridJoinedNet (5 declarations)
+replayed GridJoinedCapture (2 declarations)
+replayed GridJoinedWidth (10 declarations)
+replayed AdaptiveGain (6 declarations)
+replayed AdaptiveMinimal (5 declarations)
+replayed AdaptiveNormalize (20 declarations)
+replayed AdaptiveTube (1 declarations)
+replayed TubeExact (11 declarations)
+replayed AdaptiveMajority (9 declarations)
+replayed GridJoinedFamily (5 declarations)
+replayed GridJoinedDisk (2 declarations)
+replayed GridJoinedSelect (5 declarations)
+replayed GridJoinedUniform (11 declarations)
+replayed BandHeight (9 declarations)
+replayed BandMark (7 declarations)
+replayed BandMotion (6 declarations)
+replayed BandCharge (3 declarations)
+replayed BandStrip (3 declarations)
+replayed BandPoint (2 declarations)
+replayed BandUniform (9 declarations)
+replayed BandReturn (8 declarations)
+replayed BandSeparate (5 declarations)
+replayed BandIncompatible (1 declarations)
+replayed ZoomRanks (11 declarations)
+replayed ZoomCover (10 declarations)
+replayed ZoomStar (5 declarations)
+replayed ZoomForce (7 declarations)
+replayed ZoomNet (4 declarations)
+replayed BandSide (8 declarations)
+replayed BandExtract (5 declarations)
+replayed BandOrient (2 declarations)
+replayed BandExpand (12 declarations)
+replayed TubeRecenter (4 declarations)
+replayed BandDiffuse (7 declarations)
+replayed ZoomDiffuse (3 declarations)
+replayed ZoomTransfer (2 declarations)
+replayed ZoomIslands (3 declarations)
+replayed ZoomPiece (3 declarations)
+replayed BandConcentration (4 declarations)
+replayed BandIslands (11 declarations)
+replayed BandGraph (5 declarations)
+replayed DriveSupport (11 declarations)
+replayed DriveStep (15 declarations)
+replayed DriveBlocks (10 declarations)
+replayed DriveSparse (2 declarations)
+replayed DriveRows (7 declarations)
+replayed DriveBridge (4 declarations)
+replayed DriveFinish (7 declarations)
+replayed DriveSample (8 declarations)
+replayed DriveUniform (3 declarations)
+replayed DriveMatrix (18 declarations)
+replayed DriveProbe (3 declarations)
+replayed DriveSignal (3 declarations)
+replayed DriveChart (4 declarations)
+replayed DriveAvoid (2 declarations)
+replayed DriveStable (3 declarations)
+replayed DriveNextField (2 declarations)
+replayed DriveNextProbe (6 declarations)
+replayed DriveNextAction (9 declarations)
+replayed DriveNextFinite (5 declarations)
+replayed DriveNextRecover (3 declarations)
+replayed DriveNextFrame (3 declarations)
+replayed DriveNextChart (4 declarations)
+replayed DriveNextRank (3 declarations)
+replayed DriveNextCore (7 declarations)
+replayed DriveNextVelocity (3 declarations)
+replayed DriveSampled (13 declarations)
+replayed ZoomTreeRank (15 declarations)
+replayed ZoomTreeOrder (20 declarations)
+replayed ZoomTreeSpread (8 declarations)
+replayed ZoomTreeTail (9 declarations)
+replayed GeometryJoined (2 declarations)
+replayed GeometryAudit (0 declarations)
+Kernel replay complete for 95 modules.

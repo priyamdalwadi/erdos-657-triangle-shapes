@@ -4,10 +4,13 @@ Priyamdalwadi · Counting triangle shapes in isosceles-free planar sets
 
 [Start with the proof status and reproduction guide](review/lean-status.md).
 
-This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. The unrestricted argument still requires two geometric estimates. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
+This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. The diffuse case of graph exclusion is proved. The unrestricted argument requires a two-disk exclusion and a uniform estimate for large distance classes. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
 
 | Read | Purpose |
 | --- | --- |
+| [Geometric reduction](priority/GeometryJoined.lean) and [audit](priority/geometry-result.txt) | Inspect the two open hypotheses and replay of 95 modules. |
+| [Diffuse graph exclusion](priority/BandDiffuse.lean) and [island concentration](priority/BandConcentration.lean) | Check how successive disk population tests force an obstruction to concentrate. |
+| [Small distance classes](priority/DriveSparse.lean) and [coordinate fields](priority/DriveNextVelocity.lean) | Check the decay and transcendence-degree estimates for regular rows. |
 | [Affine coordinates](priority/AffineAvoid.lean), [dense pairs](priority/AffineDense.lean) and [one pin](priority/AffinePin.lean) | Check the three extensions of the bounded-degree theorem. |
 | [Conditional limits](priority/AffineJoined.lean) and [audit transcript](priority/affine-result.txt) | Inspect the missing single-pin hypothesis and the alternative graph and local progress hypotheses. |
 | [Two separated populations](priority/IsleZoom.lean), [graph estimate](priority/GridRankCapture.lean) and [local progress](priority/FluxTest.lean) | See the additional estimates and the hypotheses they still require. |
@@ -32,7 +35,7 @@ This index distinguishes the original triangle-shape argument from a statement c
 
 ## Rebuild from the archive or a clone
 
-[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `f6e64f77b16c4675c0aa2b2cbcb6da0f39f2910512f965f6137d84e5c7fd04f5`.
+[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `bea71ecbd8bbe780dbb7aadfcd3511a2a978028e9f964ac735002573095e4236`.
 
 Alternatively, run the following command from an empty workspace.
 

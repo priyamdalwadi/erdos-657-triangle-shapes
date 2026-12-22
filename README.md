@@ -18,14 +18,16 @@ This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If
 
 The [single-point result](priority/AffinePin.lean) requires just one point with at least $n/A$ such neighbors, provided each of their distances occurs on at least $n/B$ ordered pairs for fixed $A,B>0$. Whether such a point must exist in a hypothetical counterexample is open. [The Lean audit](priority/affine-result.txt) shows the three special cases and the conditional implications for the unrestricted limit.
 
-**Two geometric estimates remain open in this proof for arbitrary real coordinates.** The [span reduction](priority/SpanJoined.lean) takes both as explicit hypotheses. The [Lean transcript](priority/span-result.txt) prints their names alongside the conclusion and also shows the bounded-degree theorem without these hypotheses.
+**Two geometric estimates remain open for arbitrary real coordinates.** The [combined theorem](priority/GeometryJoined.lean) now reduces the full limit to `IslandGap` and `SampledDecay`. The [Lean transcript](priority/geometry-result.txt) prints both hypotheses, the resulting conditional theorem and 237 axiom reports. The kernel replay covers 95 new modules.
 
 | Step | Status and proof |
 | --- | --- |
 | Uniform packing | [Proved](priority/TurnFinish.lean) |
 | Local arithmetic construction | [Proved, including the lower bound on triangle shapes](priority/TwoJoined.lean) |
-| Graph exclusion | [Reduced to two cases](priority/TubeReduce.lean). [Separated edges](priority/GridSeparated.lean) now suffice for the comparison count. Both cases remain open. |
-| Velocity rigidity | [Reduced to a test on bounded-dimensional spaces](priority/SpecFinish.lean). An alternative [local progress estimate](priority/FluxTest.lean) also suffices. Both tests remain open. |
+| Graph exclusion | [Proved for diffuse horizontal samples](priority/BandDiffuse.lean). [Two separated concentrations](priority/BandIslands.lean) remain to be excluded. |
+| Velocity rigidity | [Small distance classes](priority/DriveSparse.lean) are handled. The [uniform estimate for larger classes](priority/DriveSampled.lean) remains open. |
+
+The [proof map](review/refined-estimates.md#the-diffuse-graph-case) explains how three tests on disk populations suffice. On the velocity side, [a bounded sample of distances](priority/DriveNextVelocity.lean) controls the coordinate fields up to a finite extension on regular rows. Its degree has no uniform bound in the proof.
 
 The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). These results exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
 
