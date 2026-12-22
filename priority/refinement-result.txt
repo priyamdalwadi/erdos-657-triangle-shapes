@@ -1,0 +1,363 @@
+leanprover/lean4:v4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+RefinementAudit.lean
+The earlier planar result and its two derived implications are absent.
+def Erdos657.Geometry.Bands.IslandGap : Prop :=
+∀ (C I : ℕ) (B e : ℝ),
+  0 < B →
+    0 < e →
+      ∃ r τ,
+        0 < r ∧
+          0 < τ ∧
+            ∃ n,
+              ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+                n ≤ P.card →
+                  Erdos657.Reduction.Proper P →
+                    (Erdos657.Shapes.distances P).card ≤ C * P.card →
+                      ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                        s.1 * s.2 ≠ 0 →
+                          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                          (∀ x ∈ P, ‖X x‖ ≤ B) →
+                            Erdos657.Geometry.Tube.Tube P X Y 1 0 τ → ¬Erdos657.Geometry.Tube.Islands P X e r I
+def Erdos657.Velocity.Flux.PinBound : Prop :=
+∀ (C : ℕ),
+  ∃ b n₀,
+    0 < b ∧
+      ∀ (P : Finset Erdos657.Core.Point),
+        n₀ ≤ P.card →
+          Erdos657.Reduction.Proper P →
+            (Erdos657.Shapes.distances P).card ≤ C * P.card →
+              ∀ G ⊆ P,
+                7 * P.card ≤ 8 * G.card →
+                  Erdos657.Selection.RichRows Erdos657.Core.d (Erdos657.Selection.cutoff C P.card) G →
+                    ∃ o e,
+                      e ≠ o ∧
+                        ∀ (i j : ↥G),
+                          j = o ∨ j = e →
+                            ∃ p,
+                              p ≠ 0 ∧
+                                p.natDegree ≤ b ∧
+                                  (Polynomial.aeval (Erdos657.Core.d ↑i ↑j / Erdos657.Core.d ↑e ↑o)) p = 0
+Erdos657.Geometry.Shells.two_shells (C I : ℕ) :
+  ∃ J n,
+    ∀ (K : Subfield ℝ) (P U : Finset (Erdos657.Lower.Plane K)),
+      n ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            U ⊆ P →
+              P.card ≤ I * U.card →
+                ∀ o ∈ P,
+                  o ∉ U →
+                    ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                      s.1 ≠ 0 →
+                        s.2 ≠ 0 →
+                          have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                          have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                          ∃ S ⊆ U,
+                            P.card ≤ J * S.card ∧
+                              ∃ a b,
+                                0 < a ∧
+                                  0 < b ∧
+                                    ∀ x ∈ S,
+                                      (a ≤ ‖X x - X o‖ ∧ ‖X x - X o‖ ≤ 3 * a) ∧ b ≤ ‖Y x - Y o‖ ∧ ‖Y x - Y o‖ ≤ 3 * b
+Erdos657.Geometry.Shells.joint_chunk {f : ℕ → ℝ} (C I : ℕ) (hf : ∀ (i : ℕ), 0 < f i) :
+  ∃ N n η,
+    0 < η ∧
+      ∀ {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)} {σ : ↥(Erdos657.Lower.complexField K) →+* ℂ}
+        {s t : Erdos657.Derivative.Vec} {o e : Erdos657.Lower.Plane K} {a b d : ℝ},
+        Erdos657.Geometry.Shells.Window C I n η P U V σ s t o e a b d →
+          ∃ J ≤ N,
+            ∃ x ∈ U,
+              ∃ S ⊆ U,
+                P.card ≤ J * S.card ∧
+                  Erdos657.Geometry.Tube.Disk (Erdos657.Geometry.Tube.horizontal σ s t)
+                    (Erdos657.Geometry.Tube.vertical σ s t) S x (f J * a)
+Erdos657.Geometry.Tree.geometric_tail {ι γ Λ : Type} {P : Finset ι} {L : ℕ} {ε k : ℝ} {G : Finset γ} {S : γ → Finset ι}
+  {a : γ → ι → ι} {d : ι → ι → Λ} (m : Erdos657.Packing.Motions P d G S a) (pin : ∀ x ∈ P, Set.InjOn (d x) ↑P)
+  (hk : 0 < k) (big : ∀ g ∈ G, k + 1 ≤ ↑(S g).card) (hl : 0 < L) (he : 0 < ε) (W : ι → ℝ) (R : ℕ → ι → ℝ)
+  (endpts : ↑(Finset.image W P).card ≤ k) (cuts : Erdos657.Geometry.Tree.Cuts P W R L ε)
+  (move :
+    ∀ g ∈ G,
+      ∀ x ∈ S g,
+        ∀ y ∈ S g,
+          ∀ i ≤ L,
+            R i (a g x) < |W (a g y) - W (a g x)| → R i (a g x) < |W y - W x| ∧ (W (a g y) < W (a g x) ↔ W y < W x))
+  (stay : ∀ g ∈ G, ∀ x ∈ S g, ∀ y ∈ S g, ∀ i ≤ L, |W (a g y) - W (a g x)| ≤ R i (a g x) → |W y - W x| ≤ R i (a g x)) :
+  ∑ g ∈ G, ↑(S g).card ^ 2 ≤ (6 * ε + 2 / k + 256 / (↑L * ε ^ 2)) * ↑P.card ^ 3
+Erdos657.Geometry.Tree.shadow_tail {ι γ Λ : Type} {P : Finset ι} {G : Finset γ} {S : γ → Finset ι} {a : γ → ι → ι}
+  {d : ι → ι → Λ} {ε η k : ℝ} {L : ℕ} (m : Erdos657.Packing.Motions P d G S a) (pin : ∀ x ∈ P, Set.InjOn (d x) ↑P)
+  (hk : 0 < k) (big : ∀ g ∈ G, 2 * (k + 1) ≤ ↑(S g).card) (hl : 0 < L) (he : 0 < ε) (hn : 0 ≤ η) (W E : ι → ℝ)
+  (R : ℕ → ι → ℝ) (endpts : ↑(Finset.image W P).card ≤ k) (cuts : Erdos657.Geometry.Tree.Cuts P W R L ε)
+  (prec : Erdos657.Geometry.Tree.Precision P W E R L)
+  (small :
+    ∀ z ∈ P,
+      ↑(Finset.image (Erdos657.Geometry.Tree.address P W R L) P).card * ↑(Erdos657.Geometry.Grid.cell P W (W z)).card ≤
+        η * ↑P.card)
+  (motions : ∀ g ∈ G, Erdos657.Geometry.Tree.Shadow (S g) (a g) W E) :
+  ∑ g ∈ G, ↑(S g).card ^ 2 ≤ (8 * η + 12 * ε + 4 / k + 512 / (↑L * ε ^ 2)) * ↑P.card ^ 3
+Erdos657.Geometry.IslandForce.family_forces (C R : ℕ) (hr : 0 < R) :
+  ∃ n₀,
+    ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∀ E ⊆ P ×ˢ P,
+              (∀ e ∈ E, e.1 ≠ e.2) →
+                ∀ (I D H M T : ℕ),
+                  0 < T →
+                    T ≤ R →
+                      P.card ^ 2 ≤ I * E.card →
+                        4 * (I ^ 2 * D) ≤ P.card →
+                          162698884 * H * (I ^ 2 * D) ≤ R * T ^ 2 →
+                            ∀ (α ι : Type) [inst : DecidableEq α] (J : Finset ι),
+                              J.Nonempty →
+                                D * M ≤ J.card →
+                                  ∀ (F : ι → Erdos657.Lower.Plane K × Erdos657.Lower.Plane K → α),
+                                    (∀ e ∈ E, ∀ e' ∈ E, e ≠ e' → {i ∈ J | F i e = F i e'}.card ≤ M) →
+                                      (∀ i ∈ J,
+                                          (Finset.image (F i) E).card ≤ D * P.card ∧
+                                            ∃ A ⊆ P ×ˢ P,
+                                              ∃ B ⊆ P ×ˢ P,
+                                                R ^ 2 * A.card ≤ P.card ^ 2 ∧
+                                                  T ^ 2 * B.card ≤ P.card ^ 2 ∧
+                                                    Erdos657.Geometry.IslandForce.ValidCode E A B (F i)) →
+                                        P.card ^ 3 ≤
+                                          4 * I ^ 2 *
+                                            (Erdos657.Geometry.IslandForce.richPart
+                                                (Erdos657.Geometry.IslandForce.cross E) H).card
+Erdos657.Geometry.IslandForce.visible_forces (C R : ℕ) (hr : 0 < R) :
+  ∃ n₀,
+    ∀ (K : Subfield ℝ) (P : Finset (Erdos657.Lower.Plane K)),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∀ U ⊆ P,
+              ∀ V ⊆ P,
+                Disjoint U V →
+                  ∀ (α : Type) [inst : DecidableEq α] (q : Erdos657.Lower.Plane K → α),
+                    (∀ x ∈ P, R ^ 2 * {y ∈ P | q x = q y}.card ≤ P.card) →
+                      ∀ (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec),
+                        have X := Erdos657.Geometry.Tube.horizontal σ s t;
+                        have Y := Erdos657.Geometry.Tube.vertical σ s t;
+                        ∀ (u v : ℂ) (δ : ℝ),
+                          Erdos657.Geometry.IslandForce.parallel U V X Y u v δ →
+                            Erdos657.Geometry.IslandForce.Visible U V q X Y u v δ →
+                              ∀ (I D H : ℕ),
+                                P.card ≤ I * U.card →
+                                  P.card ≤ I * V.card →
+                                    (Finset.image q V).card ≤ D →
+                                      24404834 * H * ((I ^ 2) ^ 2 * D * C) ≤ R ^ 3 →
+                                        P.card ^ 3 ≤
+                                          2 * ((I ^ 2) ^ 2 * D * C) *
+                                            (Erdos657.Geometry.IslandForce.richPart
+                                                (Erdos657.Geometry.IslandForce.block (U ×ˢ V) q) H).card
+Erdos657.Velocity.Flux.length_generation (pack : Erdos657.Core.Packing) (charts : Erdos657.Derivative.RegularCharts)
+  (C : ℕ) :
+  ∃ M n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∀ G ⊆ P,
+              7 * P.card ≤ 8 * G.card →
+                Erdos657.Selection.RichRows Erdos657.Core.d (Erdos657.Selection.cutoff C P.card) G →
+                  ∀ (o e : ↥G),
+                    e ≠ o →
+                      have Q := Erdos657.Core.array o e;
+                      ∃ T, T.card ≤ M ∧ Erdos657.Velocity.Flux.Measured Q T
+Erdos657.Velocity.Flux.core_of_ratio (pack : Erdos657.Core.Packing) (charts : Erdos657.Derivative.RegularCharts)
+  (h : Erdos657.Velocity.Flux.RatioBound) : Erdos657.Reduction.CoreReduction
+Erdos657.Finite.minimum_from_ratios (islands : Erdos657.Geometry.Bands.IslandGap)
+  (ratios : Erdos657.Velocity.Flux.RatioBound) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+Erdos657.Geometry.Tree.complex_tail {ι α γ Λ : Type} {P : Finset ι} {G : Finset γ} {S : γ → Finset ι} {a : γ → ι → ι}
+  {d : ι → ι → Λ} {ε η k ν A : ℝ} {L : ℕ} [DecidableEq α] (m : Erdos657.Packing.Motions P d G S a)
+  (pin : ∀ x ∈ P, Set.InjOn (d x) ↑P) (hk : 0 < k) (big : ∀ g ∈ G, 2 * (k + 1) ≤ ↑(S g).card) (hl : 0 < L) (he : 0 < ε)
+  (hn : 0 ≤ η) (ha : 0 < A) (X Z : ι → ℂ) (R : ℕ → ι → ℝ) (q : ι → α) (endpts : ↑(Finset.image Z P).card ≤ k)
+  (parents : ∀ x ∈ P, ∀ y ∈ P, q y = q x → ‖Z y - Z x‖ ≤ R L x)
+  (small : ∀ z ∈ P, ↑(Finset.image q P).card * ↑(Erdos657.Geometry.Grid.cell P Z (Z z)).card ≤ η * ↑P.card)
+  (cuts : Erdos657.Geometry.Tree.MetricCuts P Z R L ε A) (terminal : ∀ x ∈ P, 16 * ‖X x - Z x‖ ≤ R L x)
+  (resolution : ∀ x ∈ P, ∀ y ∈ P, Z y ≠ Z x → 16 * A * ‖X x - Z x‖ ≤ ‖Z y - Z x‖) (ω : ℂ) (unit : ‖ω‖ ≤ 1)
+  (sep : Erdos657.Geometry.Tree.separated P Z ω A) (pos : 0 ≤ ν) (one : ν ≤ 1) (fine : ν * A ≤ 1 / 4)
+  (near : ∀ g ∈ G, ∀ x ∈ S g, ∀ y ∈ S g, ‖X (a g y) - X (a g x) - (X y - X x)‖ ≤ ν * ‖X y - X x‖) :
+  ∑ g ∈ G, ↑(S g).card ^ 2 ≤ (8 * η + 12 * ε + 4 / k + 512 / (↑L * ε ^ 2)) * ↑P.card ^ 3
+Erdos657.Geometry.Tree.exists_projection {ι : Type} (P : Finset ι) (Z : ι → ℂ) {B : ℕ}
+  (small : (Finset.image Z P).card ≤ B) :
+  ∃ ω, ‖ω‖ ≤ 1 ∧ Erdos657.Geometry.Tree.separated P Z ω (Erdos657.Geometry.Tree.distortion B)
+Erdos657.Geometry.IslandForce.extract_turns {K : Subfield ℝ} {P U V : Finset (Erdos657.Lower.Plane K)} {H D : ℕ}
+  {d ε : ℝ} (σ : ↥(Erdos657.Lower.complexField K) →+* ℂ) (s t : Erdos657.Derivative.Vec) (hu : U ⊆ P) (hv : V ⊆ P)
+  (dis : Disjoint U V)
+  (gap : ∀ x ∈ U, ∀ y ∈ V, d ≤ ‖Erdos657.Geometry.Tube.horizontal σ s t y - Erdos657.Geometry.Tube.horizontal σ s t x‖)
+  (du : ∀ x ∈ U, ∀ z ∈ U, ‖Erdos657.Geometry.Tube.horizontal σ s t z - Erdos657.Geometry.Tube.horizontal σ s t x‖ ≤ ε)
+  (dv : ∀ y ∈ V, ∀ w ∈ V, ‖Erdos657.Geometry.Tube.horizontal σ s t w - Erdos657.Geometry.Tube.horizontal σ s t y‖ ≤ ε)
+  (many :
+    P.card ^ 3 ≤
+      D * (Erdos657.Geometry.IslandForce.richPart (Erdos657.Geometry.IslandForce.cross (U ×ˢ V)) (H ^ 2)).card) :
+  ∃ G,
+    (∀ g ∈ G, ‖↑g.1‖ = 1 ∧ H < (Erdos657.Geometry.Grid.sites P id g).card ∧ ‖σ g.1 - 1‖ * d ≤ 2 * ε) ∧
+      P.card ^ 3 ≤ D * ∑ g ∈ G, (Erdos657.Geometry.Grid.sites P id g).card ^ 2
+Erdos657.Finite.minimum_from_two_pins (islands : Erdos657.Geometry.Bands.IslandGap)
+  (pins : Erdos657.Velocity.Flux.PinBound) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Geometry.Tree.Cuts.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.side_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.side_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.address_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.index_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Ordered.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Sync.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.rank_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.two_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.double_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.bracket_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.label_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.label_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.label_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.label_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Cuts.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Frame.predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.thin_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.lag_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.lag_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Precision.at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Shadow.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Shadow.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.Shadow.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.shadow_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.projected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.gap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.near_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.MetricCuts.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.MetricCuts.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.MetricCuts.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.exists_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tree.complex_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.collision_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.collision_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.block_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.block_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.block_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.richPart_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.low_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.sqrt_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.localized_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.rich_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.cut_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.cut_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.chunk_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.roundup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.grouped_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.asymmetric_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.pairsOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.pairsOf_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.short_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.code_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.rich_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.cross_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.pairsOf_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.pairsOf_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.overlap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.family_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.project_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.Visible.decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.Decodes.realized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.visible_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.cross_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.cross_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.motion_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.IslandForce.extract_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Window.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.reflect_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.reflect_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.reflect_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.Window.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.chunk_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.horizontal_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.min_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.max_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.joint_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.pin_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.chart_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.marked_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.pinned_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.two_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Shells.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.constant_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.class_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.local_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.sec_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.sec_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.cell_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.union_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.coded_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.relative_degree_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.relative_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.refine_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.fixed_lengths_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.length_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.degree_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.core_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.code_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.few_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.scalar_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.core_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.scalar_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.core_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_two_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RefinementReplay.lean
+replayed GeoTreeCuts (42 declarations)
+replayed GeoTreeWindow (15 declarations)
+replayed GeoTreeEstimate (1 declarations)
+replayed GeoTreeJoined (19 declarations)
+replayed GeoTreeLag (6 declarations)
+replayed GeoTreeShadow (19 declarations)
+replayed GeoTreeTail (2 declarations)
+replayed GeoTreeComplex (23 declarations)
+replayed GeoTreeDirections (16 declarations)
+replayed GeoTreeMotion (3 declarations)
+replayed IslandForceCore (24 declarations)
+replayed IslandForceAsym (11 declarations)
+replayed IslandForceCode (9 declarations)
+replayed IslandForceFamily (9 declarations)
+replayed IslandForceProjection (9 declarations)
+replayed IslandForceTurn (4 declarations)
+replayed ShellWindow (29 declarations)
+replayed ShellChunk (7 declarations)
+replayed ShellJoint (6 declarations)
+replayed ShellLabels (13 declarations)
+replayed ShellPins (7 declarations)
+replayed ShellSlice (5 declarations)
+replayed ShellPair (6 declarations)
+replayed VFlowError (6 declarations)
+replayed VFlowProbe (7 declarations)
+replayed VFlowSecant (8 declarations)
+replayed VFlowCell (8 declarations)
+replayed VFlowCode (6 declarations)
+replayed VFlowDegree (2 declarations)
+replayed VFlowRefine (3 declarations)
+replayed VFlowFrame (5 declarations)
+replayed VFlowFixed (2 declarations)
+replayed VFlowFinish (6 declarations)
+replayed VFlowScalar (8 declarations)
+replayed VFlowRatio (6 declarations)
+replayed VFlowPins (8 declarations)
+replayed RefinementJoined (2 declarations)
+replayed RefinementAudit (0 declarations)
+Kernel replay complete for 38 modules.

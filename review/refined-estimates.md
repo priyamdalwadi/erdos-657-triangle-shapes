@@ -294,3 +294,27 @@ For all sufficiently large proper samples passing the tests, some site has $|Y-X
 ## Scope of the check
 
 The five-input theorem imports the restricted finite estimates used by the original joined theorem. It checks that neither the earlier planar conclusion nor the consequences obtained from that conclusion are present in the environment. The [verification guide](lean-status.md) identifies the external inputs. The two-input version uses the extra rich-motion estimate, the finite packing proof and both orientations of the incidence bound. The limit remains conditional.
+
+## Separated disks and two pins
+
+[RefinementJoined](../priority/RefinementJoined.lean) gives two additional sufficient conditions for the full limit. Each uses [IslandGap](../priority/BandIslands.lean). One pairs it with [RatioBound](../priority/VFlowRatio.lean), the other with the weaker [PinBound](../priority/VFlowPins.lean). Neither condition on ratios has been established for every possible counterexample. The [earlier route](../priority/GeometryJoined.lean) through velocity rigidity remains available.
+
+### What concentration gives
+
+[ShellPair](../priority/ShellPair.lean) works at an arbitrary center in the sample. A subset of fixed positive density omitting that center contains another subset of uniformly positive density on which each of the two embedded distances to the center varies by a factor of at most three. The two annuli can have different radii. Their intersection still captures the same selected points.
+
+[ShellJoint](../priority/ShellJoint.lean) concerns two separated disks in both coordinates. Given any positive function $f$ of a natural number, choose a uniform bound $N$, a size threshold and a separation requirement. In every qualifying sample some $J\le N$ and some center in the first disk give a smaller disk of radius $f(J)$ times the first radius containing at least $n/J$ of its points. Here $n$ counts the whole sample.
+
+The order of choices matters. [ShellChunk](../priority/ShellChunk.lean) converts the successive horizontal sparsity tests into a choice among four bounds. [Reflection](../priority/ShellWindow.lean) brings the second coordinate under the same estimate. The first pass uses a radius small enough for every allowed outcome of the second pass. This argument supplies no single density valid at arbitrarily small radii.
+
+### Counting across cuts
+
+[IslandForceFamily](../priority/IslandForceFamily.lean) gives a lower bound for rich comparisons from a family of edge sets with short descriptions and controlled overlap. [GeoTreeMotion](../priority/GeoTreeMotion.lean) bounds a sum of squared matching counts for motions satisfying the separation and projection hypotheses of a nested partition. [GeoTreeDirections](../priority/GeoTreeDirections.lean) constructs a real projection for finitely many distinct complex values. The step from the concentrated samples to partitions satisfying all of these hypotheses is still open.
+
+### Why two pins suffice
+
+[Length generation](../priority/VFlowFinish.lean) assumes packing and regular charts. Under the size, richness and distance-count conditions in the theorem, a bounded number of actual normalized squared distances generate a field containing every normalized squared distance of the selected core. The split coordinate field has degree at most two **over that generated field**. The latter field can still have unbounded degree over the rationals.
+
+For [PinBound](../priority/VFlowPins.lean), take two distinct core points $o,e$ and divide each squared distance to either of them by the squared distance between them. Each resulting number must satisfy a nonzero rational polynomial of bounded degree. The polynomial may vary with the number. In the frame where the pins are at zero and one, two such measurements determine a point up to reflection. A bounded number of possible images for each measurement therefore gives a bounded number of images for each squared distance. [VFlowScalar](../priority/VFlowScalar.lean) uses the bounded sample to obtain a uniform bound for the degree of the whole split field over the rationals. The outstanding question is how to obtain suitable pins.
+
+The [transcript](../priority/refinement-result.txt) prints the assumptions and theorem types, followed by the axiom reports and the kernel replay in dependency order.

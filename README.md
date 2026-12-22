@@ -27,7 +27,9 @@ The [single-point result](priority/AffinePin.lean) requires just one point with 
 | Graph exclusion | [Proved for diffuse horizontal samples](priority/BandDiffuse.lean). [Two separated concentrations](priority/BandIslands.lean) remain to be excluded. |
 | Velocity rigidity | [Small distance classes](priority/DriveSparse.lean) are handled. The [uniform estimate for larger classes](priority/DriveSampled.lean) remains open. |
 
-The [proof map](review/refined-estimates.md#the-diffuse-graph-case) explains how three tests on disk populations suffice. On the velocity side, [a bounded sample of distances](priority/DriveNextVelocity.lean) controls the coordinate fields up to a finite extension on regular rows. Its degree has no uniform bound in the proof.
+**An alternative to velocity rigidity.** The [two-pin theorem](priority/RefinementJoined.lean) reduces the limit to `IslandGap` and `PinBound`. We would need two points whose squared distances to the selected core, normalized by the squared distance between them, have uniformly bounded algebraic degree over the rationals. This remains open.
+
+[Joint concentration](priority/ShellJoint.lean) gives a small disk in both embedded coordinates. Under regularity, [length generation](priority/VFlowFinish.lean) bounds the degree of the split field over a bounded sample of squared distances by two. The degree of the sample field over the rationals remains uncontrolled. See the [proof map](review/refined-estimates.md#separated-disks-and-two-pins) and [Lean audit](priority/refinement-result.txt) for the 38-module extension.
 
 The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). These results exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
 

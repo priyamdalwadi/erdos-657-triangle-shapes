@@ -151,7 +151,7 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    if label in {"affine", "geometry"}:
+    if label in {"affine", "geometry", "refinement"}:
         replay_extension(label, names)
     else:
         replay(label, names)
@@ -251,6 +251,18 @@ EXTENSIONS = {
         "DriveNextChart", "DriveNextRank", "DriveNextCore", "DriveNextVelocity",
         "DriveSampled", "ZoomTreeRank", "ZoomTreeOrder", "ZoomTreeSpread",
         "ZoomTreeTail", "GeometryJoined", "GeometryAudit",
+    ],
+    "refinement": [
+        "GeoTreeCuts", "GeoTreeWindow", "GeoTreeEstimate", "GeoTreeJoined",
+        "GeoTreeLag", "GeoTreeShadow", "GeoTreeTail", "GeoTreeComplex",
+        "GeoTreeDirections", "GeoTreeMotion", "IslandForceCore", "IslandForceAsym",
+        "IslandForceCode", "IslandForceFamily", "IslandForceProjection", "IslandForceTurn",
+        "ShellWindow", "ShellChunk", "ShellJoint", "ShellLabels",
+        "ShellPins", "ShellSlice", "ShellPair", "VFlowError",
+        "VFlowProbe", "VFlowSecant", "VFlowCell", "VFlowCode",
+        "VFlowDegree", "VFlowRefine", "VFlowFrame", "VFlowFixed",
+        "VFlowFinish", "VFlowScalar", "VFlowRatio", "VFlowPins",
+        "RefinementJoined", "RefinementAudit",
     ],
 }
 

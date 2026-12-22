@@ -2,6 +2,8 @@
 
 **The triangle-shape argument has two remaining geometric inputs.** Of the three statements in [Reduction.lean](../formal/Erdos657/Reduction.lean), square uniformity and the lower bound on shapes are now proved without the earlier planar conclusion. The bounded-degree reduction remains open on this route. A separate check proves all three statements by using the earlier planar theorem.
 
+**Two-pin reduction.** [RefinementJoined](../priority/RefinementJoined.lean) proves `minimum_from_two_pins` under `IslandGap` and `PinBound`. Both remain open. This route avoids the velocity estimate if the pin condition can be proved. [Joint concentration](../priority/ShellJoint.lean) and [length generation](../priority/VFlowFinish.lean) narrow the two questions. See the [proof map](refined-estimates.md#separated-disks-and-two-pins) and the [check transcript](../priority/refinement-result.txt).
+
 **Geometric reduction.** [GeometryJoined](../priority/GeometryJoined.lean) checks `minimum_from_geometry` under `IslandGap` and `SampledDecay`. [Graph exclusion for diffuse horizontal samples](../priority/BandDiffuse.lean) is proved. A possible obstruction must contain two separated concentrations. The velocity argument handles small distance classes and bounds the transcendence degree of fields on regular rows. It still needs a uniform estimate for the larger classes. The [proof map](refined-estimates.md#the-diffuse-graph-case) explains the quantifiers. The [Lean transcript](../priority/geometry-result.txt) prints both outstanding hypotheses.
 
 **Three extensions.** The [affine theorem](../priority/AffineAvoid.lean) allows arbitrary invertible affine changes to field coordinates. The [pair theorem](../priority/AffineDense.lean) only requires that a fixed positive fraction of all ordered pairs have squared distances in one scaled field. The [single-pin theorem](../priority/AffinePin.lean) obtains such a fraction from one point seeing many frequently repeated labels in that scaled field. All size bounds are uniform for fixed degree and proportion bounds. See the [derivation](refined-estimates.md#from-one-pin-to-a-common-coordinate-field) and the [statements and axiom report](../priority/affine-result.txt).
@@ -88,7 +90,7 @@ The [arithmetic transcript](../arithmetic/result.txt) records the declaration co
 After the prerequisites above, run this once from the workspace root.
 
 ```sh
-python erdos657/priority/verify_joined.py geometry
+python erdos657/priority/verify_joined.py refinement
 ```
 
 This runs the entire chain through `GeometryAudit`, including the special cases and the conditional limits. Earlier stopping points are optional. Each row includes the previous rows.
@@ -109,8 +111,11 @@ This runs the entire chain through `GeometryAudit`, including the special cases 
 | `span` | Restricted graph test, velocity spans, joined theorem and bounded-degree result |
 | `affine` | Graph and velocity estimates, affine coordinates, dense pairs, a single pin and the affine audit |
 | `geometry` | Diffuse exclusion, the two-disk reduction, small-class decay, field constraints and the combined geometric audit |
+| `refinement` | Joint concentration, matching bounds, length generation and the conditional two-pin theorem |
 
 ### Checking the geometric extension
+
+[RefinementAudit.lean](../priority/RefinementAudit.lean) prints both open hypotheses for the two-pin route, 13 theorem types and 121 axiom reports. [RefinementReplay.lean](../priority/RefinementReplay.lean) checks 362 declarations in 38 modules over the previous geometry stage. The [log](../priority/refinement-result.txt) records both checks. This extension was compiled and replayed over the existing baseline.
 
 [GeometryAudit.lean](../priority/GeometryAudit.lean) prints the two open conditions, seven theorem types and 237 axiom reports. Each report uses a subset of `propext`, `Classical.choice` and `Quot.sound`. The two open conditions are parameters of the final implication. They appear in its type even though they are absent from the axiom list.
 
