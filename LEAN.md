@@ -4,12 +4,15 @@ Priyamdalwadi · Counting triangle shapes in isosceles-free planar sets
 
 [Start with the proof status and reproduction guide](review/lean-status.md).
 
-This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case. The full real-plane result still requires two geometric estimates. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
+This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. The unrestricted argument still requires two geometric estimates. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
 
 | Read | Purpose |
 | --- | --- |
+| [Affine coordinates](priority/AffineAvoid.lean), [dense pairs](priority/AffineDense.lean) and [one pin](priority/AffinePin.lean) | Check the three extensions of the bounded-degree theorem. |
+| [Conditional limits](priority/AffineJoined.lean) and [audit transcript](priority/affine-result.txt) | Inspect the missing single-pin hypothesis and the alternative graph and local progress hypotheses. |
+| [Two separated populations](priority/IsleZoom.lean), [graph estimate](priority/GridRankCapture.lean) and [local progress](priority/FluxTest.lean) | See the additional estimates and the hypotheses they still require. |
 | [Uniform bounded-degree result](priority/BoundedField.lean) and [kernel transcript](priority/span-result.txt) | Check the unconditional theorem for real number fields of bounded degree. |
-| [Latest theorem](priority/SpanJoined.lean) and [reduction transcript](priority/span-result.txt) | Inspect the graph test on two cases and the velocity test on a bounded-dimensional space. |
+| [Span reduction](priority/SpanJoined.lean) and [reduction transcript](priority/span-result.txt) | Inspect the graph test on two cases and the velocity test on a bounded-dimensional space. |
 | [Graph argument](priority/TubeCase.lean), [velocity argument](priority/SpecFinish.lean) and [supporting calculations](priority/motion-result.txt) | Check which bounds are proved for the two remaining inputs. |
 | [Two-input theorem](priority/TwoJoined.lean) and [local proof transcript](priority/atom-result.txt) | Inspect the parameter-free shape theorem and the two geometric hypotheses on the limit. |
 | [Motion count](priority/AlphaFew.lean) and [incidence transcript](priority/alpha-result.txt) | Inspect both orientations, the hyperbola argument and the pinning calculation. |
@@ -29,7 +32,7 @@ This index distinguishes the original triangle-shape argument from a statement c
 
 ## Rebuild from the archive or a clone
 
-[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `e34e8e6d71814c2e03f8c2e4bd8f0d968e2998ea5f3162a9046fd6832e69398c`.
+[Download the verification archive](review/erdos657-lean-expanded.zip) and extract it into an empty workspace. The archive includes a manifest of SHA-256 hashes. Run `sha256sum -c SHA256SUMS.txt` from the extracted directory to check its contents. The SHA-256 of the ZIP itself is `f6e64f77b16c4675c0aa2b2cbcb6da0f39f2910512f965f6137d84e5c7fd04f5`.
 
 Alternatively, run the following command from an empty workspace.
 

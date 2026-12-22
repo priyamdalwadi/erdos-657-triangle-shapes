@@ -52,6 +52,22 @@ def check(name):
         str(LIB / (name + ".olean")), name + ".lean"])
 
 
+def replay(label, names):
+    """Bound concurrent imports of the large arithmetic environment."""
+    traces = []
+    for start in range(0, len(names), 3):
+        group = names[start:start + 3]
+        log = f"{label}-checker-{start // 3}.log"
+        run(log, ["leanchecker", "-v", *group])
+        output = (TARGET / log).read_text(encoding="utf-8")
+        seen = set(output.splitlines())
+        for module in group:
+            if f"replaying {module}" not in seen:
+                raise ValueError(f"Missing replay for {module} in {log}")
+        traces.append(output)
+    (TARGET / f"{label}-checker.log").write_bytes("".join(traces).encode("utf-8"))
+
+
 def diagnostic():
     body = port((WORK / "CheckPrior.lean").read_text(encoding="utf-8"))
     assert sha256(body.encode("utf8")).hexdigest() == "24a41c9d9aba7e6c45300006af9255ed5fda10abd50ae0d66cd6c15c8bdfe064"
@@ -63,7 +79,7 @@ def diagnostic():
         write(name + ".lean", text.replace("import CheckPrior", "import Compatible"))
     for name in ["Compatible","Erdos657/Euclidean",*names]:
         check(name)
-    run("diagnostic-checker.log", ["leanchecker","-v","Compatible",*names])
+    replay("diagnostic", ["Compatible", *names])
 
 
 def independent():
@@ -82,7 +98,7 @@ def independent():
     run("port-audit.log", ["lean", "-j2", "-DwarningAsError=true", "Audit.lean"])
     for name in ["FiniteTools", "Minimum", *names]:
         check(name)
-    run("joined-checker.log", ["leanchecker", "-v", "Erdos657", "FiniteTools", "Minimum", *names])
+    replay("joined", ["Erdos657", "FiniteTools", "Minimum", *names])
 
 
 def rich_source():
@@ -112,7 +128,18 @@ def rich():
         write(name + ".lean", source)
     for name in ["RichTools", *names]:
         check(name)
-    run("rich-checker.log", ["leanchecker", "-v", "RichTools", *names])
+    replay("rich", ["RichTools", *names])
+
+
+def replay_affine(names):
+    """Replay saved declarations in order, sharing the checked baseline."""
+    script = "AffineReplay.lean"
+    write(script, (SRC / script).read_text(encoding="utf-8"))
+    run("affine-checker.log", ["lean", "-j2", "-s65536", script])
+    lines = (TARGET / "affine-checker.log").read_text(encoding="utf-8").splitlines()
+    seen = [line.split()[1] for line in lines if line.startswith("replayed ")]
+    if seen != names or f"Kernel replay complete for {len(names)} modules." not in lines:
+        raise ValueError("Incomplete or out-of-order kernel replay")
 
 
 def extension(label, names):
@@ -123,7 +150,10 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    run(label + "-checker.log", ["leanchecker", "-v", *names])
+    if label == "affine":
+        replay_affine(names)
+    else:
+        replay(label, names)
 
 
 EXTENSIONS = {
@@ -183,6 +213,17 @@ EXTENSIONS = {
         "SpecProject", "SpecChoice", "SpecGreedy", "SpecGap", "SpecFinish",
         "TubeWidth", "Islands", "TubeChart", "TubeCase", "TubeSupport",
         "TubeReduce", "SpanJoined", "BoundedField",
+    ],
+    "affine": [
+        "GridPeak", "GridRange", "GridExtract", "GridRankCapture", "GridStretch",
+        "GridTube", "GridAnchor",
+        "IsleShift", "IsleAngle", "IsleCount", "IsleClump", "IsleReturn",
+        "IsleZoom", "IsleProjection",
+        "FluxDual", "FluxFit", "FluxFinish", "FluxPeel", "FluxDecay",
+        "FluxUniform", "FluxDrop", "FluxLocal", "FluxTest",
+        "AffineTriple", "AffineQuadratic", "AffineMetric", "AffineBound", "AffineChart",
+        "AffinePopular", "AffineAvoid", "AffineDense", "AffinePin", "AffineJoined", "AffineAudit",
+        "GridSeparated",
     ],
 }
 

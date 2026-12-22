@@ -185,6 +185,33 @@ $$
 
 where $B$ is the uniform square bound for degree $b$. Both thresholds are independent of the field. Thus for fixed $b,C$ the ratio must eventually exceed $C$. [The transcript](../priority/span-result.txt) prints the quantifiers. This proof also shows that `PositiveCore` suffices for arbitrary real coordinates. Retaining $1/M(C)$ of the sites increases the ratio bound only to $C M(C)$. Proving that such a retained set exists is the remaining problem.
 
+## From one pin to a common coordinate field
+
+All three special cases below are theorems with uniform size thresholds. As in the original problem, the finite planar set must be proper, including on collinear triples. All distance labels in the Lean files are squared Euclidean distances. Write $n=|P|$.
+
+### Recovering the metric
+
+[AffineAvoid](../priority/AffineAvoid.lean) proves `affine_field`. For fixed $b,C$, the bound $|D(P)|>Cn$ holds for every sufficiently large $P$ which an invertible affine map takes into $K^2$ for some real number field $K$ of degree at most $b$. The affine map and the field may vary. An affine map can change which distances are equal. The proof recovers a similarity before applying the earlier bounded-degree theorem.
+
+1. Under the contrary distance bound, [AffineTriple](../priority/AffineTriple.lean) applies the difference-set estimate to the sites as complex numbers. Properness excludes nonconstant three-term progressions. More than $4(|D(P)|+1)$ displacement vectors force five vectors at one radius. Each direction accounts for at most two of them. Thus some three vectors $u,v,w$ have equal positive lengths and pairwise distinct directions.
+2. Under an invertible affine map, determinants of displacement pairs all acquire the same nonzero factor. Hence [ratios of oriented areas](../priority/AffineChart.lean) belong to $K$. Express $w=a u+b v$ by these ratios. Both coefficients are nonzero. The [metric calculation](../priority/AffineMetric.lean) gives
+   $$\cos\angle(u,v)=\frac{1-a^2-b^2}{2ab}\in K.$$
+3. Translate one site to the origin and rotate and scale to send $u$ to $(1,0)$. The first coordinate of $v$ is the cosine. Its second coordinate has square in $K$, so [one extension of degree at most two](../priority/AffineQuadratic.lean) contains both coordinates. Every other displacement is a linear combination of $u,v$ over $K$. The [transport proof](../priority/AffineBound.lean) preserves properness, cardinality and the bound on the distance count. Now apply [bounded_field](../priority/BoundedField.lean) with degree bound $2b$.
+
+### Many pairs in a scaled field
+
+[AffineDense](../priority/AffineDense.lean) proves `dense_field`. Fix $b,C,M$ with $M>0$. Suppose $r\ne0$ and $K$ has degree at most $b$. If at least $n^2/M$ ordered pairs $(x,p)$ satisfy $r\|x-p\|^2\in K$, then $|D(P)|>Cn$ for all sufficiently large $n$. The count includes diagonal pairs. There is no requirement that $r$ belong to $K$.
+
+[First select](../priority/AffinePopular.lean) at least $n/(2M)$ sites, each with at least $n/(2M)$ eligible pins. For every nonempty subset of those sites at least $n/(4M)$ pins see at least $1/(4M)$ of the subset. Choose one such pin, restrict to its neighbors, then repeat twice. In a putative counterexample, no fixed positive fraction of the sites can be collinear. Indeed all the area-ratio conditions would hold vacuously on that line, contradicting [area_divergence](../priority/AffineBound.lean). This lets the second pin differ from the first and the third avoid their line.
+
+The three pins now share at least $n/(2M(4M)^3)$ neighbors. Subtracting the measurements for two pins and then for two neighbors gives a linear projection of the displacement of those neighbors. The three noncollinear pins give [two independent projections](../priority/AffineChart.lean) in $K$. This contradicts the affine result on the common neighbors, with the distance constant adjusted for the retained fraction.
+
+### A single pin with repeated labels
+
+[AffinePin](../priority/AffinePin.lean) proves `pin_field`. Suppose one point sees at least $n/A$ sites with scaled squared distances in the same $K$. Require each of these distances to occur on at least $n/B$ ordered pairs. Properness makes the chosen labels distinct. Their disjoint families therefore contribute at least $n^2/(AB)$ pairs to the preceding theorem.
+
+[AffineJoined](../priority/AffineJoined.lean) uses this with the preselected set of sites having many rich neighbors. Its `PinInput` requires finding one such point and one scaled field on a fixed positive fraction of its rich neighbors. This existence assertion is unproved. The implication to the unrestricted limit is conditional. The [audit](../priority/affine-result.txt) prints the hypothesis and the three special cases.
+
 ## Open geometric estimates
 
 * [GraphExclusion](../formal/Erdos657/Charts.lean) requires a uniform lower bound on the largest squared deviation from each complex affine graph on a large bounded set with both coordinates spread. The [chart selection](../formal/Erdos657/ChartsSelection.lean), [moment](../formal/Erdos657/ChartsMoments.lean) and [normalization](../formal/Erdos657/ChartsPins.lean) arguments are checked. Excluding exact lines alone would not provide the needed uniform bound.
@@ -219,6 +246,16 @@ $$
 $$
 
 The span can vary with the sample. A uniform positive lower bound for the defect on unit vectors in these spans is still needed. The dimension bound alone allows a single direction with defect tending to zero.
+
+## Further estimates for graph exclusion and rigidity
+
+[GridSeparated](../priority/GridSeparated.lean) proves a count with both edges separated. Assume that each site has at least $n/M$ horizontal differences of size at least $d>0$, as in `Apart`. Keep those ordered edges before counting equal-length pairs. Reversal preserves this selection. The lower bound on aligned comparisons loses a factor of $M^2$ from the two edge choices. Under the stated sparseness and approximate-square conditions, for every partition into at most $H$ cells at least $n^3/(32M^2C)$ comparisons survive with both edges separated and both motion domains regular for the partition. Here $C,M,H$ are fixed positive integers and the sparseness and size cutoffs depend on them. This supplies separated edges for the [direct-motion estimate](../priority/GridAnchor.lean).
+
+[GridRankCapture](../priority/GridRankCapture.lean) extracts a positive fraction of sites covered by one chosen neighborhood per horizontal cell. Its hypotheses include a family of local partitions, a comparison count and a bound on exceptional comparisons. [GridTube](../priority/GridTube.lean) and [GridAnchor](../priority/GridAnchor.lean) prove geometric estimates for reversing and direct motions. A uniform construction of the partitions and counts and a proof excluding the resulting graph are still needed.
+
+For two separated populations of radii $a,b$ in both split coordinates, [IsleZoom](../priority/IsleZoom.lean) gives two alternatives. Large subpopulations can have all cross products of coordinate differences within $76ab$ of each other. Otherwise there are many internal comparisons with controlled relative error in both displacements. [IsleProjection](../priority/IsleProjection.lean) obtains the latter under a sparseness assumption on the first-order projection. Neither concentration across successive scales nor those internal comparisons have been ruled out.
+
+[FluxTest](../priority/FluxTest.lean) gives another way to prove velocity rigidity. Start with the coefficient vector of a distance class of size $m$. [Local progress](../priority/FluxLocal.lean) asks for an allowed update at each reachable vector that either brings its squared norm below or equal to $\kappa m/(4(2C+1))$ or decreases it by at least $\varepsilon m/|U|$. The update uses an equal-length comparison and can correct for similarity directions. Uniform progress would give [decay](../priority/FluxUniform.lean) and then the required rigidity estimate. The uniform progress bound remains open.
 
 ## Scope of the check
 

@@ -1,0 +1,218 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+AffineAudit.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Affine.affine_field (C b : ℕ) :
+  ∃ n₀,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n₀ ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          ∀ (K : Subfield ℝ),
+            Erdos657.Reduction.DegreeAtMost K b →
+              ∀ (a c t : Erdos657.Core.Point),
+                Erdos657.Heron.det a c ≠ 0 →
+                  (∀ x ∈ P, Erdos657.Affine.proj a x + t.1 ∈ K ∧ Erdos657.Affine.proj c x + t.2 ∈ K) →
+                    C * P.card < (Erdos657.Shapes.distances P).card
+Erdos657.Affine.dense_field (C b M : ℕ) :
+  ∃ n,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          ∀ (K : Subfield ℝ),
+            Erdos657.Reduction.DegreeAtMost K b →
+              ∀ (r : ℝ),
+                r ≠ 0 →
+                  P.card ^ 2 ≤ M * Erdos657.Affine.fieldPairs P K r → C * P.card < (Erdos657.Shapes.distances P).card
+Erdos657.Affine.pin_field (C b A B : ℕ) :
+  ∃ n,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          ∀ G ⊆ P,
+            ∀ o ∈ P,
+              ∀ J ⊆ P,
+                P.card ≤ A * J.card →
+                  (∀ y ∈ J, P.card ≤ B * (Erdos657.Selection.edges Erdos657.Core.d G (Erdos657.Core.d o y)).card) →
+                    ∀ (K : Subfield ℝ),
+                      Erdos657.Reduction.DegreeAtMost K b →
+                        ∀ (r : ℝ),
+                          r ≠ 0 →
+                            (∀ y ∈ J, r * Erdos657.Core.d o y ∈ K) → C * P.card < (Erdos657.Shapes.distances P).card
+Erdos657.Finite.minimum_from_pin (pin : Erdos657.Finite.PinInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+Erdos657.Finite.minimum_from_progress (graph : Erdos657.Geometry.Tube.RestrictedExclusion)
+  (vel : Erdos657.Velocity.Flux.LocalProgress) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+def Erdos657.Affine.fieldPairs : Finset Erdos657.Core.Point → Subfield ℝ → ℝ → ℕ :=
+fun P K r => Erdos657.Affine.mass P P fun x p => r * Erdos657.Core.d p x ∈ K
+def Erdos657.Finite.PinInput : Prop :=
+∀ (C : ℕ),
+  ∃ b A n,
+    ∀ (P : Finset Erdos657.Core.Point),
+      n ≤ P.card →
+        Erdos657.Reduction.Proper P →
+          (Erdos657.Shapes.distances P).card ≤ C * P.card →
+            ∀ G ⊆ P,
+              7 * P.card ≤ 8 * G.card →
+                Erdos657.Selection.RichRows Erdos657.Core.d (Erdos657.Selection.cutoff C P.card) G →
+                  ∃ o ∈ G,
+                    ∃ J ⊆ G,
+                      P.card ≤ A * J.card ∧
+                        (∀ y ∈ J,
+                            Erdos657.Selection.cutoff C P.card ≤
+                              (Erdos657.Selection.edges Erdos657.Core.d G (Erdos657.Core.d o y)).card) ∧
+                          ∃ K, Erdos657.Reduction.DegreeAtMost K b ∧ ∃ r, r ≠ 0 ∧ ∀ y ∈ J, r * Erdos657.Core.d o y ∈ K
+'Erdos657.Geometry.Grid.source_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.weight_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.charge_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.charge_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.rank_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.small_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reach_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.graph_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.graph_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.rank_capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tilt_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reverse_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.direct_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.reverse_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.tube_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.direct_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.wedge_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.pinned_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_mark_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_clump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.isle_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.cross_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.isle_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.projection_clump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.isle_diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.eval_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.combine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Certificate.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.power_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Step.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Steps.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Steps.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Decay.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Decay.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_of_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.power_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.corrected_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.progress_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.Progress.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.decay_of_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Flux.velocity_of_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.enc_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.enc_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.axes_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.frame_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.area_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.chart_areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.chart_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.pins_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.popular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.popular_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.affine_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.dense_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.rich_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Affine.pin_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.planar_from_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.minimum_from_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSeparated.lean
+Erdos657.Geometry.Tube.anchored_regular (C M H : ℕ) (hk : 0 < H) :
+  ∃ J n₀,
+    ∀ (K : Subfield ℝ) (P : Finset (Plane K)),
+      n₀ ≤ #P →
+        Proper P →
+          #(distances P) ≤ C * #P →
+            ∀ (X : Plane K → ℂ) (r : ℝ),
+              0 < r →
+                Sparse P X r J →
+                  ApproxSquare P X r →
+                    ∀ (d : ℝ),
+                      0 < d →
+                        Apart P X d M →
+                          ∀ (α : Type) (q : Plane K → α),
+                            #(image q P) ≤ H →
+                              #P ^ 3 ≤ 32 * (M ^ 2 * C) * #(filter (far X d) (regular P X r q (M ^ 2 * C) H))
+'Erdos657.Geometry.Tube.anchored_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.separated_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.separated_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.far_regular_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AffineReplay.lean, Lean.Kernel.Environment.replay over the prior stage, exit status 0
+
+replayed GridPeak (9 declarations)
+replayed GridRange (6 declarations)
+replayed GridExtract (2 declarations)
+replayed GridRankCapture (1 declarations)
+replayed GridStretch (3 declarations)
+replayed GridTube (19 declarations)
+replayed GridAnchor (2 declarations)
+replayed IsleShift (8 declarations)
+replayed IsleAngle (6 declarations)
+replayed IsleCount (10 declarations)
+replayed IsleClump (7 declarations)
+replayed IsleReturn (8 declarations)
+replayed IsleZoom (4 declarations)
+replayed IsleProjection (6 declarations)
+replayed FluxDual (17 declarations)
+replayed FluxFit (17 declarations)
+replayed FluxFinish (4 declarations)
+replayed FluxPeel (18 declarations)
+replayed FluxDecay (9 declarations)
+replayed FluxUniform (5 declarations)
+replayed FluxDrop (6 declarations)
+replayed FluxLocal (10 declarations)
+replayed FluxTest (8 declarations)
+replayed AffineTriple (16 declarations)
+replayed AffineQuadratic (1 declarations)
+replayed AffineMetric (16 declarations)
+replayed AffineBound (5 declarations)
+replayed AffineChart (7 declarations)
+replayed AffinePopular (10 declarations)
+replayed AffineAvoid (6 declarations)
+replayed AffineDense (6 declarations)
+replayed AffinePin (5 declarations)
+replayed AffineJoined (9 declarations)
+replayed AffineAudit (0 declarations)
+replayed GridSeparated (12 declarations)
+Kernel replay complete for 35 modules.

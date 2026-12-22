@@ -2,9 +2,13 @@
 
 **The triangle-shape argument has two remaining geometric inputs.** Of the three statements in [Reduction.lean](../formal/Erdos657/Reduction.lean), square uniformity and the lower bound on shapes are now proved without the earlier planar conclusion. The bounded-degree reduction remains open on this route. A separate check proves all three statements by using the earlier planar theorem.
 
-**A verified special case.** For each $b,C$ there is a single size threshold such that every larger proper set $P$ in $K^2$ has more than $C|P|$ distances, for every real subfield $K$ of degree at most $b$. The field can vary with $P$. This includes rational coordinates. [BoundedField](../priority/BoundedField.lean) proves `Erdos657.Finite.bounded_field` by combining the two shape bounds. Its [transcript](../priority/span-result.txt) displays the full statement. The same file proves that retaining any fixed positive fraction in such a field, allowing the fraction to depend on $C$, would suffice for the unrestricted result. This last implication requires a construction of the retained set.
+**Three extensions.** The [affine theorem](../priority/AffineAvoid.lean) allows arbitrary invertible affine changes to field coordinates. The [pair theorem](../priority/AffineDense.lean) only requires that a fixed positive fraction of all ordered pairs have squared distances in one scaled field. The [single-pin theorem](../priority/AffinePin.lean) obtains such a fraction from one point seeing many frequently repeated labels in that scaled field. All size bounds are uniform for fixed degree and proportion bounds. See the [derivation](refined-estimates.md#from-one-pin-to-a-common-coordinate-field) and the [statements and axiom report](../priority/affine-result.txt).
 
-[The latest reduction](../priority/SpanJoined.lean), `Erdos657.Finite.minimum_from_restricted`, takes **RestrictedExclusion and SpanRigidity**. The graph test can be restricted to two types of configurations. The velocity test can be restricted to the span of a selected family of bounded size. The [motion and velocity estimates](../priority/motion-result.txt) and the [two reductions](../priority/span-result.txt) have separate transcripts. Both tests still require a proof uniform in the sample size.
+[AffineJoined](../priority/AffineJoined.lean) gives two conditional routes to the full limit. `minimum_from_pin` needs the existence of a point and label set as in `PinInput`. This is a separate way to approach the bounded-degree reduction. `minimum_from_progress` uses graph exclusion and a uniform estimate on updates of coefficient vectors. Neither route currently proves the unrestricted result.
+
+**The underlying bounded-degree theorem.** For each $b,C$ there is a single size threshold such that every larger proper set $P$ in $K^2$ has more than $C|P|$ distances, for every real subfield $K$ of degree at most $b$. The field can vary with $P$. This includes rational coordinates. [BoundedField](../priority/BoundedField.lean) proves `Erdos657.Finite.bounded_field` by combining the two shape bounds. Its [transcript](../priority/span-result.txt) displays the full statement. The same file proves that retaining any fixed positive fraction in such a field, allowing the fraction to depend on $C$, would suffice for the unrestricted result. This last implication requires a construction of the retained set.
+
+[The span reduction](../priority/SpanJoined.lean), `Erdos657.Finite.minimum_from_restricted`, takes **RestrictedExclusion and SpanRigidity**. The graph test can be restricted to two types of configurations. The velocity test can be restricted to the span of a selected family of bounded size. The [motion and velocity estimates](../priority/motion-result.txt) and the [two reductions](../priority/span-result.txt) have separate transcripts. Both tests still require a proof uniform in the sample size.
 
 [The two-input theorem](../priority/TwoJoined.lean), `Erdos657.Finite.minimum_from_two`, takes **GraphExclusion and StressGap**. It proves `Erdos657.Finite.places : Lower.PlaceInput` and `Erdos657.Finite.many_shapes : Reduction.ManyShapes` with no remaining hypotheses. The proof uses the intermediate results identified below. Of the four later steps, packing and the local construction are proved. See the [marked incidence and pinning transcript](../priority/alpha-result.txt), the [local proof transcript](../priority/atom-result.txt) and the [proof map](refined-estimates.md).
 
@@ -22,7 +26,7 @@ The original joint [manuscript theorem](../priority/Joined.lean) is `Erdos657.Fi
 
 ## Which conclusions have been checked?
 
-| Original input | Checked without using the prior solution to 657 | With the full prior solution |
+| Original input | Without the prior planar conclusion | With the full prior solution |
 | --- | --- | --- |
 | [CoreReduction](../formal/Erdos657/Reduction.lean) | [core_of_three](../priority/FiniteFrontier.lean) now has [packing](../priority/TurnFinish.lean). The charts and velocity inputs reduce to graph exclusion and the stress bound. | [core_via_prior](../priority/PriorConsequences.lean) has no parameters. |
 | [SquareUniformity](../formal/Erdos657/Reduction.lean) | [square_uniformity](../arithmetic/SexticApplication.lean) has no parameters. It uses genus-two point counting. | The same arithmetic proof. |
@@ -82,10 +86,10 @@ The [arithmetic transcript](../arithmetic/result.txt) records the declaration co
 After the prerequisites above, run this once from the workspace root.
 
 ```sh
-python erdos657/priority/verify_joined.py span
+python erdos657/priority/verify_joined.py affine
 ```
 
-This runs the entire chain through `minimum_from_restricted` and `bounded_field`. Earlier stopping points are optional. Each row includes the previous rows.
+This runs the entire chain through `AffineAudit`, including the special cases and the conditional limits. Earlier stopping points are optional. Each row includes the previous rows.
 
 | Mode | Last check added |
 | --- | --- |
@@ -101,6 +105,15 @@ This runs the entire chain through `minimum_from_restricted` and `bounded_field`
 | `atom` | Local construction, shape lower bound and `minimum_from_two` |
 | `motion` | Grid energy, approximate shifts and orthogonal velocity bounds |
 | `span` | Restricted graph test, velocity spans, joined theorem and bounded-degree result |
+| `affine` | Graph and velocity estimates, affine coordinates, dense pairs, a single pin and the combined audit |
+
+### Checking the affine extension
+
+[AffineAudit.lean](../priority/AffineAudit.lean) prints the three special cases, two conditional implications, the definition of the pin condition and 93 theorem axiom reports. [GridSeparated.lean](../priority/GridSeparated.lean) adds four reports. All 97 use only standard Lean axioms. The [transcript](../priority/affine-result.txt) also records a kernel replay of the 35 modules in this stage.
+
+The original attempt to replay 31 modules in parallel exhausted available memory and was stopped. The driver now groups the earlier extension targets in batches of up to three. For the affine stage it runs [AffineReplay.lean](../priority/AffineReplay.lean) over the earlier stage and mathlib imports. The verifier checks that no target module was imported, reads the compiled declarations, rejects axiom declarations and calls Lean's own `Kernel.Environment.replay` in dependency order. It checks for six expected theorem names after replay. The driver checks the reported order against the entire target list. The 35 modules contain 278 saved declarations. The audit file itself has zero declarations because it only prints and checks.
+
+This replay shares the environment across modules. It checks the declarations relative to the union of the baseline imports and earlier replayed declarations. Each module was also compiled with its own declared imports. Both checks use the same Lean kernel. To repeat just the replay after compiling the affine stage, run `lake env lean -j2 -s65536 AffineReplay.lean` from `tmp/m08`.
 
 The driver generates `RichTools.lean` from the same pinned source. Existing files with conflicting contents are preserved and cause the driver to stop. Use a fresh staging directory if updating an older check.
 

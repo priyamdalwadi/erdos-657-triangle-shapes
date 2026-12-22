@@ -14,16 +14,20 @@ This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If
 
 **The triangle-shape proof is complete for coordinates in real number fields of bounded degree.** For each degree bound $b$ and natural number $C$, [`bounded_field`](priority/BoundedField.lean) gives a single threshold above which every such isosceles-free set of $n$ points determines more than $Cn$ distances. The field may vary with the configuration. This includes all sets with rational coordinates.
 
-**Two geometric estimates remain open in this proof for arbitrary real coordinates.** The [latest theorem](priority/SpanJoined.lean) takes both as explicit hypotheses. The [Lean transcript](priority/span-result.txt) prints their names alongside the conclusion and also shows the bounded-degree theorem without these hypotheses.
+**The special case extends beyond field-valued coordinates.** The same conclusion holds if an invertible affine map sends the points into $K^2$. It also holds if one common nonzero scale sends the squared distances of at least $n^2/M$ ordered pairs into $K$, for fixed $M>0$. The [proof map](review/refined-estimates.md#from-one-pin-to-a-common-coordinate-field) explains how three equal-length displacements recover the Euclidean metric and how three noncollinear points give the affine coordinates.
+
+The [single-point result](priority/AffinePin.lean) requires just one point with at least $n/A$ such neighbors, provided each of their distances occurs on at least $n/B$ ordered pairs for fixed $A,B>0$. Whether such a point must exist in a hypothetical counterexample is open. [The Lean audit](priority/affine-result.txt) shows the three special cases and the conditional implications for the unrestricted limit.
+
+**Two geometric estimates remain open in this proof for arbitrary real coordinates.** The [span reduction](priority/SpanJoined.lean) takes both as explicit hypotheses. The [Lean transcript](priority/span-result.txt) prints their names alongside the conclusion and also shows the bounded-degree theorem without these hypotheses.
 
 | Step | Status and proof |
 | --- | --- |
 | Uniform packing | [Proved](priority/TurnFinish.lean) |
 | Local arithmetic construction | [Proved, including the lower bound on triangle shapes](priority/TwoJoined.lean) |
-| Graph exclusion | [Reduced to two cases](priority/TubeReduce.lean). Both require a uniform estimate. |
-| Velocity rigidity | [Reduced to a test on bounded-dimensional spaces](priority/SpecFinish.lean). The uniform bound remains open. |
+| Graph exclusion | [Reduced to two cases](priority/TubeReduce.lean). [Separated edges](priority/GridSeparated.lean) now suffice for the comparison count. Both cases remain open. |
+| Velocity rigidity | [Reduced to a test on bounded-dimensional spaces](priority/SpecFinish.lean). An alternative [local progress estimate](priority/FluxTest.lean) also suffices. Both tests remain open. |
 
-The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). The two theorems above exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
+The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). These results exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
 
 ## Earlier solution and attribution
 
