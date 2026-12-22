@@ -151,7 +151,7 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    if label in {"affine", "geometry", "refinement"}:
+    if label in {"affine", "geometry", "refinement", "partition"}:
         replay_extension(label, names)
     else:
         replay(label, names)
@@ -263,6 +263,19 @@ EXTENSIONS = {
         "VFlowDegree", "VFlowRefine", "VFlowFrame", "VFlowFixed",
         "VFlowFinish", "VFlowScalar", "VFlowRatio", "VFlowPins",
         "RefinementJoined", "RefinementAudit",
+    ],
+    "partition": [
+        "GeoTreeAngles", "GeoTreeChain", "GeoTreeAlternative", "GeoTreeDetect",
+        "GeoTreeChoice", "GeoTreeVisible", "IslandForceRankFamily", "GeoTreePrune",
+        "GeoTreeData", "IslandForceRankInterval", "IslandForceRankScore", "IslandForceRankCharge",
+        "IslandForceRank", "GeoTreeRank", "IslandForceRankLength", "GeoTreeDisplay",
+        "ShellCenter", "ShellHeavy", "ShellSatellite", "ShellRing",
+        "ShellIsolate", "ShellGuard", "ShellMany", "ShellThin",
+        "ShellBudget", "ShellCover", "ShellDisjoint", "ShellPartition",
+        "VFlowElim", "VFlowGeom", "VFlowQuartic", "VFlowRepeat",
+        "VFlowFields", "VFlowSolve", "VFlowBridge", "VFlowCommon",
+        "VFlowLimit", "VFlowDense", "VFlowPivot", "VFlowExtend",
+        "VFlowOrbit", "PartitionJoined", "PartitionAudit",
     ],
 }
 

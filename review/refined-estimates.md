@@ -318,3 +318,30 @@ The order of choices matters. [ShellChunk](../priority/ShellChunk.lean) converts
 For [PinBound](../priority/VFlowPins.lean), take two distinct core points $o,e$ and divide each squared distance to either of them by the squared distance between them. Each resulting number must satisfy a nonzero rational polynomial of bounded degree. The polynomial may vary with the number. In the frame where the pins are at zero and one, two such measurements determine a point up to reflection. A bounded number of possible images for each measurement therefore gives a bounded number of images for each squared distance. [VFlowScalar](../priority/VFlowScalar.lean) uses the bounded sample to obtain a uniform bound for the degree of the whole split field over the rationals. The outstanding question is how to obtain suitable pins.
 
 The [transcript](../priority/refinement-result.txt) prints the assumptions and theorem types, followed by the axiom reports and the kernel replay in dependency order.
+
+## Partitions and individual degrees
+
+### A quantitative partition
+
+Fix the linear distance bound and the density of each of two separated disks in the product chart. Choose a separation factor $B \ge 3$, a population parameter $H>0$ and a loss parameter $D>0$. [ShellPartition](../priority/ShellPartition.lean) provides a uniform count $N$, a size threshold and a relative smallness threshold for the two original disks. In the first disk $U$ the conclusion is as follows.
+
+* A retained set $S$ loses at most $2|U|/D$ points.
+* At most $N$ disjoint cells cover $S$. Each is cut out by a disk centered in $U$, of some radius $r>0$, using the maximum of the two coordinate distances. Even before the deletions, that disk holds at most $|U|/H$ points of $U$.
+* Every retained point outside this cell has distance greater than $Br$ from its center.
+
+[ShellGuard](../priority/ShellGuard.lean) finds at most $H$ centers that detect every excessively populated disk. [ShellMany](../priority/ShellMany.lean) chooses annuli simultaneously about these centers. [ShellThin](../priority/ShellThin.lean) applies the earlier joint concentration theorem to obtain a smaller disk far from every guard. [ShellBudget](../priority/ShellBudget.lean) charges the loss in a surrounding ring to the previously uncovered population inside the disk. [ShellCover](../priority/ShellCover.lean) sums these charges. [ShellDisjoint](../priority/ShellDisjoint.lean) then keeps disjoint cells without losing any further retained points.
+
+The count $N$ can depend on $B$. A conclusion prescribing $B$ as a function of the output count would require a further argument.
+
+### Matching lengths directly
+
+For fixed disjoint source and target sets, [IslandForceRankLength](../priority/IslandForceRankLength.lean) uses each squared distance to define a partial matching. Properness makes the matching injective, and each ordered pair belongs to exactly one matching. [IslandForceRank](../priority/IslandForceRank.lean) bounds the depth of synchronized ordered cuts with small ties. [GeoTreeDisplay](../priority/GeoTreeDisplay.lean) derives a depth bound for embedded samples under explicit projection and partition hypotheses. [GeoTreeChoice](../priority/GeoTreeChoice.lean) gives a weighted choice of directions. Passing from the disk partition to sufficiently many visible cuts is open.
+
+### Arithmetic conditions that suffice
+
+[PartitionJoined](../priority/PartitionJoined.lean) keeps [IslandGap](../priority/BandIslands.lean) as a hypothesis. Alongside it, either of the following inputs would suffice for the unrestricted limit.
+
+* [DenseDegree](../priority/VFlowDense.lean) requires one positive common scale under which a fixed positive fraction of ordered pairs have nonzero scaled squared distances of individually bounded algebraic degree over the rationals.
+* [PivotBound](../priority/VFlowPivot.lean) asks for one point with a positive fraction of neighbors of this kind, using one common scale. Each of those distances must occur on a positive linear number of ordered pairs in the full sample.
+
+The bounds may depend on the linear distance constant. The rational polynomial can differ for every distance. Neither input requires a common number field of bounded degree. Both are still hypotheses. The reduction finds [two points with many common neighbors](../priority/VFlowCommon.lean), controls their mutual distance using [repeated lengths](../priority/VFlowRepeat.lean), and applies the [degree argument](../priority/VFlowLimit.lean) to a large subset. The [audit](../priority/partition-result.txt) records the exact conditions and checks.
