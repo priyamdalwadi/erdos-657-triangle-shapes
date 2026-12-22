@@ -1,0 +1,67 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+LeadRising.lean
+'Erdos657.Lower.LocalSites.rising_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadDepth.lean
+'Erdos657.Lower.LocalSites.rising_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.rising_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadClump.lean
+'Erdos657.Lower.LocalSites.lead_clump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.mirror_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadShell.lean
+'Erdos657.Lower.LocalSites.lead_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadStable.lean
+'Erdos657.Lower.LocalSites.leading_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadWindows.lean
+'Erdos657.Lower.LocalSites.window_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadAssembly.lean
+'Erdos657.Lower.LocalSites.step_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadFit.lean
+'Erdos657.Lower.LocalSites.window_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadOutside.lean
+'Erdos657.Lower.LocalSites.lost_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadUnion.lean
+'Erdos657.Lower.LocalSites.lead_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadBalance.lean
+'Erdos657.Lower.LocalSites.outlier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.Fit.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadFinish.lean
+'Erdos657.Lower.LocalSites.pools' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.regions_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeadJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Lower.LocalSites.regions_of_balanced (h : BalancedInput) : RegionInput
+'Erdos657.Lower.LocalSites.regions_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_balanced (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (digits : BalancedInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying LeadJoined
+replaying LeadFinish
+replaying LeadBalance
+replaying LeadUnion
+replaying LeadOutside
+replaying LeadFit
+replaying LeadAssembly
+replaying LeadPool
+replaying LeadWindows
+replaying LeadStable
+replaying LeadShell
+replaying LeadClump
+replaying LeadBall
+replaying LeadDepth
+replaying LeadRising

@@ -1,0 +1,41 @@
+Lean 4.33.1    mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+FiniteTools.lean SHA-256 ee72ea9fba98573ed54207c00fa0c0e8c8dfab15751a0fe4f0bc53d4c20792e3
+Full prior proof excluded. All checks below returned exit status 0.
+
+FiniteTools.log (axiom output only)
+'Nr.Cr.Vn.iU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nr.Cr.HK.pR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nr.Cr.HK.sR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nr.Cr.Cs.Rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Progression.log
+'Erdos657.Progression.difference_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EnergyBridge.log
+'Erdos657.Finite.differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.progression_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.many_of_mixed_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MixedPrior.log
+'Erdos657.Finite.twoCircles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.crossedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.mixed_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiniteFrontier.log
+Erdos657.Finite.core_of_three (packing : Packing) (charts : RegularCharts) (velocity : Perturb.VelocityRigidity) :
+  CoreReduction
+Erdos657.Finite.many_of_places (localData : PlaceInput) : ManyShapes
+Erdos657.Finite.remaining (packing : Packing) (charts : RegularCharts) (velocity : Perturb.VelocityRigidity)
+  (localData : PlaceInput) (sextic : SquareUniformity) : PlanarDivergence
+'Erdos657.Finite.mixed_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.progression_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.core_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.many_of_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+prefix-replay.log
+replaying FiniteFrontier
+replaying EnergyBridge
+replaying MixedPrior
+replaying Progression
+replaying FiniteTools

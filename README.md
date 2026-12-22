@@ -6,11 +6,28 @@ Priyamdalwadi · 21 December 2026 · Research draft for public review
 
 **Research assistance from OpenAI Codex.** Priyamdalwadi selected the problem and directed the project. Codex searched the literature, developed the proposed arguments, drafted the manuscript and ran the internal checks.
 
-[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Lean checks](formal/README.md) · [Corrections](CORRECTIONS.md) · [Report an issue](https://github.com/priyamdalwadi/erdos-657-triangle-shapes/issues)
+[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Lean proof index](LEAN.md) · [Verification archive](review/erdos657-lean-expanded.zip) · [Corrections](CORRECTIONS.md) · [Report an issue](https://github.com/priyamdalwadi/erdos-657-triangle-shapes/issues)
 
 This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If every triple among $n$ points in the plane has three different distances, must the number of distinct positive distances divided by $n$ tend to infinity? Collinear triples are included.
 
-**Earlier submission.** [ThVerg’s Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/330503) for the full planar statement predates the completion of this draft. Its [automated compilation and axiom audit](https://github.com/lefttosolve2/open-math-agents/actions/runs/50729607789/job/156540215996) passed. This project makes no claim of first priority. That automated check concerns the earlier submission alone.
+## What Lean verifies
+
+**The triangle-shape proof is complete for coordinates in real number fields of bounded degree.** For each degree bound $b$ and natural number $C$, [`bounded_field`](priority/BoundedField.lean) gives a single threshold above which every such isosceles-free set of $n$ points determines more than $Cn$ distances. The field may vary with the configuration. This includes all sets with rational coordinates.
+
+**Two geometric estimates remain open in this proof for arbitrary real coordinates.** The [latest theorem](priority/SpanJoined.lean) takes both as explicit hypotheses. The [Lean transcript](priority/span-result.txt) prints their names alongside the conclusion and also shows the bounded-degree theorem without these hypotheses.
+
+| Step | Status and proof |
+| --- | --- |
+| Uniform packing | [Proved](priority/TurnFinish.lean) |
+| Local arithmetic construction | [Proved, including the lower bound on triangle shapes](priority/TwoJoined.lean) |
+| Graph exclusion | [Reduced to two cases](priority/TubeReduce.lean). Both require a uniform estimate. |
+| Velocity rigidity | [Reduced to a test on bounded-dimensional spaces](priority/SpecFinish.lean). The uniform bound remains open. |
+
+The proof uses intermediate results from ThVerg and the [Project 08 arithmetic result](arithmetic/README.md). The two theorems above exclude ThVerg’s final planar theorem from their Lean environments. The [proof guide](review/lean-status.md) explains the dependencies and how to reproduce the checks. Axioms and theorem hypotheses are listed separately, so the axiom report alone cannot establish that a proof is complete.
+
+## Earlier solution and attribution
+
+[ThVerg’s Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/330503) for the full planar statement predates the completion of this draft. Its [automated compilation and axiom audit](https://github.com/lefttosolve2/open-math-agents/actions/runs/50729607789/job/156540215996) passed. This project makes no claim of first priority. That automated check concerns the earlier submission alone.
 
 **Separate local verification of ThVerg’s proof.** We [reproduced the proof](prior-check/README.md) using its mathematical body with an explicit statement in place of the challenge import. Lean checked the exact limit $D(n)/n\to+\infty$ and replayed the proof in the kernel. The [final theorem and axiom report](prior-check/result.txt) have no extra mathematical assumptions. This result comes from ThVerg’s argument. The triangle-shape draft below still needs review.
 
@@ -32,7 +49,7 @@ Please identify the chapter, section, and disputed inference in any report. An e
 
 **Priyamdalwadi’s review is pending.** The full argument has not undergone independent peer review or full formal verification. A second review found that the global comparison bound cited in Chapter 19 did not give the required local factor. The [correction note](CORRECTIONS.md) gives a counterexample to that inference and the repair using the original labels.
 
-The [Lean project](formal/README.md) checks selected lemmas and a [conditional Euclidean conclusion](formal/Erdos657/Euclidean.lean). The theorem still assumes the bounded-degree reduction, a uniform bound for square values of sextics and the lower count of oriented shapes. The [three hypotheses](formal/Erdos657/Reduction.lean) are explicit. Compiling the formalization leaves these tasks open.
+The [original Lean project](formal/README.md) states a [conditional Euclidean conclusion](formal/Erdos657/Euclidean.lean) with [three hypotheses](formal/Erdos657/Reduction.lean). The expanded checks supply the [uniform bound for square values of sextics](arithmetic/SexticApplication.lean) and the [lower count of oriented shapes](priority/TwoJoined.lean). The bounded-degree reduction is the remaining hypothesis on this route.
 
 The paper identifies ideas adapted from [Yifei Wang’s manuscript](https://hexagonmath.org/2612.02041v1) and uses a [uniform result on rational points](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/). That external verification covers the arithmetic input. All mathematical references and the earlier proof record are linked in the PDF.
 

@@ -1,0 +1,67 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+DigitDiscard.lean
+'Erdos657.Lower.LocalSites.discard_subfamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+DigitChild.lean
+'Erdos657.Lower.LocalSites.digit_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.digit_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.digit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+DigitDraw.lean
+'Erdos657.Lower.LocalSites.class_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+DigitFinish.lean
+'Erdos657.Lower.LocalSites.balanced_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.regions_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+DigitJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Lower.LocalSites.regions_of_classes (classes : ClassInput) : RegionInput
+'Erdos657.Lower.LocalSites.regions_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_classes (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (digits : ClassInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassTests.lean
+'Erdos657.Lower.LocalSites.overlap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.trial_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassSeparate.lean
+'Erdos657.Lower.LocalSites.split_gap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.class_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassPartners.lean
+'Erdos657.Lower.LocalSites.class_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassGroup.lean
+'Erdos657.Lower.LocalSites.setsOf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassUpgrade.lean
+'Erdos657.Lower.LocalSites.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.classes_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ClassJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Lower.LocalSites.classes_of_near (h : ApproxClassInput) : ClassInput
+'Erdos657.Lower.LocalSites.classes_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_near (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (digits : ApproxClassInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying ClassJoined
+replaying ClassUpgrade
+replaying ClassGroup
+replaying ClassPartners
+replaying ClassSeparate
+replaying ClassPacking
+replaying ClassTests
+replaying DigitJoined
+replaying DigitFinish
+replaying DigitDraw
+replaying DigitChild
+replaying DigitDiscard
+replaying DigitInterval
+replaying DigitStep

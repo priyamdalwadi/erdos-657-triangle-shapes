@@ -1,0 +1,108 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+Refined
+The earlier planar result and its two derived implications are absent.
+Erdos657.Packing.packing_of_residual (res : Packing.ResidualBound) : Core.Packing
+Erdos657.Charts.regular_of_incidence (inc : SmallIncidence) (graph : Charts.GraphExclusion) : Derivative.RegularCharts
+Erdos657.Velocity.velocity_of_stress (h : Velocity.StressGap) : Perturb.VelocityRigidity
+Erdos657.Lower.LocalSites.high_of_regions (regions : RegionInput) : HighCoverInput
+Erdos657.Lower.LocalSites.place_of_incidence (high : HighCoverInput) (inc : SmallIncidence) : Lower.PlaceInput
+Erdos657.Finite.minimum_from_estimates (residual : Packing.ResidualBound) (incidence : SmallIncidence)
+  (graph : Charts.GraphExclusion) (stress : Velocity.StressGap) (regions : RegionInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0
+replaying Refined
+replaying Joined
+replaying FiniteFrontier
+replaying EnergyBridge
+replaying MixedPrior
+replaying Progression
+replaying Minimum
+replaying FiniteTools
+replaying Erdos657
+replaying Erdos657.VelocityStress
+replaying Erdos657.VelocityEnergy
+replaying Erdos657.VelocityAffine
+replaying Erdos657.Units
+replaying Erdos657.Tests
+replaying Erdos657.Subadditivity
+replaying Erdos657.SmallDifference
+replaying Erdos657.Sites
+replaying Erdos657.Shapes
+replaying Erdos657.Selection
+replaying Erdos657.Scale
+replaying Erdos657.Rigidity
+replaying Erdos657.Repetitions
+replaying Erdos657.Reduction
+replaying Erdos657.Recovery
+replaying Erdos657.Records
+replaying Erdos657.Places
+replaying Erdos657.Perturb
+replaying Erdos657.Pair
+replaying Erdos657.PackingTensor
+replaying Erdos657.PackingProjection
+replaying Erdos657.PackingNet
+replaying Erdos657.PackingMotion
+replaying Erdos657.PackingLength
+replaying Erdos657.PackingLabels
+replaying Erdos657.PackingExtraction
+replaying Erdos657.PackingEnergy
+replaying Erdos657.PackingCost
+replaying Erdos657.Packing
+replaying Erdos657.Mixed
+replaying Erdos657.Lower
+replaying Erdos657.LocalSitesTurn
+replaying Erdos657.LocalSitesThin
+replaying Erdos657.LocalSitesSparse
+replaying Erdos657.LocalSitesScales
+replaying Erdos657.LocalSitesRich
+replaying Erdos657.LocalSitesRegions
+replaying Erdos657.LocalSitesReduction
+replaying Erdos657.LocalSitesPins
+replaying Erdos657.LocalSitesOrder
+replaying Erdos657.LocalSitesMedian
+replaying Erdos657.LocalSitesLabels
+replaying Erdos657.LocalSitesHigh
+replaying Erdos657.LocalSitesFamily
+replaying Erdos657.LocalSitesExact
+replaying Erdos657.LocalSitesDual
+replaying Erdos657.LocalSitesCross
+replaying Erdos657.LocalSitesCost
+replaying Erdos657.LocalSitesBatches
+replaying Erdos657.LocalSites
+replaying Erdos657.LocalComparison
+replaying Erdos657.Lines
+replaying Erdos657.Index
+replaying Erdos657.Incidence
+replaying Erdos657.Heron
+replaying Erdos657.Growth
+replaying Erdos657.Frontier
+replaying Erdos657.Euclidean
+replaying Erdos657.Erasure
+replaying Erdos657.Energy
+replaying Erdos657.Displacements
+replaying Erdos657.Derivative
+replaying Erdos657.Decoder
+replaying Erdos657.Counting
+replaying Erdos657.Costs
+replaying Erdos657.Core
+replaying Erdos657.ComplexField
+replaying Erdos657.Circle
+replaying Erdos657.ChartsSelection
+replaying Erdos657.ChartsRanges
+replaying Erdos657.ChartsRadius
+replaying Erdos657.ChartsPins
+replaying Erdos657.ChartsPigeonhole
+replaying Erdos657.ChartsMoments
+replaying Erdos657.ChartsLines
+replaying Erdos657.ChartsExtension
+replaying Erdos657.ChartsDual
+replaying Erdos657.ChartsCross
+replaying Erdos657.ChartsConcentration
+replaying Erdos657.ChartsBoxes
+replaying Erdos657.Charts
+replaying Erdos657.Bsg
+replaying Erdos657.Bins
+replaying Erdos657.Additive

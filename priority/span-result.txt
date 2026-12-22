@@ -1,0 +1,82 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+SpecProject.lean
+'Erdos657.Velocity.Spec.pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Spec.defect_remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecChoice.lean
+'Erdos657.Velocity.Spec.remove_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Spec.terminal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecGreedy.lean
+'Erdos657.Velocity.Spec.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecGap.lean
+'Erdos657.Velocity.Spec.Greedy.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Spec.Greedy.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecFinish.lean
+'Erdos657.Velocity.Spec.chart_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.Spec.velocity_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeWidth.lean
+TubeWidth.lean:51:28: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos657.Geometry.Tube.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.many_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Islands.lean
+'Erdos657.Geometry.Tube.islands' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeChart.lean
+'Erdos657.Geometry.Tube.embedded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.push_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeCase.lean
+'Erdos657.Geometry.Tube.chart_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeSupport.lean
+'Erdos657.Geometry.Tube.regular_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeReduce.lean
+'Erdos657.Geometry.Tube.graph_of_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpanJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.Tube.graph_of_restricted (h : Geometry.Tube.RestrictedExclusion) : Charts.GraphExclusion
+'Erdos657.Geometry.Tube.graph_of_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Velocity.Spec.velocity_of_span (h : Velocity.Spec.SpanRigidity) : Perturb.VelocityRigidity
+'Erdos657.Velocity.Spec.velocity_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_restricted (graph : Geometry.Tube.RestrictedExclusion) (vel : Velocity.Spec.SpanRigidity) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BoundedField.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Finite.bounded_field (C b : ℕ) :
+  ∃ n₀,
+    ∀ (K : Subfield ℝ),
+      DegreeAtMost K b → ∀ (P : Finset (↥K × ↥K)), n₀ ≤ P.card → Proper P → C * P.card < (distances P).card
+'Erdos657.Finite.bounded_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Finite.planar_from_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying BoundedField
+replaying SpanJoined
+replaying TubeReduce
+replaying TubeSupport
+replaying TubeCase
+replaying TubeChart
+replaying Islands
+replaying TubeWidth
+replaying SpecFinish
+replaying SpecGap
+replaying SpecGreedy
+replaying SpecChoice
+replaying SpecProject

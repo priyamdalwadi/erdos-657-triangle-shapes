@@ -1,0 +1,219 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+RichLocal.lean
+'Erdos657.Geometry.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichSample.lean
+'Erdos657.Geometry.sampled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FiniteTilt.lean
+'Erdos657.Packing.Tilt.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.Tilt.many_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.Tilt.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.Tilt.selected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichFeatures.lean
+'Erdos657.Geometry.sparse_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichComplex.lean
+'Erdos657.Geometry.complex_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorMass.lean
+'Erdos657.Packing.gram_sq_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.crossGram_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.pairColumn_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.pairColumn_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.pairColumn_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.mass_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichTensor.lean
+'Erdos657.Geometry.feature_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichMatches.lean
+'Erdos657.Geometry.sparse_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichAgreement.lean
+'Erdos657.Geometry.sparse_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorDense.lean
+'Erdos657.Packing.interaction_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.densePairs_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Packing.tensor_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorPairs.lean
+'Erdos657.Geometry.couples_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.couples_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.couples_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.couples_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.couples_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichFailure.lean
+'Erdos657.Geometry.marked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichDense.lean
+'Erdos657.Geometry.dense_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichPacking.lean
+'Erdos657.Geometry.packing_of_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PackingJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.sparse_tensor (C H : ℕ) {R r η : ℝ} (hr : 0 < R) (hr' : 0 < r) (he : 0 < η) :
+  ∃ ε,
+    0 < ε ∧
+      ∃ n₀,
+        ∀ (K : Subfield ℝ) (P : Finset (Lower.Plane K)),
+          n₀ ≤ P.card →
+            Reduction.Proper P →
+              (Shapes.distances P).card ≤ C * P.card →
+                ∀ (ι : Type) (U : Finset ι) (a : ι → Lower.Plane K),
+                  U.card ≤ P.card →
+                    (∀ x ∈ U, a x ∈ P) →
+                      ∀ (J : Type) (I : Finset J),
+                        I.Nonempty →
+                          ∀ (u v : J → ι → ℂ),
+                            Geometry.Controlled U I R ε u →
+                              Geometry.Controlled U I R ε v →
+                                ∀ S ⊆ cycles P P,
+                                  (∀ p ∈ S, p.1.1 ≠ p.1.2) →
+                                    Geometry.Multiplicity S H →
+                                      (∀ p ∈ S,
+                                          ∃ x ∈ U,
+                                            ∃ y ∈ U,
+                                              ∃ z ∈ U,
+                                                ∃ w ∈ U,
+                                                  (a x, a z) = Geometry.leftPair p ∧
+                                                    (a y, a w) = Geometry.rightPair p ∧
+                                                      4 * ↑I.card * r ^ 2 ≤ Geometry.matchSize I u v x z ∧
+                                                        4 * ↑I.card * r ^ 2 ≤ Geometry.matchSize I u v y w ∧
+                                                          0.45 *
+                                                              √(Geometry.matchSize I u v x z *
+                                                                  Geometry.matchSize I u v y w) ≤
+                                                            Geometry.overlap I u v x y z w) →
+                                        ↑S.card ≤ η * ↑P.card ^ 3
+Erdos657.Geometry.residual_of_failures (h : Geometry.FewFailures) : Packing.ResidualBound
+'Erdos657.Geometry.residual_of_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_failures (failures : Geometry.FewFailures) (graph : Charts.GraphExclusion)
+  (stress : Velocity.StressGap) (regions : RegionInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorRegular.lean
+'Erdos657.Geometry.intensity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.irregular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.cycles_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.cycles_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.cycles_either' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SelectedFailures.lean
+'Erdos657.Geometry.packing_selected_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SelectedReject.lean
+'Erdos657.Geometry.packing_of_reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorError.lean
+'Erdos657.Geometry.tensor_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.errorEdge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.error_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorDiscard.lean
+'Erdos657.Geometry.mismatches_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorTransfer.lean
+'Erdos657.Geometry.mismatch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TensorTail.lean
+'Erdos657.Geometry.packing_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TailJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.packing_of_tail (h : Geometry.DoubleRich) : Core.Packing
+'Erdos657.Geometry.packing_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_tail (tail : Geometry.DoubleRich) (graph : Charts.GraphExclusion)
+  (stress : Velocity.StressGap) (regions : RegionInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichDomains.lean
+'Erdos657.Geometry.family_motions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.family_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.family_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TurnCenter.lean
+'Erdos657.Geometry.defect_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.defect_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TurnCross.lean
+'Erdos657.Geometry.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TurnSigned.lean
+'Erdos657.Geometry.point_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TurnEstimate.lean
+'Erdos657.Geometry.tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TurnFinish.lean
+'Erdos657.Geometry.double_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ThreeJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.packing : Core.Packing
+'Erdos657.Geometry.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_three (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (regions : RegionInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying TensorMass
+replaying TensorScale
+replaying RichComplex
+replaying RichFeatures
+replaying FiniteTilt
+replaying TestScale
+replaying RichSample
+replaying RichLocal
+
+replaying RichMatches
+replaying RichTensor
+
+replaying TensorDense
+replaying TensorBalance
+replaying RichAgreement
+
+replaying PackingJoined
+replaying RichPacking
+replaying RichDense
+replaying RichFailure
+replaying RichScale
+replaying TensorPairs
+replaying TensorRatio
+
+replaying SelectedReject
+replaying PairReject
+replaying SelectedFailures
+replaying SelectedPacking
+replaying TensorFluct
+replaying TensorRegular
+replaying TensorSelect
+
+replaying TailJoined
+replaying TensorTail
+replaying TensorTransfer
+replaying TensorApprox
+replaying TensorShift
+replaying TensorDiscard
+replaying TensorBilinear
+replaying TensorError
+
+replaying ThreeJoined
+replaying TurnFinish
+replaying TurnEstimate
+replaying TurnSigned
+replaying TurnSums
+replaying TurnCross
+replaying TurnCenter
+replaying TurnAffine
+replaying RichDomains

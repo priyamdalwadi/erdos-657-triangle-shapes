@@ -1,0 +1,35 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+rich-tools
+Nr.Cr.Aq.rH (C i : ℕ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (P : Finset ℂ) (D : Finset ℝ),
+      Nr.Dv.Dt P D n C →
+        ∃ W,
+          W ^ i ≤ n ∧
+            ∀ (Q : Finset ℂ),
+              Nr.Dv.Dt Q D n C →
+                ∀ (R : ℕ),
+                  0 < R →
+                    R < n →
+                      ∀ (F : Finset Nr.Sw.Mt.MC),
+                        (∀ f ∈ F, Nr.Sw.Mt.UN f) → (∀ f ∈ F, n ≤ R * Nr.Cr.Ht P Q f) → F.card ^ 8 ≤ W * R ^ 60
+'Nr.Cr.Aq.rH' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RichJoined
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.small_incidence : SmallIncidence
+'Erdos657.Geometry.small_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_remaining (residual : Packing.ResidualBound) (graph : Charts.GraphExclusion)
+  (stress : Velocity.StressGap) (regions : RegionInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0
+replaying RichJoined
+replaying RichIncidence
+replaying RichPlane
+replaying RichTwo
+replaying RichClean
+replaying RichBudget
+replaying RichTools

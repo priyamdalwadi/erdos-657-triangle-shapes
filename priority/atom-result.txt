@@ -1,0 +1,87 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+AxisMark.lean
+'Erdos657.Geometry.Residues.axisMark_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.axisMark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AxisMotion.lean
+'Erdos657.Geometry.Residues.axis_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AxisCount.lean
+'Erdos657.Geometry.Residues.axes_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FirstPin.lean
+'Erdos657.Geometry.Residues.first_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Twin.lean
+'Erdos657.Geometry.Residues.twin_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CodeCross.lean
+'Erdos657.Geometry.Residues.reduced_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CodeRules.lean
+'Erdos657.Geometry.Residues.reduced_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.residue_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AtomScale.lean
+'Erdos657.Geometry.Residues.gap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AtomMarginal.lean
+'Erdos657.Geometry.Residues.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AtomBound.lean
+AtomBound.lean:24:0: warning: automatically included section variable(s) unused in theorem `Erdos657.Geometry.Residues.spread_values`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AtomBound.lean:32:0: warning: automatically included section variable(s) unused in theorem `Erdos657.Geometry.Residues.large_value`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AtomBound.lean:48:0: warning: automatically included section variable(s) unused in theorem `Erdos657.Geometry.Residues.digit_size`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos657.Geometry.Residues.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.hyperbola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AtomFinish.lean
+'Erdos657.Geometry.Residues.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TwoJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.packing : Core.Packing
+'Erdos657.Geometry.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Geometry.Residues.regions : RegionInput
+'Erdos657.Geometry.Residues.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.places : Lower.PlaceInput
+'Erdos657.Finite.places' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.many_shapes : Reduction.ManyShapes
+'Erdos657.Finite.many_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_two (graph : Charts.GraphExclusion) (stress : Velocity.StressGap) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying TwoJoined
+replaying AtomFinish
+replaying AtomBound
+replaying AtomMarginal
+replaying AtomScale
+replaying CodeRules
+replaying CodeCross
+replaying Twin
+replaying TwinPairs
+replaying FirstPin
+replaying AxisCount
+replaying AxisMotion
+replaying AxisMark

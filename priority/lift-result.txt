@@ -1,0 +1,55 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+LiftNormalize.lean
+'Erdos657.Geometry.Arrays.lift_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftScale.lean
+'Erdos657.Geometry.Arrays.scaled_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftResidue.lean
+'Erdos657.Geometry.Arrays.residue_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Arrays.lift_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftRatio.lean
+'Erdos657.Geometry.Arrays.signed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftAction.lean
+'Erdos657.Geometry.Arrays.finite_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftCode.lean
+'Erdos657.Geometry.Arrays.ReductionMap.composed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Arrays.digit_scalar_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftBuild.lean
+'Erdos657.Geometry.Arrays.realize_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftTable.lean
+'Erdos657.Geometry.Arrays.lift_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftFinish.lean
+'Erdos657.Geometry.Arrays.lift_of_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Arrays.regions_of_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LiftJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.Arrays.regions_of_alphabet (h : Geometry.Arrays.AlphabetInput) : RegionInput
+'Erdos657.Geometry.Arrays.regions_of_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_alphabet (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (digits : Geometry.Arrays.AlphabetInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying LiftJoined
+replaying LiftFinish
+replaying LiftTable
+replaying LiftTableUniform
+replaying LiftTableSeq
+replaying LiftTableField
+replaying LiftBuild
+replaying LiftCode
+replaying LiftAction
+replaying LiftRatio
+replaying LiftResidue
+replaying LiftScale
+replaying LiftNormalize

@@ -1,0 +1,225 @@
+# Lean proof map for the triangle-shape argument
+
+The [two-input theorem](../priority/TwoJoined.lean) proves the limit given graph exclusion and the stress bound. The common incidence estimate, uniform packing, the local construction and the shape lower bound are proved. The [arithmetic proof](../arithmetic/SexticApplication.lean) is also complete. The two remaining inputs both concern the reduction to a real field of bounded degree.
+
+The [refined theorem](../priority/Refined.lean) is conditional. It uses the [original reduction](../priority/Joined.lean) and proves the limit for the actual minimum once the estimates below are supplied. The change from four arguments to five reflects the splitting of the chart and local problems, which now share one input.
+
+| Original step | Lean implication | Inputs to the five-estimate theorem |
+| --- | --- | --- |
+| Uniform packing | [packing_of_residual](../formal/Erdos657/Packing.lean) | ResidualBound |
+| Regular charts | [regular_of_incidence](../formal/Erdos657/ChartsExtension.lean) | SmallIncidence and GraphExclusion |
+| Velocity rigidity | [velocity_of_stress](../formal/Erdos657/VelocityStress.lean) | StressGap |
+| Local measurements | [place_of_incidence](../formal/Erdos657/LocalSitesBatches.lean) and [high_of_regions](../formal/Erdos657/LocalSitesRegions.lean) | SmallIncidence and RegionInput |
+
+Each row is a sufficient implication. The estimates need not be necessary. A conditional implication can have only the usual Lean axioms even while its mathematical hypotheses remain open.
+
+## Proved shared estimate on Lean 4.34.1
+
+[RichJoined.lean](../priority/RichJoined.lean) instantiates `SmallIncidence` and leaves **ResidualBound, GraphExclusion, StressGap and RegionInput** as explicit parameters. [The transcript](../priority/rich-result.txt) records both theorem types and the replay. The result still requires all four remaining arguments.
+
+This version uses a further intermediate estimate of ThVerg, `Nr.Cr.Aq.rH`. For two proper sets of size $n$ sharing a distance list of size at most $Cn$, take a family $F$ of direct isometries, each matching at least $n/R$ points, with $0<R<n$. For large $n$ we use $|F|^8\le nR^{60}$. The [driver](../priority/verify_joined.py) takes lines 2350 through 2388 from the prepared source, with their scope declarations, separately from the finite prefix. The SHA-256 of the generated `RichTools.lean` is `d0f807ae483e926f4797f0af81fb3dcf0dcf94027b040394c911004be7e84cab`. The five-input version omits this extension.
+
+1. [RichBudget](../priority/RichBudget.lean) bounds the number of motions at any fixed positive match density and controls concentrations on lines and circles.
+2. [RichClean](../priority/RichClean.lean) removes pairs on exceptional affine maps, including direct and reflected motions. For any fixed $k,W$, all sufficiently large populations admit the required estimates for every $m$ with $n\le km$. At most $n^2/W$ ordered pairs are removed when $W>0$.
+3. [RichTwo](../priority/RichTwo.lean) applies the finite incidence theorem to two charts. Changing the sign of the target also covers translations. For any surviving set $L$ with $|L|\le(2m)^2$, the number of motions hitting it twice is at most $4\cdot1016868\,m|L|$.
+4. [RichPlane](../priority/RichPlane.lean) transfers the calculation back to the coordinate field. A removed pair and a second, different source determine at most one motion with two matches. The distance from the first target determines the second target by properness.
+5. [RichIncidence](../priority/RichIncidence.lean) chooses $k=8\cdot1016868(W+1)$, $J=k^2$ and $m=\lfloor n/k\rfloor+1$. Every counted motion has two distinct surviving matches. The exceptional set of motions is chosen before the test populations and match sets.
+
+## What is checked for packing
+
+Take a list $I$ of normalized arrays $(A_i,B_i)$ on $U$. Write $u_i,v_i$ for the residuals after subtracting the respective means over the list at each point. For a family of scalar functions $u$, define
+
+$$M(u)=\sum_{x,y\in U}\left|\sum_{i\in I} u_i(x)\overline{u_i(y)}\right|.$$
+
+[Finite sublist extraction](../formal/Erdos657/PackingExtraction.lean) simultaneously makes $M(u)$ and $M(v)$ at most $\epsilon |I||U|^2$ on a long enough sublist, with the means recomputed on that sublist. A large subsum gives a split into two pieces with a definite drop in total variance. A binary tree bounds the number of indices that can disappear into short leaves. The length threshold is uniform in the number of sites.
+
+The intermediate estimate **ResidualBound** asks that both small masses force
+
+$$\sum_{i,x,y}|u_i(x)v_i(y)+v_i(x)u_i(y)|\le\eta |I||U|^2$$
+
+for all sufficiently large admissible configurations. For every $\eta>0$ we may choose a new $\epsilon>0$.
+
+The [length-label estimate](../formal/Erdos657/PackingLength.lean) uses injectivity of each pinned row. The [three-point identity](../formal/Erdos657/PackingTensor.lean) bounds twice the product of the two residual $\ell^1$ norms by three times the absolute mass of their symmetric tensor. The [projection estimate](../formal/Erdos657/PackingProjection.lean) then controls the variance of each coordinate. [PackingCost](../formal/Erdos657/PackingCost.lean) and [PackingNet](../formal/Erdos657/PackingNet.lean) turn those bounds into the required uniform packing code.
+
+Two further results address the residual estimate. [PackingEnergy](../formal/Erdos657/PackingEnergy.lean) bounds tests over motions with many matches. [PackingMotion](../formal/Erdos657/PackingMotion.lean) controls the effect of subtracting the means and proves the two-order product inequality. They are separate checked lemmas. The remaining use of large motions is discussed below.
+
+## The shared geometric estimate
+
+[SmallIncidence](../formal/Erdos657/LocalSitesBatches.lean) allows one exceptional set of motions of size at most $n^3/W$. On disjoint site sets $U,V$, take two subsets $A,B$ of $U\times V$ with $J(|A|+|B|)\le n^2$. Count the remaining motions having a forward match in $A$ and a reverse match in $B$. The required bound is $n(|A|+|B|)/W$. For each $C,W$ the same $J$ and size threshold must work uniformly. The exceptions are fixed before selecting $U,V,A,B$.
+
+The checked deduction uses a [median split](../formal/Erdos657/LocalSitesMedian.lean) in place of a limit of ranks. In the aligned case, [the two pinned bins at the upper point](../formal/Erdos657/LocalSitesOrder.lean) have sum within three of a function of the length. Each length allows at most seven sums, and properness fixes the other point. A large level set therefore exists. The orders on a constant-sum level set are reversed.
+
+In the opposite-order case, [LocalSitesTurn](../formal/Erdos657/LocalSitesTurn.lean) assigns equal-length comparisons to motions. A single reverse match restricts all forward source bins to a range of width six. Write $p_g,q_g$ for the numbers of forward and reverse matches and let $m$ bound the size of one source bin. [LocalSitesRich](../formal/Erdos657/LocalSitesRich.lean) and [LocalSitesSparse](../formal/Erdos657/LocalSitesSparse.lean) give, for $K\ge2$,
+
+$$\sum_g p_g q_g\le\sum_{p_g+q_g\le K}p_gq_g+
+4n^3/K+2\sqrt{13m n^5}.$$
+
+Only the first sum on the right needs an incidence bound. Grouping by the difference of two pinned bins gives 13 possible shifts. The exceptional set is charged once. [ChartsExtension](../formal/Erdos657/ChartsExtension.lean) extends the split embedding after adjoining $i$ and uses the same result for the chart problem without assuming finite degree over $\mathbb Q$.
+
+## New finite estimates for packing
+
+The results in this section reduce **ResidualBound** to **FewFailures**. The [intermediate theorem](../priority/PackingJoined.lean) and [its transcript](../priority/packing-result.txt) record the remaining assumptions.
+
+* [RichLocal](../priority/RichLocal.lean) counts any set $S$ of equal-length comparisons with distinct sources and at most $H$ comparisons per direct motion. Suppose both matches must belong to a prescribed set $L$. For each positive integer $W$ and all sufficiently large populations,
+$$
+W|S|\le H\left(8134945 n^3+4067472 W |L|\lfloor\sqrt{|L|}\rfloor\right).
+$$
+The set $L$ can be chosen separately for each sample. [RichSample](../priority/RichSample.lean) sums this estimate and uses Cauchy–Schwarz twice to control the mean of $|L|^{3/2}$ by the three-quarters power of the second moment.
+* [FiniteTilt](../priority/FiniteTilt.lean) works with bounded, centered, unit-variance functions on a finite uniform space. It uses a common sample of $t$ independent draws with replacement, and a small positive parameter $d$. Write $A=td^2$. For $A\ge200000$, pairs of correlation at least $0.45$ have probability at least $e^{-0.704A}/2$ of joint selection. For correlation at most $0.01$, the probability is at most $e^{-0.969A}$. The proof uses finite sums and exponential bounds.
+* [TestScale](../priority/TestScale.lean) and [RichFeatures](../priority/RichFeatures.lean) combine these facts. Ordered matches can carry separate features in the two roles. Given bounded multiplicity $H$, a fixed feature bound and any $\eta>0$, there is a $\delta>0$ such that at most $\eta n^3$ comparisons can have correlation at least $0.45$ when at most $\delta n^4$ ordered pairs of features have correlation above $0.01$. The threshold is uniform in the feature dimension.
+* [RichComplex](../priority/RichComplex.lean) converts a complex vector into a real sample by selecting one entry and adding its real and imaginary parts with independent signs. It controls the number of exceptional pairs using the total squared norm of the Gram entries.
+* [TensorMass](../priority/TensorMass.lean) controls the squared Gram sum of products of coordinate columns by the absolute Gram sum of one factor. [TensorScale](../priority/TensorScale.lean) gives the exact two-coordinate energy identity and the estimate on the product of the diagonal masses under a stated error bound.
+* [RichTensor](../priority/RichTensor.lean) constructs the complex vectors for both roles. [RichMatches](../priority/RichMatches.lean) proves the sparse correlation estimate for the residuals. [RichAgreement](../priority/RichAgreement.lean) gives a sufficient test in terms of the two edges and the two matches.
+* [TensorBalance](../priority/TensorBalance.lean) bounds the error in the product of the coordinate energies for normalized arrays. [TensorRatio](../priority/TensorRatio.lean) bounds the scaling needed to balance the two coordinates. [TensorDense](../priority/TensorDense.lean) counts the edges with large residual tensor energy. [RichScale](../priority/RichScale.lean) and [RichDense](../priority/RichDense.lean) convert those into marked edges with room for an error in the match estimate.
+* [TensorPairs](../priority/TensorPairs.lean) and [RichFailure](../priority/RichFailure.lean) count comparisons in both orders. [RichPacking](../priority/RichPacking.lean) combines the upper and lower counts and gives a conditional proof of packing.
+
+### The precise remaining count for packing
+
+Fix $m=|I|$ and write $u_i,v_i$ for the residuals after multiplying the first coordinate by $\sqrt t$ and the second by $1/\sqrt t$. This leaves $R_i(x,y)=u_i(x)v_i(y)+v_i(x)u_i(y)$ unchanged. Define
+$$
+d_i(x)=|u_i(x)|^2+|v_i(x)|^2,\qquad
+D(x)=\sum_i d_i(x)+\lambda m,\qquad H(x,y)=\sum_i|R_i(x,y)|^2 .
+$$
+The positive allowance $\lambda$ and threshold $c$ are specified in the code. An ordered edge $xy$ with $x\ne y$ is marked only when
+$$
+m H(x,y)\ge 0.45 D(x)D(y)+c m^2.
+$$
+Among equal-length comparisons $xy\to zw$ of marked edges, the chosen order passes if all three tests hold.
+
+1. The direct motion occurs at most $H_0$ times in this set of comparisons.
+2. Both matches satisfy $m\sum_i d_i(x)d_i(z)\le D(x)D(z)$ and the corresponding inequality for $y,w$.
+3. The discrepancy $\sum_i |R_i(x,y)-R_i(z,w)|^2$ is at most $cm$.
+
+**FewFailures** requires that for each $\beta>0$ one can choose the cutoff $H_0$, a sufficiently small Gram tolerance and a population threshold, so at most $\beta |G|^3$ comparisons fail in both orders. The same bounds must work for every allowed family of normalized arrays and every symmetric marked set. The definition handles the second order by reversing the target. The large marked set constructed in the proof is symmetric.
+
+For a population of size $n$ and at most $Cn$ distances, Lean proves $|E|^2\le 3C\beta n^4$ for marked sets with at most $\beta n^3$ double failures, once the Gram masses are small enough. A large residual gives a marked set of positive edge density, contradicting that bound for sufficiently small $\beta$. This gives one sufficient condition. The next step restricts the families on which the comparison bound is needed.
+
+## How the packing proof closes
+
+[ThreeJoined](../priority/ThreeJoined.lean) uses [the unconditional packing theorem](../priority/TurnFinish.lean). The proof does not need the stronger double-failure assertion for arbitrary lists. It suffices to rule out a large separated family. The following choices are internal to the proof.
+
+1. [TensorSelect](../priority/TensorSelect.lean) extracts a subfamily with at least two arrays and simultaneously small centered subsums for $A,B,|A|^2,|B|^2,AB$. All averages use this same subfamily. [SelectedPacking](../priority/SelectedPacking.lean) shows that an estimate on such families suffices because separation passes to a subset.
+2. [TensorRegular](../priority/TensorRegular.lean) identifies the match-size error with a centered Gram entry of the intensity. [TensorFluct](../priority/TensorFluct.lean) bounds the mass of these entries. The positive allowance in $D$ pays for each irregular match. Properness bounds the number of possible completions to a comparison.
+3. [TensorApprox](../priority/TensorApprox.lean) and [TensorTransfer](../priority/TensorTransfer.lean) control the squared difference between the two interaction tensors on equal-length edges. The normalized length product is constant within a length class. The remaining terms are controlled by the small subsums, the Gram bounds and injectivity within each pinned row. [TensorTail](../priority/TensorTail.lean) reduces the count to comparisons with frequent motions in both orders.
+4. [RichDomains](../priority/RichDomains.lean) associates a domain of matched sites to each motion. More than $(N+1)^2$ comparisons give a domain of size at least $N+1$. [TurnAffine](../priority/TurnAffine.lean) provides normalized coefficients for the action in each embedding. Reversing the target pair negates one coefficient. [TurnSigned](../priority/TurnSigned.lean) combines the two identities, bounding the squared tensor by a diagonal term and the errors caused by centering.
+5. [TurnCross](../priority/TurnCross.lean) bounds the diagonal contribution using the two Gram masses. [TurnCenter](../priority/TurnCenter.lean) and [TurnSums](../priority/TurnSums.lean) sum the errors with their multiplicities. Fixing the motion and both source sites specifies the comparison. [TurnEstimate](../priority/TurnEstimate.lean) gives a bound on the total squared tensor over the two-order tail of
+$$
+\left(4(2R)^3\sqrt{\epsilon}
++256(2R)^3\sqrt{48R^2\rho}\right)|I|\,|U|^3,
+\qquad
+2R^2((2R)^2/N+\epsilon)\le\rho^2.
+$$
+6. [TurnFinish](../priority/TurnFinish.lean) chooses $\rho=\sqrt{4R^2\epsilon}$ and $N$ large enough that $(2R)^2/N\le\epsilon$. The coefficient tends to zero with $\epsilon$. Every marked source contributes at least $0.005\eta^2|I|$, unchanged by reciprocal stretching. This gives the desired count at any fixed positive tolerance. The selected family argument then proves packing.
+
+The [verification transcript](../priority/packing-result.txt) contains the theorem types, axiom checks and module replays for this part.
+
+## Uniform termination of the local construction
+
+[BranchJoined](../priority/BranchJoined.lean) replaces the full local construction by a single [StepInput](../priority/BranchStep.lean). This still needs to be proved. For any fixed loss budget and any population of size at least $n/20000$, one bounded family of subsets and one small exceptional set must work at every sufficiently large prime. For each retained pin and prime, the chosen subset must separate the pin from outside partners. The subset can be small, satisfy the sparse first-digit criterion, or be a smaller ball with a definite exterior population.
+
+Here is why repeated application stops. The argument works with finite populations. It allows an arbitrary positive loss schedule for the exterior masses, fixed before the population size is chosen.
+
+1. Write $f,g$ for the two multiplicative radii and $T$ for the population at the end of a branch, of size at least $n/20000$. [BranchAnchor](../priority/BranchAnchor.lean) finds $o\in T$ and $b>0$ such that for every $x$ at least $n/J$ sites $y\in T$ satisfy $g(x-y)=\max(b,g(x-o))$. It uses the incidence estimate to put many pairs at a common second radius.
+2. At level $i$, at least $n/d_i$ sites $x$ have $f(x-y)=r_i$ for all $y\in T$. The $r_i$ strictly decrease. The product $r_i\max(b,g(x-o))$ occurs on at least $n/J$ distances from $x$. [BranchLabels](../priority/BranchLabels.lean) puts all such products on a common list of size at most $(C+1)J$. Retain the largest class for one product at each level.
+3. If a later level repeats the product, its second radius is strictly larger. By [BranchSeparation](../priority/BranchSeparation.lean), a pin there sees a constant product against the entire retained class of the earlier level. Those values are distinct across later repetitions. [BranchRepeat](../priority/BranchRepeat.lean) bounds the number of repetitions by $(C+1)d_i(C+1)J$. [BranchColors](../priority/BranchColors.lean) turns these index-dependent bounds into a finite depth bound. [BranchLimit](../priority/BranchLimit.lean) is uniform in the prime.
+4. [BranchBudget](../priority/BranchBudget.lean) sets the loss budget before each step, accounting for all children of previous steps. [BranchTree](../priority/BranchTree.lean) builds the common family by induction. [BranchFinish](../priority/BranchFinish.lean) proves that one simultaneous refinement suffices. The [local transcript](../priority/branch-result.txt) records the proof checks.
+
+## Two simultaneous leading scales
+
+[LeadJoined](../priority/LeadJoined.lean) replaces the general refinement by [BalancedInput](../priority/LeadAssembly.lean). For each relevant prime on the local population, each coordinate now has a radius containing the population. Every pin reaches the full radius against a fixed positive fraction of the population. The proof constructs finitely many such populations simultaneously.
+
+* [LeadBall](../priority/LeadBall.lean) defines the smallest radius of a ball missing at most $1/m$ of the sites. Increase $m$ along any sequence that at least doubles. A strict change at every consecutive pair of indices produces [disjoint shells](../priority/LeadShell.lean) with prescribed lower bounds on their sizes. [LeadClump](../priority/LeadClump.lean) finds a frequent radius in each shell. [LeadRising](../priority/LeadRising.lean) proves the version of the exterior argument for increasing radii. [LeadStable](../priority/LeadStable.lean) concludes that some two consecutive thresholds have the same radius.
+* [LeadWindows](../priority/LeadWindows.lean) applies that theorem to a subsequence of indices for one coordinate. The intermediate indices leave enough room to find stability for the reflected coordinate in the same interval. [LeadFit](../priority/LeadFit.lean) intersects the two resulting balls.
+* At a fixed index, discard the union of all sites outside the paired balls for any prime using that index. [LeadOutside](../priority/LeadOutside.lean) shows that each discarded site sees many lengths whose product levels are too large to occur inside its two balls. [LeadUnion](../priority/LeadUnion.lean) bounds the union over all primes by counting new lengths contributed by successively uncovered sites. [LeadBalance](../priority/LeadBalance.lean) checks the two spread conditions on the remaining population.
+* [LeadFinish](../priority/LeadFinish.lean) uses a geometric loss budget, so the same total loss bound works regardless of the number of indices. [LeadAssembly](../priority/LeadAssembly.lean) applies the balanced refinement on each population. This proves the reduction to the two spread leading digits. See the [leading scales transcript](../priority/leading-result.txt).
+
+## The residue-class estimate
+
+[DigitJoined](../priority/DigitJoined.lean) uses [ClassInput](../priority/DigitStep.lean). A joint class consists of all sites having the same two leading digits as the chosen site, equivalently both gaps have radii strictly below their respective leading radii. Consider primes where both leading digits are spread and the sparse-ball criterion does not already apply. Two uniform bounds are required.
+
+1. At each such prime the number of joint classes is bounded independently of the configuration size.
+2. At a fixed relative mass threshold, all the classes at least that large lie in a single bounded family of exact subsets shared by those primes.
+
+The second bound may depend on the threshold. The first may not. The prime characteristic and population thresholds can grow when the mass threshold decreases. The next step proves the second claim given the first and a weaker approximation property.
+
+[DigitDraw](../priority/DigitDraw.lean) chooses successively smaller mass thresholds using the preceding family bound. With at most $B$ classes, some two successive thresholds among $B+1$ intervals give [the same large classes](../priority/DigitInterval.lean). The union missed by the larger classes is therefore small even at the finer threshold. [DigitDiscard](../priority/DigitDiscard.lean) budgets this loss simultaneously over all subfamilies. [DigitChild](../priority/DigitChild.lean) proves that distinct classes separate the two sites in at least one coordinate. Each child has the required exterior population because the first digit is spread. [DigitFinish](../priority/DigitFinish.lean) combines these arguments with the preceding reductions. The [class transcript](../priority/class-result.txt) includes the resulting theorem statement.
+
+## From approximate descriptions to exact classes
+
+[ClassUpgrade](../priority/ClassUpgrade.lean) weakens the second requirement in the preceding section. For any $H,J>0$ it suffices to supply a bounded list of sets $U$ so that each joint class $A$ of size at least $|S|/H$ has some $U$ satisfying
+$$
+ U\subseteq S,\qquad |U|\ge |S|/(2H),\qquad |U\setminus A|\le |S|/J.
+$$
+No bound on $|A\setminus U|$ is required. Both the bounded alphabet and this approximation property are still hypotheses of [ClassJoined](../priority/ClassJoined.lean).
+
+1. [ClassPartners](../priority/ClassPartners.lean) finds large classes $B,D$ separated from $A$ in the first and second coordinates respectively. [ClassSeparate](../priority/ClassSeparate.lean) shows that for any $x\in A$ and $y\notin A$ in the population, at least one of $A,B,D$ yields disjoint lists of squared lengths from the two pins. When one coordinate is close, equality of the two products would make a term of full product radius equal to a term of strictly smaller radius.
+2. Substitute the three approximate sets. For the distinguishing list, each common length uses an exceptional partner in at least one of the two rows. [ClassTests](../priority/ClassTests.lean) takes the Cartesian product of the three lists. It bounds the product intersection using this one small intersection and the two trivial bounds. The product has large size because all three sets are large and the rows are injective.
+3. [ClassPacking](../priority/ClassPacking.lean) bounds the number of different membership patterns by adding nearly disjoint lists. Every class is a union of these patterns. [ClassGroup](../priority/ClassGroup.lean) sums over triples of approximate sets. This gives a single bounded family of exact classes simultaneously over the relevant primes.
+
+## Why a single-prime bound suffices
+
+[FlexData](../priority/FlexData.lean) specifies which properties of the complex arrays the packing proof uses. These include normalization, equality of products on equal lengths and the two linear relations on motion domains. They make sense for maps defined just on the finite population. [FlexResidual](../priority/FlexResidual.lean) proves packing for these maps via the energy, error and transfer estimates. [FlexNear](../priority/FlexNear.lean) chooses representatives of the packing cells. For arrays with separation $μ$, the sites at distance at least $μ/3$ from the representative cost only a small fraction of the population. Each sufficiently large class therefore has a large part inside one representative fiber. Counting fibers of relative size at least $1/(2H)$ takes at most $2H$ choices per representative. [FlexLift](../priority/FlexLift.lean) assembles these approximations across all the primes. See the [array transcript](../priority/flex-result.txt).
+
+For a bounded number of joint digits, the two scalar coordinates together use a bounded number of symbols. [LiftTable](../priority/LiftTable.lean) realizes them in the complex unit disk, preserving equalities of products of differences and keeping distinct symbols a uniform positive distance apart. [LiftTableField](../priority/LiftTableField.lean) and [LiftTableSeq](../priority/LiftTableSeq.lean) argue by contradiction using a product of fields of unbounded characteristic, a prime ideal, and the Nullstellensatz. Inverse variables enforce the required inequalities. [LiftTableUniform](../priority/LiftTableUniform.lean) makes the separation uniform by finiteness of the possible relation tables.
+
+[LiftScale](../priority/LiftScale.lean) and [LiftResidue](../priority/LiftResidue.lean) give integral coordinates and residue reduction. [LiftCode](../priority/LiftCode.lean) transfers the product equalities. [LiftRatio](../priority/LiftRatio.lean) and [LiftAction](../priority/LiftAction.lean) recover the motion relations. [LiftNormalize](../priority/LiftNormalize.lean) centers and rescales the coordinates using spread. [LiftBuild](../priority/LiftBuild.lean) proves that the resulting fibers are exactly the joint digit classes. [LiftFinish](../priority/LiftFinish.lean) gives `regions_of_alphabet` and [LiftJoined](../priority/LiftJoined.lean) applies it. The [transcript](../priority/lift-result.txt) records the hypotheses and replays.
+
+## Proof of the single-prime bound
+
+The following steps prove [AlphabetInput](../priority/LiftBuild.lean) and then [RegionInput](../formal/Erdos657/LocalSitesRegions.lean). They need no extra geometric assumptions. The [first transcript](../priority/alpha-result.txt) and [second transcript](../priority/atom-result.txt) cover the 33 modules in this part.
+
+1. [CodeCross](../priority/CodeCross.lean) and [CodeRules](../priority/CodeRules.lean) derive [the residue laws](../priority/AlphaData.lean) from the scaled coordinates. Equal true lengths give equal products of coordinate differences. Direct and reversing motions give homogeneous relations on differences. Their formulation covers zero differences without division.
+2. [RevBound](../priority/RevBound.lean) and [RevMarked](../priority/RevMarked.lean) count the motions whose two matches have the same mark. They use the two real incidence charts and a single deletion before summing over the marks. Reflecting the sources and conjugating the coefficients gives the reversing count. [AlphaDomain](../priority/AlphaDomain.lean) counts off-diagonal pairs of sources of the same joint value. If only two values can occur for each contributing motion, [AlphaCompare](../priority/AlphaCompare.lean) and [AlphaFew](../priority/AlphaFew.lean) bound the number of comparisons when all joint classes are small.
+3. A positive proportion of sites on each of [two parallel fibers](../priority/Twin.lean) forces a large joint value by applying the reversing count to marks given by differences of the other coordinate. [AtomMarginal](../priority/AtomMarginal.lean) applies this on a union of separated balls. If all values of the first digit were small, failure of the thinness condition would give two such balls for the other coordinate. [AtomScale](../priority/AtomScale.lean) reads that coordinate at the distance between the centers. This yields a contradiction. Interchanging the two coordinates gives a frequent value of each.
+4. [AxisCount](../priority/AxisCount.lean) uses direct motions between the two axes. Translating the two frequent values to the origin, either the origin is frequent or each axis has many sites away from it. [FirstPin](../priority/FirstPin.lean) gives a frequent joint value in both cases.
+5. [HyperCount](../priority/HyperCount.lean) proves that a large nonzero product level contains a frequent value. [HyperPairs](../priority/HyperPairs.lean) uses the target order with inverted ratio, so direct motions suffice. [PinCount](../priority/PinCount.lean) bounds the number of different products relative to one frequent value by counting disjoint lists of true lengths. [Pinning](../priority/Pinning.lean) finds two frequent values differing in both coordinates, using either the hyperbola argument or the two axes. The two products then allow [at most two choices](../priority/PinPair.lean) for the joint value. This counts every site.
+6. [AtomFinish](../priority/AtomFinish.lean) assembles these bounds, applies the finite lifting argument and obtains the regions. [TwoJoined](../priority/TwoJoined.lean) supplies the local records and proves the shape estimate for every bounded degree.
+
+## A uniform theorem for bounded degree
+
+[BoundedField](../priority/BoundedField.lean) combines `many_shapes` with the arithmetic upper bound. If a proper set of size $n$ in a real number field of degree at most $b$ has at most $Cn$ distances, the lower estimate eventually gives $n^{27}\le |\mathrm{shapes}(P)|^{10}$. The [upper estimate](../formal/Erdos657/Reduction.lean) then gives
+
+$$
+ n\le ((24^3+64B)C^8)^{10},
+$$
+
+where $B$ is the uniform square bound for degree $b$. Both thresholds are independent of the field. Thus for fixed $b,C$ the ratio must eventually exceed $C$. [The transcript](../priority/span-result.txt) prints the quantifiers. This proof also shows that `PositiveCore` suffices for arbitrary real coordinates. Retaining $1/M(C)$ of the sites increases the ratio bound only to $C M(C)$. Proving that such a retained set exists is the remaining problem.
+
+## Open geometric estimates
+
+* [GraphExclusion](../formal/Erdos657/Charts.lean) requires a uniform lower bound on the largest squared deviation from each complex affine graph on a large bounded set with both coordinates spread. The [chart selection](../formal/Erdos657/ChartsSelection.lean), [moment](../formal/Erdos657/ChartsMoments.lean) and [normalization](../formal/Erdos657/ChartsPins.lean) arguments are checked. Excluding exact lines alone would not provide the needed uniform bound.
+* [StressGap](../formal/Erdos657/VelocityStress.lean) asks for a uniform scalar estimate on the squared-length labels tested against affine dependencies of at most four sites. [VelocityEnergy](../formal/Erdos657/VelocityEnergy.lean) proves the coercive inequality used to convert that estimate into velocity rigidity. [VelocityAffine](../formal/Erdos657/VelocityAffine.lean) excludes exact affine shears on sufficiently large pieces. Its counting argument allows at most four first-coordinate displacements per distance. A neighborhood of four values can contain arbitrarily many values, so this leaves the approximate case open.
+
+
+## Restricting both remaining tests
+
+[SpanJoined](../priority/SpanJoined.lean) proves the same limit under [RestrictedExclusion](../priority/TubeReduce.lean) and [SpanRigidity](../priority/SpecFinish.lean). The [first transcript](../priority/motion-result.txt) and [second transcript](../priority/span-result.txt) cover these reductions.
+
+### The graph test
+
+Consider a bounded part of an embedding with both coordinates spread. [TubeWidth](../priority/TubeWidth.lean) bounds the slope of a sufficiently good affine approximation away from zero. [TubeLine](../priority/TubeLine.lean) then shows that the first-coordinate displacements on two edges with equal true lengths have approximately equal squares. One target order gives approximately equal shifts on the two matches by [TubePairs](../priority/TubePairs.lean). Fix any sparseness parameter and motion threshold. For arbitrarily small $r>0$, under the corresponding tube width, one of the following must occur.
+
+1. Two disks of radius $10r$ have centers separated by a constant depending only on the box and spread bound. Each contains a fixed fraction of the sites, independent of $r$. [Islands](../priority/Islands.lean) obtains the second disk from the first by finding a true length occurring from many separated pins. There are two choices of sign for its approximate displacement.
+2. All disks of radius $4r$ centered at sample values have small mass. [TubeCells](../priority/TubeCells.lean) and [TubeMark](../priority/TubeMark.lean) use four shifted grids to turn approximate equality of shifts into exact equality of marks. [TubeCount](../priority/TubeCount.lean) proves that many comparisons have high multiplicity in both orientations. For any partition with at most the prescribed number of cells, [TubeSupport](../priority/TubeSupport.lean) retains a positive fraction with controlled concentration in both domains. The partition can depend on the sample. The retained comparisons can depend on the partition.
+
+[GridEnergy](../priority/GridEnergy.lean) measures the concentration of a domain by summing squared cell populations divided by the corresponding population fractions. [GridBudget](../priority/GridBudget.lean) bounds this energy over motion families, using properness to control each ordered pair of distinct sources. [GridMotion](../priority/GridMotion.lean) and [GridSupport](../priority/GridSupport.lean) give the estimates for both orientations. [TubeCase](../priority/TubeCase.lean) applies the alternative to the framed sites. Neither alternative has yet been ruled out uniformly.
+
+### The velocity test
+
+[SpecTrace](../priority/SpecTrace.lean) uses the orthogonal projection inequality on the contributions of each length class. [SpecChart](../priority/SpecChart.lean) bounds the size of an orthonormal family of centered velocities orthogonal to the diagonal changes, with comparison errors at most $\sqrt{\kappa}$. The bound used in [SpecFinish](../priority/SpecFinish.lean) is
+
+$$
+  m\le \left\lceil 32(2C+1)R^2/\kappa\right\rceil.
+$$
+
+[SpecGreedy](../priority/SpecGreedy.lean) constructs a single such family per chart, selecting directions in successive orthogonal complements. For any unit velocity with defect at most $\tau$, [SpecGap](../priority/SpecGap.lean) gives an element of this span whose mean squared error is at most
+
+$$
+  \left(2^m(\tau+1/|U|)/\sqrt{\kappa}\right)^2.
+$$
+
+The span can vary with the sample. A uniform positive lower bound for the defect on unit vectors in these spans is still needed. The dimension bound alone allows a single direction with defect tending to zero.
+
+## Scope of the check
+
+The five-input theorem imports the restricted finite estimates used by the original joined theorem. It checks that neither the earlier planar conclusion nor the consequences obtained from that conclusion are present in the environment. The [verification guide](lean-status.md) identifies the external inputs. The two-input version uses the extra rich-motion estimate, the finite packing proof and both orientations of the incidence bound. The limit remains conditional.

@@ -1,0 +1,45 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+FlexTransfer.lean
+'Erdos657.Geometry.Arrays.array_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Arrays.array_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexEnergy.lean
+'Erdos657.Geometry.Arrays.array_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexTails.lean
+'Erdos657.Geometry.Arrays.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexErrors.lean
+'Erdos657.Geometry.Arrays.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexResidual.lean
+'Erdos657.Geometry.Arrays.array_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexNear.lean
+'Erdos657.Geometry.Arrays.array_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexLift.lean
+'Erdos657.Geometry.Arrays.near_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Arrays.regions_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FlexJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Geometry.Arrays.regions_of_lift (h : Geometry.Arrays.LiftInput) : RegionInput
+'Erdos657.Geometry.Arrays.regions_of_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_lift (graph : Charts.GraphExclusion) (stress : Velocity.StressGap)
+  (digits : Geometry.Arrays.LiftInput) : Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying FlexJoined
+replaying FlexLift
+replaying FlexNear
+replaying FlexResidual
+replaying FlexErrors
+replaying FlexTails
+replaying FlexEnergy
+replaying FlexNet
+replaying FlexTransfer
+replaying FlexData

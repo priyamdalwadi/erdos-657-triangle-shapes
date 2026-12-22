@@ -1,0 +1,67 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+These are the outputs of the clean run. Each command returned exit status 0.
+
+clean.log
+Found 18847 dependencies in the imported library
+Reading 36109312 expression nodes
+Checking declaration 1 of 63744
+Checking declaration 2001 of 63744
+Checking declaration 4001 of 63744
+Checking declaration 6001 of 63744
+Checking declaration 8001 of 63744
+Checking declaration 10001 of 63744
+Checking declaration 12001 of 63744
+Checking declaration 14001 of 63744
+Checking declaration 16001 of 63744
+Checking declaration 18001 of 63744
+Checking declaration 20001 of 63744
+Checking declaration 22001 of 63744
+Checking declaration 24001 of 63744
+Checking declaration 26001 of 63744
+Checking declaration 28001 of 63744
+Checking declaration 30001 of 63744
+Checking declaration 32001 of 63744
+Checking declaration 34001 of 63744
+Checking declaration 36001 of 63744
+Checking declaration 38001 of 63744
+Checking declaration 40001 of 63744
+Checking declaration 42001 of 63744
+Checking declaration 44001 of 63744
+Checking declaration 46001 of 63744
+Checking declaration 48001 of 63744
+Checking declaration 50001 of 63744
+Checking declaration 52001 of 63744
+Checking declaration 54001 of 63744
+Checking declaration 56001 of 63744
+Checking declaration 58001 of 63744
+Checking declaration 60001 of 63744
+Checking declaration 62001 of 63744
+Kernel checked 63744 declarations
+'Arithmetic.CurveBounds.elimInProof_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corollaries.RationalDistanceSets.hspanHconstCorollariesCurves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Corollaries.RationalDistanceSets.algebraMapRatFunc_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+applied.log
+(no output)
+
+arithmetic-audit.log
+Erdos657.Arithmetic.square_uniformity : SquareUniformity
+uniform_sextic_abscissas (b : ℕ) :
+  ∃ B,
+    ∀ (K : Subfield ℝ),
+      Module.Finite ℚ ↥K →
+        Module.finrank ℚ ↥K ≤ b →
+          ∀ (p : (↥K)[X]),
+            Squarefree p → p.natDegree = 6 → ∀ (T : Finset ↥K), (∀ c ∈ T, ∃ y, eval c p = y * y) → T.card ≤ B
+from_geometry_and_shapes (core : CoreReduction) (many : ManyShapes) : PlanarDivergence
+'Erdos657.Arithmetic.square_uniformity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'uniform_sextic_abscissas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'from_geometry_and_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Applied-checker.log
+replaying Applied
+
+Renewed-checker.log
+replaying Renewed

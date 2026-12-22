@@ -34,4 +34,4 @@ Cell boundaries are null, so the edge and comparison masses converge. The closed
 
 ## Review still needed
 
-The [Lean checks](formal/README.md) cover parts of the argument. The bounded-degree reduction, the application of the external arithmetic theorem and the lower bound on oriented shapes remain hypotheses of the conditional deduction. The limiting arguments behind uniform separation of embeddings and the simultaneous recovery of directions deserve particular attention.
+The [expanded Lean checks](review/lean-status.md) supply the arithmetic theorem and the lower bound on oriented shapes. The bounded-degree reduction still requires [graph exclusion and velocity rigidity](priority/SpanJoined.lean). The limiting arguments behind uniform separation of embeddings and the simultaneous recovery of directions deserve particular attention.

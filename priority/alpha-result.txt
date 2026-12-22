@@ -1,0 +1,89 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+RevMarked.lean
+'Erdos657.Geometry.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.rev_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.marked_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.rev_marked_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AlphaTypes.lean
+Few @spin : Prop
+
+AlphaSum.lean
+AlphaSum.lean:32:0: warning: automatically included section variable(s) unused in theorem `Erdos657.Geometry.Residues.thin_pairs`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos657.Geometry.Residues.off_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AlphaDomain.lean
+'Erdos657.Geometry.Residues.part_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AlphaCompare.lean
+AlphaCompare.lean:19:0: warning: automatically included section variable(s) unused in theorem `Erdos657.Geometry.Residues.fiber_bound`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos657.Geometry.Residues.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+AlphaFew.lean
+'Erdos657.Geometry.Residues.few_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.few_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PinRules.lean
+'Erdos657.Geometry.Residues.Rules.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.Rules.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.Rules.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PinPair.lean
+'Erdos657.Geometry.Residues.two_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PinCount.lean
+'Erdos657.Geometry.Residues.pin_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.pin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.pin_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PinAxis.lean
+'Erdos657.Geometry.Residues.axis_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pinning.lean
+'Erdos657.Geometry.Residues.pinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HyperRatio.lean
+'Erdos657.Geometry.Residues.ratio_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.level_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HyperPairs.lean
+'Erdos657.Geometry.Residues.hyperEdges_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.hyperPairs_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Residues.hyperPairs_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HyperCount.lean
+'Erdos657.Geometry.Residues.hyperbola_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying HyperCount
+replaying HyperPairs
+replaying HyperRatio
+replaying Pinning
+replaying PinAxis
+replaying PinCount
+replaying PinPair
+replaying PinRules
+replaying AlphaFew
+replaying AlphaCompare
+replaying AlphaDomain
+replaying AlphaSum
+replaying AlphaTwin
+replaying AlphaTypes
+replaying AlphaData
+replaying RevMarked
+replaying RevBound
+replaying RevDelete
+replaying RevTwo
+replaying RevSpin

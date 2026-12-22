@@ -1,0 +1,74 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+GridMotion.lean
+'Erdos657.Geometry.Grid.comparison_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.comparison_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GridSupport.lean
+'Erdos657.Geometry.Grid.support_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Grid.high_cost_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeCells.lean
+TubeCells.lean:28:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+TubeCells.lean:28:55: warning: `if_true` has been deprecated: Use `ite_true` instead
+'Erdos657.Geometry.Tube.mesh_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Geometry.Tube.mesh_diam' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeMark.lean
+'Erdos657.Geometry.Tube.close_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubePairs.lean
+'Erdos657.Geometry.Tube.aligned_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeCount.lean
+TubeCount.lean:46:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos657.Geometry.Tube.double_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+TubeLine.lean
+TubeLine.lean:19:4: warning: The namespace `Tube` is duplicated in the declaration `Erdos657.Geometry.Tube.Tube`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+'Erdos657.Geometry.Tube.approx_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecFrame.lean
+'Erdos657.Velocity.VelocityFrame.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecClass.lean
+'Erdos657.Velocity.VelocityFrame.class_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecMoment.lean
+'Erdos657.Velocity.class_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecTrace.lean
+'Erdos657.Velocity.VelocityFrame.trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.energy_le_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecBound.lean
+'Erdos657.Velocity.VelocityFrame.count_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Velocity.VelocityFrame.count_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SpecChart.lean
+'Erdos657.Velocity.chart_mode_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying SpecChart
+replaying SpecBound
+replaying SpecTrace
+replaying SpecMoment
+replaying SpecClass
+replaying SpecFrame
+replaying TubeLine
+replaying TubeCount
+replaying TubePairs
+replaying TubeMark
+replaying TubeCells
+replaying GridSupport
+replaying GridMotion
+replaying GridBudget
+replaying GridEnergy

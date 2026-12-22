@@ -1,0 +1,53 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+BranchLabels.lean
+'Erdos657.Lower.LocalSites.branch_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.branch_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchSeparation.lean
+'Erdos657.Lower.LocalSites.cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchRepeat.lean
+'Erdos657.Lower.LocalSites.tag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchPath.lean
+'Erdos657.Lower.LocalSites.branch_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchAnchor.lean
+'Erdos657.Lower.LocalSites.anchor_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.secondary_clumped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.branch_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchLimit.lean
+'Erdos657.Lower.LocalSites.branch_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchTree.lean
+'Erdos657.Lower.LocalSites.Trace.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.Step.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Lower.LocalSites.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchFinish.lean
+'Erdos657.Lower.LocalSites.regions_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BranchJoined.lean
+The earlier planar result and its two derived implications are absent.
+Erdos657.Lower.LocalSites.regions_of_step (h : StepInput) : RegionInput
+'Erdos657.Lower.LocalSites.regions_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos657.Finite.minimum_from_step (graph : Charts.GraphExclusion) (stress : Velocity.StressGap) (step : StepInput) :
+  Filter.Tendsto (fun n => ↑(Minimum657.D n) / ↑n) Filter.atTop Filter.atTop
+'Erdos657.Finite.minimum_from_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LeanChecker relative to the imports, exit status 0 for each group
+
+replaying BranchJoined
+replaying BranchFinish
+replaying BranchTree
+replaying BranchBudget
+replaying BranchLimit
+replaying BranchAnchor
+replaying BranchPath
+replaying BranchRepeat
+replaying BranchSeparation
+replaying BranchColors
+replaying BranchLabels
+replaying BranchStep

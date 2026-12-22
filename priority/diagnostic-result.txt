@@ -1,0 +1,24 @@
+Lean 4.34.1    mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+Statement check with the full earlier proof. The two geometric implications
+use the prior conclusion. The arithmetic proof is independent.
+
+PriorConsequences.log
+'Minimum657.Scope.core_via_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.Scope.many_via_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.Scope.scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Diagnostic.log
+Minimum657.Scope.all_statements_via_prior : CoreReduction ∧ SquareUniformity ∧ ManyShapes
+'Minimum657.Scope.all_statements_via_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.Scope.core_via_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos657.Arithmetic.square_uniformity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum657.Scope.many_via_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+diagnostic-checker.log
+replaying Diagnostic
+replaying PriorConsequences
+replaying Scope
+replaying Minimum
+replaying Bridge
+replaying Compatible
