@@ -2,6 +2,8 @@
 
 **The triangle-shape argument has two remaining geometric inputs.** Of the three statements in [Reduction.lean](../formal/Erdos657/Reduction.lean), square uniformity and the lower bound on shapes are now proved without the earlier planar conclusion. The bounded-degree reduction remains open on this route. A separate check proves all three statements by using the earlier planar theorem.
 
+**Nested partitions.** [HierarchyJoined](../priority/HierarchyJoined.lean) gives two conditional implications. Each needs the [nested two-disk exclusion](../priority/ShellNested.lean). The second input can be [ProjectionRich](../priority/VFlowExactShadow.lean) or [PredictablePair](../priority/VFlowExactCriterion.lean). All three conditions remain open. The [proof map](refined-estimates.md#nested-partitions-and-projection-tests) describes the new partition and counting estimates.
+
 **One-pivot reduction.** [PartitionJoined](../priority/PartitionJoined.lean) gives two further sufficient conditions alongside `IslandGap`. [DenseDegree](../priority/VFlowDense.lean) asks for bounded individual degrees on many scaled squared distances. [PivotBound](../priority/VFlowPivot.lean) tests frequently repeated distances from one point. The [separated partition](../priority/ShellPartition.lean) controls the number, populations and losses of small disks. The [proof map](refined-estimates.md#partitions-and-individual-degrees) explains why these estimates still leave both inputs open.
 
 **Two-pin reduction.** [RefinementJoined](../priority/RefinementJoined.lean) proves `minimum_from_two_pins` under `IslandGap` and `PinBound`. Both remain open. This route avoids the velocity estimate if the pin condition can be proved. [Joint concentration](../priority/ShellJoint.lean) and [length generation](../priority/VFlowFinish.lean) narrow the two questions. See the [proof map](refined-estimates.md#separated-disks-and-two-pins) and the [check transcript](../priority/refinement-result.txt).
@@ -92,7 +94,7 @@ The [arithmetic transcript](../arithmetic/result.txt) records the declaration co
 After the prerequisites above, run this once from the workspace root.
 
 ```sh
-python erdos657/priority/verify_joined.py partition
+python erdos657/priority/verify_joined.py hierarchy
 ```
 
 This runs the entire chain through `GeometryAudit`, including the special cases and the conditional limits. Earlier stopping points are optional. Each row includes the previous rows.
@@ -115,8 +117,11 @@ This runs the entire chain through `GeometryAudit`, including the special cases 
 | `geometry` | Diffuse exclusion, the two-disk reduction, small-class decay, field constraints and the combined geometric audit |
 | `refinement` | Joint concentration, matching bounds, length generation and the conditional two-pin theorem |
 | `partition` | Separated disks, direct matching ranks, projections and conditional individual degree bounds |
+| `hierarchy` | Adaptive resolutions, nested partitions, weighted tests and conditional projection bounds |
 
 ### Checking the geometric extension
+
+[HierarchyAudit.lean](../priority/HierarchyAudit.lean) prints three conditions, 17 theorem types and 200 axiom reports. [HierarchyReplay.lean](../priority/HierarchyReplay.lean) replays 575 declarations in 65 modules, starting from the partition stage with the project's affine velocity module and the mathlib logarithm import. The [transcript](../priority/hierarchy-result.txt) records the checks.
 
 [PartitionAudit.lean](../priority/PartitionAudit.lean) prints three conditions, 11 theorem types and 106 axiom reports. [PartitionReplay.lean](../priority/PartitionReplay.lean) replays 300 declarations in 43 modules, adding two mathlib imports to the checked refinement baseline. The [transcript](../priority/partition-result.txt) records the checks.
 

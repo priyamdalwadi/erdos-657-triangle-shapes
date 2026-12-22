@@ -18,16 +18,18 @@ This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If
 
 The [single-point result](priority/AffinePin.lean) requires just one point with at least $n/A$ such neighbors, provided each of their distances occurs on at least $n/B$ ordered pairs for fixed $A,B>0$. Whether such a point must exist in a hypothetical counterexample is open. [The Lean audit](priority/affine-result.txt) shows the three special cases and the conditional implications for the unrestricted limit.
 
-**Two geometric estimates remain open for arbitrary real coordinates.** The [combined theorem](priority/GeometryJoined.lean) now reduces the full limit to `IslandGap` and `SampledDecay`. The [Lean transcript](priority/geometry-result.txt) prints both hypotheses, the resulting conditional theorem and 237 axiom reports. The kernel replay covers 95 new modules.
+**Two inputs are still missing for arbitrary real coordinates.** The [nested partition theorem](priority/HierarchyJoined.lean) needs a contradiction for two separated clusters and an arithmetic condition on projections. It also gives a version using exact affine predictions between embeddings. The [proof map](review/refined-estimates.md#nested-partitions-and-projection-tests) and [65-module audit](priority/hierarchy-result.txt) give the hypotheses and the checks.
+
+The earlier [geometric route](priority/GeometryJoined.lean) takes `IslandGap` and `SampledDecay`. Its [transcript](priority/geometry-result.txt) prints both hypotheses, the resulting conditional theorem and 237 axiom reports.
 
 | Step | Status and proof |
 | --- | --- |
 | Uniform packing | [Proved](priority/TurnFinish.lean) |
 | Local arithmetic construction | [Proved, including the lower bound on triangle shapes](priority/TwoJoined.lean) |
-| Graph exclusion | [Proved for diffuse horizontal samples](priority/BandDiffuse.lean). [Two separated concentrations](priority/BandIslands.lean) remain to be excluded. |
+| Graph exclusion | [Proved for diffuse horizontal samples](priority/BandDiffuse.lean). [Two separated concentrations](priority/BandIslands.lean) remain to be excluded. [Nested partitions](priority/ShellNested.lean) on both sides are proved. |
 | Velocity rigidity | [Small distance classes](priority/DriveSparse.lean) are handled. The [uniform estimate for larger classes](priority/DriveSampled.lean) remains open. |
 
-**A weaker arithmetic condition now suffices alongside the two-disk exclusion.** The [one-pivot theorem](priority/PartitionJoined.lean) asks for a point with many frequently repeated distances whose squares have individually bounded algebraic degrees after one common scaling. The distances may belong to different number fields. This condition is open.
+**Other sufficient conditions.** The [one-pivot theorem](priority/PartitionJoined.lean) asks for a point with many frequently repeated distances whose squares have individually bounded algebraic degrees after one common scaling. The distances may belong to different number fields. This condition is open.
 
 [Separated partitions](priority/ShellPartition.lean) now control the size of each cell and the number of points lost between cells. [Direct distance matchings](priority/IslandForceRankLength.lean) give a [depth bound](priority/GeoTreeDisplay.lean) under additional visibility assumptions. See the [proof map](review/refined-estimates.md#partitions-and-individual-degrees) and the [43-module audit](priority/partition-result.txt).
 

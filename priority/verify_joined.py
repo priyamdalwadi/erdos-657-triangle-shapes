@@ -151,7 +151,7 @@ def extension(label, names):
             raise ValueError(f"Unexpected dependency in {name}")
         write(name + ".lean", source)
         check(name)
-    if label in {"affine", "geometry", "refinement", "partition"}:
+    if label in {"affine", "geometry", "refinement", "partition", "hierarchy"}:
         replay_extension(label, names)
     else:
         replay(label, names)
@@ -276,6 +276,25 @@ EXTENSIONS = {
         "VFlowFields", "VFlowSolve", "VFlowBridge", "VFlowCommon",
         "VFlowLimit", "VFlowDense", "VFlowPivot", "VFlowExtend",
         "VFlowOrbit", "PartitionJoined", "PartitionAudit",
+    ],
+    "hierarchy": [
+        "GeoTreeWeights", "IslandForceBinPath", "IslandForceBinOrder", "IslandForceBinPredict",
+        "IslandForceBinRound", "IslandForceBinKeep", "IslandForceBinMeasure", "IslandForceBinTarget",
+        "IslandForceBinPin", "GeoTreePin", "GuardMergeScale", "ShellBoth",
+        "ShellLocal", "GuardMergeNet", "GuardMerge", "IslandForceBinCredit",
+        "IslandForceBinBill", "IslandForceBinSplit", "IslandForceBinNode", "IslandForceBinRun",
+        "IslandForceBinLayer", "IslandForceBinQuant", "IslandForceBinEnds", "IslandForceBinProfit",
+        "IslandForceBinAccount", "IslandForceBinEntropy", "IslandForceBinMask", "IslandForceBinSave",
+        "IslandForceBinWeighted", "IslandForceBinLoss", "IslandForceBinDetect", "NestedCutsAddress",
+        "NestedCutsPrune", "NestedCutsMass", "NestedCuts", "NestedCutsPlan",
+        "ShellDiagonal", "ShellEnergy", "ShellDrop", "ShellTypical",
+        "ShellAdaptive", "ShellConsequence", "ShellCoupled", "ShellLayers",
+        "ShellLayerGap", "ShellNested", "ShellReduction", "VFlowMix",
+        "VFlowFlat", "VFlowList", "VFlowRelative", "VFlowDispersed",
+        "VFlowProportion", "VFlowExactSkew", "VFlowExactPlane", "VFlowExactPins",
+        "VFlowExactPredict", "VFlowExactRecover", "VFlowExactCriterion", "VFlowExactProject",
+        "VFlowExactCollide", "VFlowExactShadow", "VFlowExactOffset", "HierarchyJoined",
+        "HierarchyAudit",
     ],
 }
 

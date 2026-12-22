@@ -345,3 +345,36 @@ For fixed disjoint source and target sets, [IslandForceRankLength](../priority/I
 * [PivotBound](../priority/VFlowPivot.lean) asks for one point with a positive fraction of neighbors of this kind, using one common scale. Each of those distances must occur on a positive linear number of ordered pairs in the full sample.
 
 The bounds may depend on the linear distance constant. The rational polynomial can differ for every distance. Neither input requires a common number field of bounded degree. Both are still hypotheses. The reduction finds [two points with many common neighbors](../priority/VFlowCommon.lean), controls their mutual distance using [repeated lengths](../priority/VFlowRepeat.lean), and applies the [degree argument](../priority/VFlowLimit.lean) to a large subset. The [audit](../priority/partition-result.txt) records the exact conditions and checks.
+
+## Nested partitions and projection tests
+
+[HierarchyJoined](../priority/HierarchyJoined.lean) proves the minimum limit under [NestedGap](../priority/ShellNested.lean) together with [ProjectionRich](../priority/VFlowExactShadow.lean) or [PredictablePair](../priority/VFlowExactCriterion.lean). None of those three named conditions is established here. The two implications concern the same minimum as the [original geometric route](../priority/GeometryJoined.lean).
+
+### Choosing a separation factor after counting the disks
+
+In [ShellCoupled](../priority/ShellCoupled.lean), the separation factor can be **any prescribed function** of the common upper bound on the two disk counts, with values at least three. The finite partition proof has four main steps.
+
+1. [ShellLocal](../priority/ShellLocal.lean) measures the radius at a point relative to its distance from the nearest guard. Every subset of fixed positive density has a smaller dense subset at one of a bounded list of resolutions.
+2. [ShellDiagonal](../priority/ShellDiagonal.lean) extracts a convergent subsequence of the normalized average neighbor counts at all scales. [ShellEnergy](../priority/ShellEnergy.lean) bounds the decrease that would be forced by widespread loss of neighbors. [ShellTypical](../priority/ShellTypical.lean) uses the two estimates to select a common resolution for almost all points.
+3. [GuardMerge](../priority/GuardMerge.lean) chooses an empty annulus at each representative, then merges the neighborhoods into disjoint cells. The starting resolution depends on the proposed count bound.
+4. [ShellLayers](../priority/ShellLayers.lean) iterates this argument for any fixed depth. The cap on child populations at a given level can use the product of earlier count bounds. The separation factor can depend on the product of all the counts with one added to each.
+
+[NestedCuts](../priority/NestedCuts.lean) records all earlier cell choices in each address. After pruning, at least half of each initial population remains under the loss budget used in [ShellNested](../priority/ShellNested.lean). Each surviving child has at most a prescribed fraction of its parent. The [rank estimate for ties](../priority/NestedCutsPlan.lean) follows whenever the chosen scalar distinguishes siblings.
+
+### What remains in the two-disk argument
+
+A spatial gap between cells can shrink under projection. [IslandForceBinLoss](../priority/IslandForceBinLoss.lean) permits exceptions to sibling visibility and charges a child of size $s$ in a parent of size $t$ the quantity $s\log(t/s)$. For depth $L$, source $U$, target $V$, $n$ ambient points and at most $Cn$ squared distances, the bound under its hypotheses is
+
+$$
+L|U||V|\le 8192 C n^2 + 77824 |U| H_{\mathrm{hidden}}.
+$$
+
+[IslandForceBinDetect](../priority/IslandForceBinDetect.lean) selects a single pin and scalar direction for a weighted family of tests. Testing every sibling pair can charge the same cell many times. A sufficiently small bound on the total cost for the nested partitions is missing.
+
+### What remains in the field argument
+
+One possible sufficient input concerns real projections. For a pivot $a$ and a second point $y$, the difference $d(x,y)-d(x,a)$ of squared distances is an affine function of $x$. [VFlowExactShadow](../priority/VFlowExactShadow.lean) allows an independent nonzero scale and offset for every $y$. It suffices to obtain values of uniformly bounded individual algebraic degree on a fixed positive fraction of ordered pairs.
+
+Another input concerns exact agreement between two field embeddings. [VFlowExactRecover](../priority/VFlowExactRecover.lean) recovers proportional squared distances from an exact affine prediction on enough pairs, allowing an additional correction depending on the other endpoint. [VFlowExactCriterion](../priority/VFlowExactCriterion.lean) gives the conditional theorem. Control of approximate agreement alone does not establish the needed identities.
+
+The [audit and replay](../priority/hierarchy-result.txt) record the hypotheses separately from Lean's axiom reports.
