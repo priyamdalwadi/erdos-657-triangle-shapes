@@ -10,6 +10,14 @@ Priyamdalwadi · 21 December 2026 · Research draft for public review
 
 This draft addresses [Erdős Problem 657](https://www.erdosproblems.com/657). If every triple among $n$ points in the plane has three different distances, must the number of distinct positive distances divided by $n$ tend to infinity? Collinear triples are included.
 
+## Chapter 19 supplement
+
+[**When distances share a bin** (3-page PDF)](supplements/distance-bins/erdos-657-distance-bins.pdf) · [Proofs and reproduction instructions](supplements/distance-bins/) · [Download the complete supplement](review/erdos-657-distance-bins-research.zip)
+
+The [Chapter 19 correction](CORRECTIONS.md) counts each distinct distance even when several share one recorded value. What happens if we count each recorded value only once but still compare edges by exact length? For $s$ distinct distances occupying $b$ bins, the sharp factor over all frequency vectors is $s/b$. Two columns of points with rational coordinates can attain a factor of $\lfloor n^2/4\rfloor$.
+
+The supplement includes [499 exact test cases](supplements/distance-bins/column-checks.csv) and a [Lean verification log](supplements/distance-bins/verify-log.txt). The examples have quadratically many distances. Both open steps in the unrestricted argument remain.
+
 ## What Lean verifies
 
 **The triangle-shape proof is complete for coordinates in real number fields of bounded degree.** For each degree bound $b$ and natural number $C$, [`bounded_field`](priority/BoundedField.lean) gives a single threshold above which every such isosceles-free set of $n$ points determines more than $Cn$ distances. The field may vary with the configuration. This includes all sets with rational coordinates.

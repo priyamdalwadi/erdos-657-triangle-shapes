@@ -4,6 +4,8 @@ Priyamdalwadi · Counting triangle shapes in isosceles-free planar sets
 
 [Start with the proof status and reproduction guide](review/lean-status.md).
 
+**Separate Chapter 19 supplement.** [When distances share a bin](supplements/distance-bins/) has its own [download](review/erdos-657-distance-bins-research.zip) and [verification log](supplements/distance-bins/verify-log.txt). [LabelCounts](supplements/distance-bins/LabelCounts.lean) proves the counting and limit estimates. [LabelColumns](supplements/distance-bins/LabelColumns.lean) verifies the integer calculations for the planar construction. The geometric interpretation and maximization over group sizes appear in the [note](supplements/distance-bins/erdos-657-distance-bins.pdf). These checks are separate from the 174-module replay below.
+
 This index distinguishes the original triangle-shape argument from a statement check using ThVerg's earlier solution. The triangle argument proves the bounded-degree case and extends to sets with a fixed positive fraction of their squared distances, counted by ordered pairs, in one scaled field of bounded degree. Graph exclusion is proved for the diffuse case and under a uniform lower bound on the sum projection. Persistent cancellation remains open. One route to the unrestricted limit needs a two-disk exclusion and a uniform estimate for large distance classes. A second route combines the two-disk exclusion with a bound on the algebraic degrees of normalized squared distances to two points. A separate sufficient condition on the labels seen from a single site also remains open. The separate statement check proves the conjunction of the three original hypotheses, using the earlier planar result for two of them.
 
 | Read | Purpose |

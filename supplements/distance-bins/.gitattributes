@@ -1,0 +1,4 @@
+# Keep checkouts byte-identical to the checksum manifest.
+* text eol=lf
+*.pdf binary
+verify-log.txt -text whitespace=cr-at-eol

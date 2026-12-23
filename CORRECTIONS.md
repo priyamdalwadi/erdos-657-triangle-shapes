@@ -26,6 +26,10 @@ $$
 
 Cell boundaries are null, so the edge and comparison masses converge. The closed-set inequality for $I$ gives the desired local factor. [LocalComparison.lean](formal/Erdos657/LocalComparison.lean) proves this step under the stated convergence hypotheses. Chapter 19 now counts reversing motions on the finite sets before passing to the limit. The cutoff in the incidence estimate concerns the two selected match families.
 
+### What if several distances share a recorded value?
+
+The [supplement to Chapter 19](supplements/distance-bins/erdos-657-distance-bins.pdf) quantifies how the bound changes if each occupied bin contributes just one atom while the comparison count still uses exact lengths. The [Lean proof](supplements/distance-bins/LabelCounts.lean) gives the optimal finite factor and a sufficient condition for passing to the limit. The corrected manuscript keeps the original labels throughout.
+
 ## Other clarifications
 
 * **Chapters 14–15.** The bounded-count estimate points to Chapter 8. The argument distinguishes a diffuse part on a complex circle from a second point atom. An unused assertion about conditional laws has been removed.

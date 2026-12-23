@@ -1,0 +1,17 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking Erdos657/LocalComparison.lean
+Checking LabelCounts.lean
+'LabelCounts.limit_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelCounts.coefficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelCounts.bounded_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelCounts.dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LabelCounts.finite_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LabelColumns.lean
+'Columns.separate' depends on axioms: [propext, Quot.sound]
+'Columns.unique_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.cross_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Columns.unique_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LabelColumns
+replaying LabelCounts
+replaying Erdos657.LocalComparison
